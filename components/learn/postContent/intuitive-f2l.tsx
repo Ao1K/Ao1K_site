@@ -652,7 +652,7 @@ export default function IntuitiveF2L() {
         <p>{`Level 2 has the most to remember. Let's update the diagram from earlier with the new information.`}</p>
         <Level2CasesDiagram withInstructions />
                 
-        <p>{`One intuitive way to remember the "top colors match" and "top colors different" cases is: when the top colors match, we need to connect the pieces. When the colors are different, we don't. In both cases, we hide the corner.`}</p>
+        <p>{`There's an intuitive way to remember the "top colors match" and "top colors different" cases. When the top colors match, we need to connect the pieces. When the colors are different, we don't. In both cases, we hide the corner.`}</p>
         <p>{`We're almost done!`}</p>
         <H2>On Level 1? Insert pair</H2>
         <H3>Solving connected pairs</H3>
