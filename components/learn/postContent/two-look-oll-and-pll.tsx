@@ -26,13 +26,13 @@ export default function TwoLookOllAndPll() {
       <TitleBar title="Two-Look OLL and PLL" subtitle="" audience="all" />
       <LessonBody>
         <Story storyParagraphs={[
-          `The three on the Council mutter amongst themselves, tired and uninterested, then look to Peaku. "If you plan to leave, you must leave soon. We will give you one night and one day to make your preparations. By tomorrow's sunset, you must have left."`,
+          `The Council mutter amongst themselves, tired and uninterested, then look to Peaku. "If you plan to leave, you must leave soon. We will give you one night and one day to make your preparations."`,
           `Peaku knows better than to attempt to sway them.`,
           `Yamison is waiting for him outside the hall.`,
           `"It is not enough time to prepare for much of anything," Peaku says.`,
           `Yamison limps with his cane, but his face remains placid. "No. It is not. Is your back strong?"`,
           `Peaku shrugs. Hopefully he won't have to carry Yamison home.`,
-          `Yamison's natural frown deepens. "It is not about how much you know, but how much you are capable of. You teach yourself from my books well. You will bring them with you."`
+          `Yamison's natural frown deepens. "It is not about how much you know, but what you are capable of. You teach yourself well. You will bring my books with you."`
         ]} />
         <p>{`You can't learn everything all at once. But with the right techniques, you can at least make the learning go more smoothly.`}</p>
         <p>{`The first half of this lesson will discuss which algorithms you should learn to get started with CFOP. The second half will teach you how to most easily memorize them.`}</p>
@@ -122,13 +122,13 @@ export default function TwoLookOllAndPll() {
         </ol>
 
 
-        <p>{`But let's not get too far ahead of ourselves. How do we learn these?`}</p>
+        <p>{`But how can you learn all these algs efficiently?`}</p>
 
         <H1>How to memorize algs</H1>
         <p>{``}</p>
         <H2>Learn just a few at a time</H2>
         <p>{`Many beginners make the mistake of looking up the algorithm that they need to continue a solve. Instead, you should learn algorithms separately from solves.`}</p>
-        <p>{`It doesn't matter which you pick to learn first. Just pick one or two to start with.`}</p>
+        <p>{`It doesn't matter which two-look algs you learn first. Just pick one or two to start with.`}</p>
         <H2>Rely on muscle memory</H2>
         <p>{`The most basic way to learn algorithms is to perform them many times.`}</p>
         <p>{`Read the algorithm and perform it at the same time. Slowly begin taking your eyes away from the written algorithm, trying to perform parts of the alg without looking. Try to remember the action you're taking next, not so much the letters. Much like someone learning to walk, you'll begin to get used to the action and be able to do the algorithm without thinking so deliberately.`}</p>
@@ -138,7 +138,7 @@ export default function TwoLookOllAndPll() {
         <p>{`Practice the alg again a few times before you forget it. You should find that you can wait longer and longer before practicing it again. First a few minutes, then perhaps 15, then perhaps an hour, then a day.`}</p>
         <p>{`This is the idea behind spaced repetition. You take longer and longer breaks between practicing the alg. It is an effective way to build long-term memory.`}<Citation sources={LINKS} id="spaced-repetition" /></p>
         <H2>Use chunking</H2>
-        <p>{`But muscle memory is not the only technique you can use to build short-term memory. Let's discuss several more, starting with "chunking".`}</p>
+        <p>{`Muscle memory is not the only technique you can use to build short-term memory. Let's discuss several more, starting with "chunking".`}</p>
         <p>{`Chunking is the practice of breaking the alg into smaller groups that you then memorize. This is the most common reason you'll see parentheses around parts of an alg, such as `}<code>{`F (U R U' R') F'`}</code>{`.`}</p>
         <p>{``}<code>{`(U R U' R')`}</code>{` is a "trigger", a short, common sequence of moves. Algs are often chunked based on what triggers make up the alg. That way, you can simply think of what triggers to perform instead of each individual move.`}</p>
         <p>{`You don't have to group things based on triggers. You can break up the alg in whatever way helps.`}</p>
@@ -148,7 +148,7 @@ export default function TwoLookOllAndPll() {
           <CubeImage scramble="y x2 R2 B2 U B2 U' B2 D B2 D' R' U R'" angles={{ x: 30, y: -30 }} hints className="aspect-square w-full" />
         </CubeWrapper>
         <p>{`OLL and PLL algs will commonly take out F2L pairs, move them around, then solve them again.`}</p>
-        <p>{`You can treat this movement as a story. The story describes where the pair goes and what happens to it. Remembering the story can be easier than remembering individual moves.`}</p>
+        <p>{`You can treat this movement as a story. The story describes where the pair goes and what happens to it. Remembering a story can be easier than remembering individual moves.`}</p>
         <CubeWrapper titles={["J perm story"]}>
           <AnnotatedCubeScene
             scramble="x2 R2 B2 U B2 U' B2 D B2 D' R2"
