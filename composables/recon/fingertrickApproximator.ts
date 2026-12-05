@@ -844,20 +844,7 @@ function holdIndex(hold: Hold) {
   return (moverAndLayerHolds * FRAME_COUNT + hold.frame) * HAND_STATES + handsIndex(hold);
 }
 
-function holdFromIndex(index: number): Hold {
-  const frameAndRest = Math.floor(index / HAND_STATES);
-  const moverAndLayerHolds = Math.floor(frameAndRest / FRAME_COUNT);
-  const layerHolds = Math.floor(moverAndLayerHolds / LAST_MOVERS.length);
-  return {
-    ...HANDS[index % HAND_STATES],
-    frame: frameAndRest % FRAME_COUNT,
-    lastMover: LAST_MOVERS[moverAndLayerHolds % LAST_MOVERS.length],
-    leftLayerHold: layerHolds % LAYER_HOLD_STATES,
-    rightLayerHold: Math.floor(layerHolds / LAYER_HOLD_STATES),
-  };
-}
-
-type Priority = [number, number, number, number, number, number];
+type Priority = [number, number, number, number, number];
 
 function comparePriority(a: Priority, b: Priority) {
   for (let index = 0; index < a.length; index++) {
@@ -866,21 +853,47 @@ function comparePriority(a: Priority, b: Priority) {
   return 0;
 }
 
-type HeapItem = { priority: Priority; order: number; state: number };
+type CategoryTree = { depth: number; children: Map<string, CategoryTree>; isWholePath: boolean };
+
+function buildCategoryTree(paths: readonly (readonly string[])[]) {
+  const makeNode = (depth: number): CategoryTree => ({ depth, children: new Map(), isWholePath: false });
+  const root = makeNode(0);
+  for (const path of paths) {
+    let node = root;
+    for (const category of path) {
+      if (!node.children.has(category)) node.children.set(category, makeNode(node.depth + 1));
+      node = node.children.get(category)!;
+    }
+    node.isWholePath = true;
+  }
+  return root;
+}
+
+type TreeRule = 'avoid' | 'follow';
+
+type Label = {
+  key: number;
+  hold: Hold;
+  moveIndex: number;
+  node: CategoryTree | null;
+  priority: Priority;
+  order: number;
+  previous: { label: Label; transition: Transition } | null;
+};
 
 class MinHeap {
-  private items: HeapItem[] = [];
+  private items: Label[] = [];
 
   get size() {
     return this.items.length;
   }
 
-  private less(a: HeapItem, b: HeapItem) {
+  private less(a: Label, b: Label) {
     const comparison = comparePriority(a.priority, b.priority);
     return comparison < 0 || (comparison === 0 && a.order < b.order);
   }
 
-  push(item: HeapItem) {
+  push(item: Label) {
     const items = this.items;
     items.push(item);
     let index = items.length - 1;
@@ -892,7 +905,7 @@ class MinHeap {
     }
   }
 
-  pop(): HeapItem | undefined {
+  pop(): Label | undefined {
     const items = this.items;
     const top = items[0];
     const last = items.pop();
@@ -915,16 +928,6 @@ class MinHeap {
 
 type PathLink = { from: Hold; transition: Transition };
 
-type SearchSeed = { moveIndex: number; hold: Hold; priority: Priority; prefix: PathLink[] };
-
-const START_SEED: SearchSeed = { moveIndex: 0, hold: START_HOLD, priority: [0, 0, 0, 0, 0, 0], prefix: [] };
-
-type SearchOutcome = {
-  finalState: number | null;
-  maxMoveIndexReached: number;
-  pathTo: (state: number) => PathLink[];
-};
-
 function stepPriority(priority: Priority, from: Hold, transition: Transition, weights: PenaltyWeights): Priority {
   const stepPenaltyCost = penaltyCost(transition.penalties, weights);
   const gripSize = Math.abs(from.leftThumb) + Math.abs(from.rightThumb);
@@ -933,88 +936,76 @@ function stepPriority(priority: Priority, from: Hold, transition: Transition, we
   return [
     priority[0] + transition.discomfort + stepPenaltyCost,
     priority[1] + stepPenaltyCost,
-    priority[2] + transition.discomfort,
-    priority[3] + (transition.layerSwaps ?? 0),
-    priority[4] + stepOffHomeSpan,
-    priority[5] + gripSize,
+    priority[2] + (transition.layerSwaps ?? 0),
+    priority[3] + stepOffHomeSpan,
+    priority[4] + gripSize,
   ];
 }
 
-function runSearch(
+function searchPaths(
   moves: readonly Move3x3[],
   table: FingertrickTable,
   framePolicy: FramePolicy,
   weights: PenaltyWeights,
-  seeds: readonly SearchSeed[],
-): SearchOutcome {
-  const encode = (moveIndex: number, hold: Hold) => moveIndex * HOLD_STATES + holdIndex(hold);
-  const decode = (state: number) => ({
-    moveIndex: Math.floor(state / HOLD_STATES),
-    hold: holdFromIndex(state % HOLD_STATES),
-  });
-
-  const best = new Map<number, Priority>();
-  const seedPrefixes = new Map<number, PathLink[]>();
-  const previousState = new Map<number, number>();
-  const previousTransition = new Map<number, Transition>();
-  const settled = new Set<number>();
+  tree: CategoryTree,
+  treeRule: TreeRule,
+) {
+  const labelsByNode = new Map<CategoryTree | null, Map<number, Label>>();
+  const settled: Label[] = [];
   const heap = new MinHeap();
   let order = 0;
 
-  const improvesOnKnown = (priority: Priority, state: number) => {
-    const known = best.get(state);
-    return !known || comparePriority(priority, known) < 0;
+  const offer = (hold: Hold, moveIndex: number, node: CategoryTree | null, priority: Priority, previous: Label['previous']) => {
+    const key = moveIndex * HOLD_STATES + holdIndex(hold);
+    let labels = labelsByNode.get(node);
+    if (!labels) {
+      labels = new Map();
+      labelsByNode.set(node, labels);
+    }
+    const known = labels.get(key);
+    if (known && comparePriority(priority, known.priority) >= 0) return;
+    const label: Label = { key, hold, moveIndex, node, priority, order: order++, previous };
+    labels.set(key, label);
+    heap.push(label);
   };
 
-  const record = (state: number, priority: Priority) => {
-    best.set(state, priority);
-    heap.push({ priority, order: order++, state });
+  // null means the path has left the avoided tree and is unrestricted. Undefined means the transition is not allowed.
+  const nodeAfter = (node: CategoryTree | null, category: string | null) => {
+    if (category === null || node === null) return node;
+    const offTreeOrBlocked = treeRule === 'avoid' ? null : undefined;
+    return node.children.get(category) ?? offTreeOrBlocked;
   };
 
-  for (const seed of seeds) {
-    const state = encode(seed.moveIndex, seed.hold);
-    if (!improvesOnKnown(seed.priority, state)) continue;
-    seedPrefixes.set(state, seed.prefix);
-    record(state, seed.priority);
-  }
+  const endsAllowedPath = (node: CategoryTree | null) => treeRule === 'follow'
+    ? node!.isWholePath
+    : node === null || !node.isWholePath;
 
-  let finalState: number | null = null;
-  let maxMoveIndexReached = 0;
-
+  offer(START_HOLD, 0, tree, [0, 0, 0, 0, 0], null);
   while (heap.size > 0) {
-    const item = heap.pop()!;
-    if (settled.has(item.state)) continue;
-    settled.add(item.state);
-    const node = decode(item.state);
-    maxMoveIndexReached = Math.max(maxMoveIndexReached, node.moveIndex);
-
-    if (node.moveIndex === moves.length && isFinishedHold(node.hold, framePolicy)) {
-      finalState = item.state;
-      break;
-    }
-
-    for (const transition of transitionsFrom(node.hold, node.moveIndex, moves, table, framePolicy)) {
-      const priority = stepPriority(item.priority, node.hold, transition, weights);
-      const nextState = encode(node.moveIndex + (transition.advancesMove ? 1 : 0), transition.next);
-      if (settled.has(nextState) || !improvesOnKnown(priority, nextState)) continue;
-      previousState.set(nextState, item.state);
-      previousTransition.set(nextState, transition);
-      record(nextState, priority);
+    const label = heap.pop()!;
+    const replacedByCheaperLabel = labelsByNode.get(label.node)!.get(label.key) !== label;
+    if (replacedByCheaperLabel) continue;
+    settled.push(label);
+    const isFinished = label.moveIndex === moves.length && isFinishedHold(label.hold, framePolicy) && endsAllowedPath(label.node);
+    if (isFinished) return { finish: label, settled };
+    for (const transition of transitionsFrom(label.hold, label.moveIndex, moves, table, framePolicy)) {
+      const node = nodeAfter(label.node, transition.category);
+      const leavesFollowedPath = node === undefined;
+      if (leavesFollowedPath) continue;
+      const moveIndex = label.moveIndex + (transition.advancesMove ? 1 : 0);
+      const priority = stepPriority(label.priority, label.hold, transition, weights);
+      offer(transition.next, moveIndex, node, priority, { label, transition });
     }
   }
+  return { finish: null, settled };
+}
 
-  const pathTo = (finalState: number) => {
-    const transitions: PathLink[] = [];
-    let state = finalState;
-    while (previousState.has(state)) {
-      const from = previousState.get(state)!;
-      transitions.push({ from: decode(from).hold, transition: previousTransition.get(state)! });
-      state = from;
-    }
-    return [...(seedPrefixes.get(state) ?? []), ...transitions.reverse()];
-  };
-
-  return { finalState, maxMoveIndexReached, pathTo };
+function pathLinksTo(label: Label): PathLink[] {
+  const links: PathLink[] = [];
+  for (let current = label; current.previous; current = current.previous.label) {
+    links.push({ from: current.previous.label.hold, transition: current.previous.transition });
+  }
+  return links.reverse();
 }
 
 function buildPath(transitions: PathLink[], moves: readonly Move3x3[], weights: PenaltyWeights): FingertrickPath {
@@ -1058,88 +1049,20 @@ export function approximateFingertricks(
   framePolicy: FramePolicy = 'faithful',
   weights: PenaltyWeights = penaltyWeights,
 ): FingertrickPath | FingertrickFailure {
-  const outcome = runSearch(moves, table, framePolicy, weights, [START_SEED]);
-  if (outcome.finalState === null) return unreachableMove(moves, outcome.maxMoveIndexReached);
-  return buildPath(outcome.pathTo(outcome.finalState), moves, weights);
-}
-
-type ExcludedPrefix = { id: number; children: Map<string, ExcludedPrefix>; isWholePath: boolean };
-
-function buildExcludedPrefixes(excludedPaths: readonly (readonly string[])[]) {
-  let nextId = 0;
-  const makePrefix = (): ExcludedPrefix => ({ id: nextId++, children: new Map(), isWholePath: false });
-  const root = makePrefix();
-  for (const path of excludedPaths) {
-    let prefix = root;
-    for (const category of path) {
-      if (!prefix.children.has(category)) prefix.children.set(category, makePrefix());
-      prefix = prefix.children.get(category)!;
-    }
-    prefix.isWholePath = true;
-  }
-  return root;
-}
-
-type PrefixState = SearchSeed & { excludedPrefix: ExcludedPrefix };
-
-function seedsLeavingExcludedPaths(
-  moves: readonly Move3x3[],
-  excludedPaths: readonly (readonly string[])[],
-  table: FingertrickTable,
-  framePolicy: FramePolicy,
-  weights: PenaltyWeights,
-): SearchSeed[] {
-  const seeds: SearchSeed[] = [];
-  const prefixStates: PrefixState[] = [];
-  const bestIndexByKey = new Map<string, number>();
-  const heap = new MinHeap();
-  const keyOf = (state: PrefixState) => `${state.excludedPrefix.id}:${state.moveIndex}:${holdIndex(state.hold)}`;
-  const visit = (state: PrefixState) => {
-    const knownIndex = bestIndexByKey.get(keyOf(state));
-    if (knownIndex !== undefined && comparePriority(prefixStates[knownIndex].priority, state.priority) <= 0) return;
-    bestIndexByKey.set(keyOf(state), prefixStates.length);
-    heap.push({ priority: state.priority, order: prefixStates.length, state: prefixStates.length });
-    prefixStates.push(state);
-  };
-
-  visit({ ...START_SEED, excludedPrefix: buildExcludedPrefixes(excludedPaths) });
-  while (heap.size > 0) {
-    const index = heap.pop()!.state;
-    const current = prefixStates[index];
-    if (bestIndexByKey.get(keyOf(current)) !== index) continue;
-    const isFinished = current.moveIndex === moves.length && isFinishedHold(current.hold, framePolicy);
-    if (isFinished) {
-      if (!current.excludedPrefix.isWholePath) seeds.push(current);
-      continue;
-    }
-    for (const transition of transitionsFrom(current.hold, current.moveIndex, moves, table, framePolicy)) {
-      const next: SearchSeed = {
-        moveIndex: current.moveIndex + (transition.advancesMove ? 1 : 0),
-        hold: transition.next,
-        priority: stepPriority(current.priority, current.hold, transition, weights),
-        prefix: [...current.prefix, { from: current.hold, transition }],
-      };
-      const nextPrefix = transition.category === null
-        ? current.excludedPrefix
-        : current.excludedPrefix.children.get(transition.category);
-      if (nextPrefix) visit({ ...next, excludedPrefix: nextPrefix });
-      else seeds.push(next);
-    }
-  }
-  return seeds;
+  const { finish, settled } = searchPaths(moves, table, framePolicy, weights, buildCategoryTree([]), 'avoid');
+  if (!finish) return unreachableMove(moves, settled.reduce((furthest, label) => Math.max(furthest, label.moveIndex), 0));
+  return buildPath(pathLinksTo(finish), moves, weights);
 }
 
 function cheapestOtherPath(
   moves: readonly Move3x3[],
   excludedPaths: readonly (readonly string[])[],
   table: FingertrickTable,
-  framePolicy: FramePolicy = 'faithful',
-  weights: PenaltyWeights = penaltyWeights,
+  framePolicy: FramePolicy,
+  weights: PenaltyWeights,
 ): FingertrickPath | null {
-  const seeds = seedsLeavingExcludedPaths(moves, excludedPaths, table, framePolicy, weights);
-  const outcome = runSearch(moves, table, framePolicy, weights, seeds);
-  if (outcome.finalState === null) return null;
-  return buildPath(outcome.pathTo(outcome.finalState), moves, weights);
+  const { finish } = searchPaths(moves, table, framePolicy, weights, buildCategoryTree(excludedPaths), 'avoid');
+  return finish && buildPath(pathLinksTo(finish), moves, weights);
 }
 
 const MAX_EQUIVALENT_PATHS = 50;
@@ -1163,8 +1086,6 @@ export function nearestDistinctRival(
   return { rival: null, equivalents };
 }
 
-type PartialPath = { hold: Hold; moveIndex: number; cost: number; transitions: PathLink[] };
-
 export function evaluatePath(
   moves: readonly Move3x3[],
   categories: readonly string[],
@@ -1172,62 +1093,14 @@ export function evaluatePath(
   framePolicy: FramePolicy = 'faithful',
   weights: PenaltyWeights = penaltyWeights,
 ): FingertrickPath | { error: string } {
-  const extend = (path: PartialPath, transition: Transition): PartialPath => ({
-    hold: transition.next,
-    moveIndex: path.moveIndex + (transition.advancesMove ? 1 : 0),
-    cost: path.cost + transition.discomfort + penaltyCost(transition.penalties, weights),
-    transitions: [...path.transitions, { from: path.hold, transition }],
-  });
-
-  const withAbsorbedRotations = (paths: PartialPath[]) => {
-    const options: PartialPath[] = [];
-    for (const start of paths) {
-      let path: PartialPath | undefined = start;
-      while (path) {
-        options.push(path);
-        const absorbed: Transition | undefined = transitionsFrom(path.hold, path.moveIndex, moves, table, framePolicy)
-          .find(transition => transition.category === null);
-        path = absorbed && extend(path, absorbed);
-      }
-    }
-    return options;
-  };
-
-  const cheapestPerState = (paths: PartialPath[]) => {
-    const best = new Map<string, PartialPath>();
-    for (const path of paths) {
-      const key = `${path.moveIndex}:${holdIndex(path.hold)}`;
-      const known = best.get(key);
-      if (!known || path.cost < known.cost - COST_EPSILON) best.set(key, path);
-    }
-    return [...best.values()];
-  };
-
-  let frontier: PartialPath[] = [{ hold: START_HOLD, moveIndex: 0, cost: 0, transitions: [] }];
-  for (const [stepIndex, category] of categories.entries()) {
-    const options = withAbsorbedRotations(frontier);
-    const matched = options.flatMap(path => transitionsFrom(path.hold, path.moveIndex, moves, table, framePolicy)
-      .filter(transition => transition.category === category)
-      .map(transition => extend(path, transition)));
-    if (matched.length === 0) {
-      const nextMoves = [...new Set(options.map(path => moves[path.moveIndex] ?? 'nothing (all moves done)'))];
-      return { error: `step ${stepIndex + 1} "${category}" is not possible here (next move: ${nextMoves.join(' or ')})` };
-    }
-    frontier = cheapestPerState(matched);
+  const { finish, settled } = searchPaths(moves, table, framePolicy, weights, buildCategoryTree([categories]), 'follow');
+  if (finish) return buildPath(pathLinksTo(finish), moves, weights);
+  const stepsMatched = settled.reduce((deepest, label) => Math.max(deepest, label.node!.depth), 0);
+  const furthestLabels = settled.filter(label => label.node!.depth === stepsMatched);
+  if (stepsMatched < categories.length) {
+    const nextMoves = [...new Set(furthestLabels.map(label => moves[label.moveIndex] ?? 'nothing (all moves done)'))];
+    return { error: `step ${stepsMatched + 1} "${categories[stepsMatched]}" is not possible here (next move: ${nextMoves.join(' or ')})` };
   }
-
-  const finished: PartialPath[] = [];
-  let unfinished = withAbsorbedRotations(frontier).filter(path => path.moveIndex === moves.length);
-  while (unfinished.length > 0) {
-    finished.push(...unfinished.filter(path => isFinishedHold(path.hold, framePolicy)));
-    unfinished = unfinished
-      .filter(path => !isFinishedHold(path.hold, framePolicy))
-      .flatMap(path => endOfAlgTransitions(path.hold).map(transition => extend(path, transition)));
-  }
-  if (finished.length === 0) {
-    const furthest = Math.max(...frontier.map(path => path.moveIndex));
-    return { error: `the path ends after ${furthest} of ${moves.length} moves` };
-  }
-  const cheapest = finished.reduce((best, path) => (path.cost < best.cost - COST_EPSILON ? path : best));
-  return buildPath(cheapest.transitions, moves, weights);
+  const furthestMove = furthestLabels.reduce((furthest, label) => Math.max(furthest, label.moveIndex), 0);
+  return { error: `the path ends after ${furthestMove} of ${moves.length} moves` };
 }

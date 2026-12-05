@@ -114,9 +114,11 @@ are set by `pnpm tune-penalty-weights`.
 - **Precomputed matrix:** the loader builds every possible move, regrip and rotation for each of the
   225 hand states once, so the search only looks them up.
 - **Search:** Dijkstra over (move index, hands, frame, last mover, layers each thumb holds), stored
-  sparsely since most states are never reached. Ties break toward lower penalty
-  cost, lower discomfort, fewer swaps, home span, smaller grips, then CSV order, so output is
-  deterministic.
+  sparsely since most states are never reached. Ties break toward lower penalty cost, fewer swaps,
+  home span, smaller grips, then CSV order, so output is deterministic. All three entry points run
+  the same search with a tree of category paths: `approximateFingertricks` uses an empty tree,
+  `cheapestOtherPath` must avoid ending on a path in the tree, and `evaluatePath` must follow its one
+  path.
 
 ## Scripts
 
