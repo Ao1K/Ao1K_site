@@ -17,6 +17,8 @@
     "verify-parser": "npx tsx scripts/verifyParser.ts",
     "bench-cube-frame": "npx tsx scripts/benchCubeFrame.ts",
     "f2l-pair-distances": "npx tsx scripts/generateF2lPairDistances.ts",
+    "verify-fingertricks": "npx tsx scripts/verifyFingertricks.ts",
+    "tune-penalty-weights": "npx tsx scripts/tunePenaltyWeights.ts",
     "autocomplete-solve": "npx tsx tests/autocompleteSolve.ts",
     "f2l-label-snapshot": "npx tsx tests/f2lLabelSnapshot.ts"
   },

@@ -33,14 +33,15 @@ definition is in `fingertrick-category-approximator.md`. There are two kinds.
 | Kind | Key format | Example | Meaning |
 |------|------------|---------|---------|
 | Move | `<move><leftGrip><rightGrip><variant>` | `U01`, `U'-10`, `R2r01` | A move token, started from that grip pair. `variant` is usually empty. |
-| Regrip | `regrip<hand><from><to>` | `regripR10` | One hand changes grip between moves. `hand` is `L` or `R`. |
+| Regrip | `<kind>-regrip<hand><from><to>` | `s-regripR10` | One hand changes grip between moves. `kind` is `s` (soft) or `h` (hard). `hand` is `L` or `R`. |
+| Reframe | `h-reframe` | `h-reframe` | The cube is turned back to the written orientation at the end of the alg when a free tilt can't do it. A tilt and the end regrip back to home grip have no category. |
 
 Each category also has a **bare** form that drops the grips:
 
 | Kind | Bare form | Example |
 |------|-----------|---------|
 | Move | The move token | `U01` → `U`, `R2r01` → `R2` |
-| Regrip | `regripL` or `regripR` | `regripR10` → `regripR` |
+| Regrip | `<kind>-regripL` or `<kind>-regripR` | `s-regripR10` → `s-regripR` |
 
 A **move type** is the face or axis a move turns, without direction or amount: `R`, `R'`, and `R2`
 are all type `R`. Wide moves, slices, and rotations are their own types (`r`, `M`, `y`). Move type is
@@ -57,7 +58,7 @@ label. For `1st pair` that is usually the cross. An `xcross` stage never becomes
 be a previous step: a `2nd pair` after an `xcross` gets its previous-step features from the `xcross`.
 
 Each pair is treated as independent of the rest of its solve. The pair's path is searched on its own
-moves from the 5 start grips, not continued from the previous step's end grip.
+moves from grip `00`, not continued from the previous step's end grip.
 
 ### Pair features
 
@@ -72,7 +73,7 @@ moves from the 5 start grips, not continued from the previous step's end grip.
 | `slotFL`, `slotBR`, `slotBL` | 1 if the pair's `slot` is that slot, else 0. `FR` is the reference, with all three at 0. |
 | `zbls` | 1 for `4th pair/ZBLS`, else 0. |
 
-Regrip counts are covered by `cat:regrip…` and `bare:regripL` / `bare:regripR`.
+Regrip counts are covered by `cat:regrip…` and `bare:s-regripL`, `bare:s-regripR`, `bare:h-regripL`, and `bare:h-regripR`.
 
 ### Slot
 

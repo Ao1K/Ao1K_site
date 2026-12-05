@@ -1,0 +1,237 @@
+[
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2",
+    "moves": ["U", "u"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["F"] },
+      { "hand": "right", "part": "fingers", "faces": ["B"] },
+      { "hand": "right", "part": "thumb", "faces": ["U"], "discomfort": 1 },
+      { "hand": "right", "part": "fingers", "faces": ["F"], "discomfort": 2 },
+      { "hand": "left", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2",
+    "moves": ["U'", "u'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["F"] },
+      { "hand": "left", "part": "fingers", "faces": ["B"] },
+      { "hand": "left", "part": "thumb", "faces": ["U"], "discomfort": 1 },
+      { "hand": "left", "part": "fingers", "faces": ["F"], "discomfort": 2 },
+      { "hand": "right", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "moves": ["U2", "u2"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["B"] },
+      { "hand": "left", "part": "fingers", "faces": ["F"] }
+    ]
+  },
+  {
+    "moves": ["U2'", "u2'"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["B"] },
+      { "hand": "right", "part": "fingers", "faces": ["F"] }
+    ]
+  },
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2",
+    "moves": ["D", "d"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["F"] },
+      { "hand": "left", "part": "fingers", "faces": ["B"] },
+      { "hand": "right", "part": "fingers", "faces": ["U"], "discomfort": 1, "when": [{ "hand": "right", "part": "thumb", "faces": ["D"] }] },
+      { "hand": "left", "part": "fingers", "faces": ["F"], "discomfort": 2 },
+      { "hand": "right", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2",
+    "moves": ["D'", "d'"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["F"] },
+      { "hand": "right", "part": "fingers", "faces": ["B"] },
+      { "hand": "left", "part": "fingers", "faces": ["U"], "discomfort": 1, "when": [{ "hand": "left", "part": "thumb", "faces": ["D"] }] },
+      { "hand": "right", "part": "fingers", "faces": ["F"], "discomfort": 2 },
+      { "hand": "left", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "moves": ["D2", "d2"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["B"] },
+      { "hand": "right", "part": "fingers", "faces": ["F"] }
+    ]
+  },
+  {
+    "moves": ["D2'", "d2'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["B"] },
+      { "hand": "left", "part": "fingers", "faces": ["F"] }
+    ]
+  },
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2. With fingers on B, the index turns F from the top edge when the thumb is on F (a pinch), and from the bottom edge when the thumb is on U",
+    "moves": ["F", "f"],
+    "contacts": [
+      { "part": "thumb", "faces": ["F"] },
+      { "hand": "right", "part": "fingers", "faces": ["U"] },
+      { "hand": "left", "part": "fingers", "faces": ["D", "B"] },
+      { "hand": "right", "part": "fingers", "faces": ["B"], "discomfort": 1, "when": [{ "hand": "right", "part": "thumb", "faces": ["F"] }] },
+      { "hand": "left", "part": "fingers", "faces": ["U"], "discomfort": 2 },
+      { "hand": "right", "part": "fingers", "faces": ["D"], "discomfort": 2 },
+      { "hand": "right", "part": "fingers", "faces": ["B"], "discomfort": 2, "when": [{ "hand": "right", "part": "thumb", "faces": ["U"] }] }
+    ]
+  },
+  {
+    "comment": "pinch moves cost 1 extra discomfort, push moves cost 2. With fingers on B, the index turns F' from the top edge when the thumb is on F (a pinch), and from the bottom edge when the thumb is on U",
+    "moves": ["F'", "f'"],
+    "contacts": [
+      { "part": "thumb", "faces": ["F"] },
+      { "hand": "left", "part": "fingers", "faces": ["U"] },
+      { "hand": "right", "part": "fingers", "faces": ["D", "B"] },
+      { "hand": "left", "part": "fingers", "faces": ["B"], "discomfort": 1, "when": [{ "hand": "left", "part": "thumb", "faces": ["F"] }] },
+      { "hand": "right", "part": "fingers", "faces": ["U"], "discomfort": 2 },
+      { "hand": "left", "part": "fingers", "faces": ["D"], "discomfort": 2 },
+      { "hand": "left", "part": "fingers", "faces": ["B"], "discomfort": 2, "when": [{ "hand": "left", "part": "thumb", "faces": ["U"] }] }
+    ]
+  },
+  {
+    "moves": ["F2", "f2"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["U"] },
+      { "hand": "left", "part": "fingers", "faces": ["D"] }
+    ]
+  },
+  {
+    "moves": ["F2'", "f2'"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["U"] },
+      { "hand": "right", "part": "fingers", "faces": ["D"] }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort",
+    "moves": ["B", "b"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["U"] },
+      { "hand": "right", "part": "fingers", "faces": ["D"] },
+      { "hand": "right", "part": "fingers", "faces": ["U"], "discomfort": 2 },
+      { "hand": "left", "part": "fingers", "faces": ["D"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort",
+    "moves": ["B'", "b'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["U"] },
+      { "hand": "left", "part": "fingers", "faces": ["D"] },
+      { "hand": "left", "part": "fingers", "faces": ["U"], "discomfort": 2 },
+      { "hand": "right", "part": "fingers", "faces": ["D"], "discomfort": 2 }
+    ]
+  },
+  {
+    "moves": ["B2", "b2"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["U"] },
+      { "hand": "right", "part": "fingers", "faces": ["D"] }
+    ]
+  },
+  {
+    "moves": ["B2'", "b2'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["U"] },
+      { "hand": "left", "part": "fingers", "faces": ["D"] }
+    ]
+  },
+  {
+    "moves": ["E2"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["B"] }
+    ]
+  },
+  {
+    "moves": ["E2'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["B"] }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort",
+    "moves": ["E"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["B"] },
+      { "hand": "right", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort",
+    "moves": ["E'"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["B"] },
+      { "hand": "left", "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "moves": ["M'", "M2'"],
+    "contacts": [
+      { "part": "fingers", "faces": ["B"] }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort",
+    "moves": ["M"],
+    "contacts": [
+      { "part": "fingers", "faces": ["B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort. S is turned on the top edge, by fingers on U or by the index from fingers on B",
+    "moves": ["S"],
+    "contacts": [
+      { "hand": "right", "part": "fingers", "faces": ["U", "B"] },
+      { "hand": "left", "part": "fingers", "faces": ["U", "B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "comment": "push moves cost 2 extra discomfort. S is turned on the top edge, by fingers on U or by the index from fingers on B",
+    "moves": ["S'"],
+    "contacts": [
+      { "hand": "left", "part": "fingers", "faces": ["U", "B"] },
+      { "hand": "right", "part": "fingers", "faces": ["U", "B"], "discomfort": 2 }
+    ]
+  },
+  {
+    "blocked": ["F'", "f'"],
+    "mover": { "hand": "right", "part": "fingers" },
+    "when": [{ "hand": "right", "part": "thumb", "faces": ["F"] }]
+  },
+  {
+    "blocked": ["F", "f"],
+    "mover": { "hand": "left", "part": "fingers" },
+    "when": [{ "hand": "left", "part": "thumb", "faces": ["F"] }]
+  },
+  {
+    "blocked": ["F", "f", "F2", "f2"],
+    "mover": { "hand": "right", "part": "fingers" },
+    "when": [{ "hand": "right", "part": "thumb", "faces": ["F"] }, { "hand": "right", "part": "fingers", "faces": ["U"] }]
+  },
+  {
+    "blocked": ["F'", "f'", "F2'", "f2'"],
+    "mover": { "hand": "left", "part": "fingers" },
+    "when": [{ "hand": "left", "part": "thumb", "faces": ["F"] }, { "hand": "left", "part": "fingers", "faces": ["U"] }]
+  },
+  {
+    "comment": "thumb F moves only from grip 00",
+    "blocked": ["F", "F'", "f", "f'"],
+    "mover": { "hand": "left", "part": "thumb" },
+    "when": [{ "hand": "right", "part": "thumb", "faces": ["U", "B", "D"] }]
+  },
+  {
+    "comment": "thumb F moves only from grip 00",
+    "blocked": ["F", "F'", "f", "f'"],
+    "mover": { "hand": "right", "part": "thumb" },
+    "when": [{ "hand": "left", "part": "thumb", "faces": ["U", "B", "D"] }]
+  }
+]

@@ -107,3 +107,20 @@ Best f2l:
 Ctrl+K to search for algs... somewhere.
 
 Try using "buttons" styling for each stat in OG preview
+
+Optimizing fingertrick search:
+ - Not all overworks are created equal. U U is less bad than U F. Double cost for non-same layer overworks.
+
+The goal: rank f2l pairs, also considering pair choice
+Consider:
+ - Speed of pair
+ - Pairs solved already
+ - etc
+ - Compute total cost, return best pair and fastest option for user's pair that they solved
+
+For speed of pair, current plan:
+ - Categorize every move of the solve into its most-likely category, like R'01
+ - Use simple statistical analysis to calculate the weight of each move
+
+
+R' U' R U' R' U R2' U' R' is wrong in compiled

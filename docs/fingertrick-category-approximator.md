@@ -1,121 +1,141 @@
 # Fingertrick Category Approximator
 
-Input: an alg. Output: how many moves it has in each **fingertrick category**, plus regrip counts.
-The F2L pair speed estimator (`f2l-pair-speed-estimator.md`) uses these counts as its features.
+Takes an alg and guesses how a fast solver would turn it: which grip each move starts from, which
+hand does it, and where the regrips go. It reports how many moves fall in each **fingertrick
+category**. The F2L pair speed estimator (`f2l-pair-speed-estimator.md`) uses these counts as
+features.
 
-Which grips a solver used can't be known from an alg. The approximator picks the most comfortable
-way to execute the alg, using comfort as a proxy for speed, and reports the categories along that
-path.
+The real grips can't be known from an alg, so the approximator searches for the cheapest way to turn
+it. Cost combines move discomfort with penalties for regrips, rolls, and overworking one hand.
+Comfort alone is the wrong target: it gives paths with nearly one regrip per move.
 
-## Fingertrick category
+All entry points are in `composables/recon/fingertrickApproximator.ts`. In each, `moves` is the alg
+as a `Move3x3[]` parsed with `cube3x3`, and `framePolicy` is optional: `faithful` (default) or
+`explore` (see Frames).
 
-`<move><leftGrip><rightGrip>`, for example `U01`: a `U` started with the left hand in grip 0 and the
-right hand in grip 1. The grips are the ones at the **start** of the move.
+## `loadFingertrickTable(csvText, contactsJsonText)`
 
-A grip number is a signed count of quarter turns of that hand away from home grip, measured in the
-clockwise direction of the hand's own face. Home is `0` for both hands, so home grip is `00`.
+Input: the text of two owner-written files. Scripts read the files and pass the text in.
 
-- Right hand: thumb on top is `1` (the direction an `R` turns). Thumb on bottom is `-1`.
-- Left hand: thumb on bottom is `1` (the direction an `L` turns). Thumb on top is `-1`.
+- `utils/fingertrickCategorical.csv`: which grips each move can start from, and the discomfort of
+  each. Lists right-hand moves only; left-hand moves are made by mirroring.
+- `utils/fingertrickContacts.json`: which thumb or finger contacts let a hand reach each move, extra
+  discomfort for awkward contacts (pinch +1, push +2), and blocks for positions where a hand can't
+  turn a layer. Pinch and push discomfort lives here, not in the CSV, because the same grip can
+  allow a pinch by one hand and a plain pull by the other.
 
-Negative grips keep their sign in the key: `U-10` is a `U` with the left thumb on top and the right
-hand at home. Each grip is an optional `-` plus one digit, so keys parse with
-`^(.+?)(-?\d)(-?\d)(\w*)$`. The last group is an optional variant suffix (see rolling moves below).
+Output: the `table` the other entry points take. Throws on bad input.
 
-Regrips are categories too: `regripL<from><to>` and `regripR<from><to>`.
+## `approximateFingertricks(moves, table, framePolicy?, weights?)`
 
-## Fingertrick table (owner-supplied)
+The main entry point. Finds the lowest-cost way to turn the alg and returns a path:
 
-All cubing knowledge lives in `utils/fingertrickTable.ts`. The project owner writes its contents. An
-LLM implementing this spec writes the types, the loader, and the verify script, then hands the table
-to the owner. The code must not hard-code which moves are possible from which grip, or how
-comfortable anything is.
+| Field | Meaning |
+|-------|---------|
+| `counts` | Category key → number of times used. The main output. |
+| `steps` | The path in order, with the grip and span at the start of each step. For checking by hand. |
+| `discomfort` | Sum of CSV and contact discomfort. |
+| `penalties` | Count of each penalty feature (see Penalties). |
+| `cost` | The value the search minimized. |
 
-The table has three parts.
+If no path can turn the alg, it returns `{ error, moveIndex, move }` naming the first unreachable
+move. The search never invents a table entry. `weights` is optional and defaults to
+`penaltyWeights`; the same is true for the functions below.
 
-### 1. Possible moves
+## `nearestDistinctRival(moves, owner, table, framePolicy?, weights?)`
 
-For each move token `cube3x3.parse` can produce, the list of ways it can be done. Each entry has:
+Used by the scripts. Calls `cheapestOtherPath` repeatedly to find the cheapest path whose discomfort
+and penalty counts differ from `owner`. Returns `{ rival, equivalents }`, where `equivalents` are the
+paths passed over because they match `owner` on those counts, so no weights can separate them.
 
-- `start`: `[left, right]` grip at the start of the move.
-- `end`: `[left, right]` grip after the move.
-- `variant` (optional): key suffix for a second way to do the move between the same start grips.
-  Rolling `R2` / `L2` is the expected use. The hand changes grip during the turn at little or no
-  cost, so the rolling version has a different `end` and its own key, such as `R2r01`.
+## `evaluatePath(moves, categories, table, framePolicy?, weights?)`
 
-A move/grip combination with no entry is impossible. Examples of impossible combinations:
-- `U-11`: both thumbs on top means the whole cube has turned, which is written as an `x`, not a `U`
-  in that grip.
-- `U03`: `+3` from home is past what a wrist can turn.
+Scores a path the owner wrote. `categories` is the list of category keys in order. Returns the path
+in the same shape as `approximateFingertricks`, or `{ error }` naming the first step that isn't
+possible.
 
-### 2. Regrips
+## Definitions
 
-For each hand, which `from → to` regrips are possible.
+- **Grip:** a hand's thumb position, in signed quarter turns from home, clockwise as seen from that
+  hand's side. Right thumb on top is `1`; left thumb on bottom is `1`. Home grip is `00`.
+- **Span:** how far the fingers sit clockwise of the thumb. Home span is `2` (fingers opposite the
+  thumb). Limits are in `handLimits`.
+- **Category key:** `<move><leftGrip><rightGrip>[r1|r2]`, using the grips at the start of the move,
+  such as `U01`, `U-10`, `R201r1`. The move is the one actually turned, which can differ from the
+  written move (see Frames).
+- **Regrip:** a hand changing thumb or span between moves. Key: `s-regripR01` or `h-regripL-10`,
+  plus `s<span>` when it ends off home span. Soft (`s-`) when the hand is free; hard (`h-`) right
+  after that hand moved, or after a wrist move or rotation.
+- **Roll:** an `R`, `r`, `L` or `l` turn where the thumb stays 1 or 2 quarter turns behind the
+  fingers, changing span. Lets a hand turn further than its thumb limit allows.
+- **Grip shift:** the thumbs move slightly so a move on the same axis can turn a different, overlapping
+  set of layers. `U` then `u`, or `R` then `r`, needs one. `R` then `l` does not, since the layers
+  don't overlap. Each thumb remembers the face and wide layers turned since that hand's last regrip.
+  A performed rotation clears both thumbs. Slices, rotations and the F/B axis are ignored. Counted as a
+  `softRegrip`, with no step in the path.
+- **Overwork:** two moves in a row by the same hand's fingers. Exempt when the two moves can be done
+  at the same time. Only four pairs qualify, in either order: U' D, U D', F B', F' B.
+- **Discomfort:** per-entry number from the CSV, `0` is fully comfortable.
+- **Frame:** the rotation between the cube as written and the cube as held.
 
-### 3. Comfort
+## Penalties
 
-A `discomfort` number ≥ 0 on every possible move entry and every regrip. `0` is fully comfortable.
-The search minimizes the total. The owner picks the scale.
+Cost is `discomfort + Σ weight · count` over these features. Weights are in `penaltyWeights` and
+are set by `pnpm tune-penalty-weights`.
 
-General guidance from the owner, to be turned into concrete numbers:
-- Grips in the `-1` to `+1` range are the most comfortable.
-- Some moves are uncomfortable even inside that range. Example: `U'10`.
-- Most of the variation is in `U` moves.
+| Feature | Counts |
+|---------|--------|
+| `softRegrip` | Soft regrips. A regrip ending at thumb ±2 counts 2. Each grip shift counts 1. |
+| `hardRegrip` | Hard regrips, counted the same way. |
+| `overwork` | Overworked moves. |
+| `roll` | Rolled quarter turns. |
+| `rotation` | Performed rotations. |
+| `endRegrip` | One per quarter turn of `h-reframe`, plus one if the thumbs are not at `00` at the end (see End of alg). |
 
-**Work item: line-by-line comfort review.** The owner rates comfort for each move entry one at a
-time. To support this, `pnpm list-fingertricks` writes `scripts/output/fingertrick-review.md`. It is
-a table of every possible move entry with its current discomfort (blank if unset) and how often its
-category appears in `utils/reconz_data/f2l_pair_times.csv` under the current table. It is sorted by
-frequency, so the most common categories get reviewed first. `U` moves are listed first. The owner
-copies the decisions into `utils/fingertrickTable.ts`.
+## Key features
 
-## Path search
+- **Contacts and holding:** each thumb and finger set rests on one of F, U, B, D. Every state must
+  hold the cube (a thumb opposite another thumb or fingers), including during a move with the moving
+  parts removed. A move is possible only when a listed contact can reach it.
+- **Double turn direction:** an unprimed double turn can be done either way; the key names the way
+  chosen.
+- **Rotations:** a written rotation is either performed (costs one `rotation`, ends at a near-home
+  grip) or absorbed (free, changes the frame).
+- **Frames and layer swaps:** a move can be turned as its opposite wide or face partner (`R` as
+  `l`), which changes the frame and relabels later moves. Under `faithful`, frames stay close to
+  the alg as written: only a quarter `x` tilt can relabel moves freely. `explore` allows any swap
+  or absorbed rotation.
+- **End of alg (`faithful` only):** a path must end in the written frame with both thumbs at `00`.
+  A path one quarter `x` off the written frame can tilt back for free, with no step in the path,
+  by shifting the thumbs `(-1,+1)` for `x'` or `(+1,-1)` for `x`, if the thumbs stay within limits
+  and the hands still hold the cube. Any other path off the written frame takes an `h-reframe` step.
+  Then, if either thumb is not at `0`, the path pays one `endRegrip`, with no step in the path. So
+  two paths that end with the hands in the same place pay the same, whatever frame they end in.
+- **Precomputed matrix:** the loader builds every possible move, regrip and rotation for each of the
+  225 hand states once, so the search only looks them up.
+- **Search:** Dijkstra over (move index, hands, frame, last mover, layers each thumb holds), stored
+  sparsely since most states are never reached. Ties break toward lower penalty
+  cost, lower discomfort, fewer swaps, home span, smaller grips, then CSV order, so output is
+  deterministic.
 
-`approximateFingertricks(moves)` finds the most comfortable way to execute the alg.
+## Scripts
 
-- **Starting grips:** run the search once from each of `00`, `0-1`, `01`, `-10`, and `10`: home, or
-  one hand turned one quarter turn either way. Keep the run with the lowest total discomfort. Ties go
-  to `00` first, then the others in the order listed.
-- **States:** `(moveIndex, leftGrip, rightGrip)`.
-- **Steps:** before each move, zero or more possible regrips, then one possible entry of the move from
-  the current grip. A regrip is allowed anywhere, not only when the next move is impossible without
-  one. It is chosen whenever regripping plus the move is more comfortable in total than any path
-  without the regrip.
-- **Search:** Dijkstra over the states. Discomfort is ≥ 0, so it is valid.
-- **Ties inside one start:** fewest regrips first, then the smallest sum of absolute grip numbers
-  across the path, then the earliest-listed table entry. This keeps the output deterministic.
-- **No path:** if no possible sequence executes the alg, return an error that names the first move
-  that can't be reached. That means the table is missing something. The search must not invent an
-  entry.
+- `pnpm verify-fingertricks` checks fixtures and lists move tokens with no table entry. A fixture
+  passes only if its expected path beats its nearest rival by more than 0.
+  - Fixtures in `scripts/fingertrickFixtures.ts` are `{ alg, steps }`, optionally with `framePolicy`.
+- `pnpm tune-penalty-weights` finds the `penaltyWeights` with the largest smallest margin across
+  fixtures, using a linear program.
 
-### Output
-
-```ts
-{
-  counts: Record<string, number>
-  startGrip: [number, number]
-  steps: { category: string; grip: [number, number] }[]
-  discomfort: number
-}
-```
-
-`counts` is the main output. `steps` lists the moves and regrips in order, so the owner can check the
-path by hand.
+Details for both are in `package-scripts.md`.
 
 ## Files
 
 | File | Contents |
 |------|----------|
-| `utils/fingertrickTable.ts` | Types and owner-written table. |
-| `composables/recon/fingertrickApproximator.ts` | `approximateFingertricks`. Pure, no I/O. |
-| `scripts/listFingertricks.ts` | `pnpm list-fingertricks`, the comfort review file described above. |
-| `scripts/verifyFingertricks.ts` | `pnpm verify-fingertricks`. Checks owner-written fixtures (alg → expected `steps`) and lists move tokens from the pair dataset with no table entry. Exits 1 on a mismatch. |
-
-Add both scripts to `docs/package-scripts.md`.
-
-## Order of work
-
-1. Types, loader, search, and both scripts, with a small placeholder table so the code runs.
-2. The owner fills in possible moves and regrips.
-3. The owner reviews comfort line by line, using `fingertrick-review.md`.
-4. The owner adds about 20 known algs as fixtures and checks their paths.
+| `utils/fingertrickCategorical.csv` | Owner-written moves, start grips, discomfort. |
+| `utils/fingertrickContacts.json` | Owner-written contacts and blocks. |
+| `composables/recon/fingertrickApproximator.ts` | Loader, search, tuning helpers, constants. Pure, no I/O. |
+| `scripts/fingertrickFixtures.ts` | Owner-written expected paths. |
+| `scripts/verifyFingertricks.ts` | `pnpm verify-fingertricks`. |
+| `scripts/tunePenaltyWeights.ts` | `pnpm tune-penalty-weights`. |
+| `scripts/linearProgram.ts` | Simplex solver used by the tuner. |

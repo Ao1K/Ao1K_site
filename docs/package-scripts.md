@@ -44,6 +44,16 @@ The alg pipeline flows from source data (`utils/raw*data.json`, `utils/ZBLL.xlsx
 ### `verify-parser`
 `scripts/verifyParser.ts`. Checks the generated tables in `utils/parser/cube3x3.ts` for all 96 moves: mirror, invert, and rotate round trips, and that `y2`, `y2'`, and `x'` agree with repeated quarter rotations. It checks `combine` against fixed expected outputs, and checks that `simplifyRotations` gives the same orientation in at most 2 rotations for every rotation sequence of length 1 to 3. It also spot-checks `parse` aliases, `count`, `normalize`, and `inputRules`. Known differences are allowed and printed with a count. Writes nothing. Exits 1 on any other mismatch. Run it after changing the parser.
 
+## Fingertrick approximator
+
+Both read `utils/fingertrickCategorical.csv`, `utils/fingertrickContacts.json`, and the fixtures in `scripts/fingertrickFixtures.ts`. Neither writes anything. Details are in `docs/fingertrick-category-approximator.md`.
+
+### `verify-fingertricks [index]`
+`scripts/verifyFingertricks.ts`. Checks that the approximator picks each fixture's expected path, and prints the margin over the next-best path. Also lists move tokens in the pair dataset that have no table entry. Exits 1 if any fixture fails. Pass a fixture `index` to run only that fixture and print its paths step by step. Run it after editing the CSV, contacts, fixtures, or weights.
+
+### `tune-penalty-weights`
+`scripts/tunePenaltyWeights.ts`. Finds the `penaltyWeights` that give every fixture the largest margin and prints them, along with each fixture's margin. If no weights work, it lists the conflicting fixtures. Copy the printed weights into `fingertrickApproximator.ts` by hand, then run `verify-fingertricks`.
+
 ## Tests and measurement
 
 ### `bench-cube-frame [frames=1000] [rounds=9] [cpuThrottle=1]`
