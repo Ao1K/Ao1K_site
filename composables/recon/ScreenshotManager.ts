@@ -75,7 +75,6 @@ export function getPreviewStyles(scale = 1) {
       backgroundColor: s.backgroundColor,
       border: `1px solid ${s.borderColor}`,
       borderRadius: p(8),
-      overflow: 'hidden',
       padding: p(s.padding),
       fontFamily: 'system-ui, sans-serif',
       color: s.textColor,
@@ -100,6 +99,8 @@ export function getPreviewStyles(scale = 1) {
       marginTop: p(-s.padding),
       marginBottom: p(-s.padding),
       borderLeft: `1px solid ${s.borderColor}`,
+      borderTopRightRadius: p(8) - 1,
+      borderBottomRightRadius: p(8) - 1,
       backgroundColor: s.wrapperBg,
     } as CSSProperties,
 
@@ -292,18 +293,18 @@ export function createPreviewContent({ data, createElement, scale = 1 }: Screens
 
   return h('div', { style: styles.frame }, h('div', { style: styles.wrapper },
     // Left Column: All Moves
-    h('div', { style: { ...styles.allMoves, position: 'relative', overflow: 'hidden' } },
+    h('div', { style: { ...styles.allMoves, position: 'relative' } },
       // title && h('div', { style: styles.title }, title),
 
       h('div', { style: { display: 'flex', flexDirection: 'column' } },
         h('div', { style: styles.label }, isScrambleOfTheDay ? '🦜 Scramble of the Day' : 'Scramble'),
-        h('div', { style: { display: 'flex', overflow: 'hidden' } },
+        h('div', { style: { display: 'flex' } },
           h('div', { style: { ...styles.textBlock, whiteSpace: 'nowrap' } }, renderedScramble || scramble)
         )
       ),
 
       h('div', { style: styles.label }, isSolved ? 'Solution' : 'Partial Solution'),
-      h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1, marginBottom: 8 * scale, overflow: 'hidden' } },
+      h('div', { style: { display: 'flex', flexDirection: 'column', flex: 1, marginBottom: 8 * scale } },
         h('div', { style: { display: 'flex', flexDirection: 'column', gap: 1 * scale, marginTop: 8 * scale } }, ...solutionContent)
       ),
 
