@@ -3,38 +3,22 @@ import * as path from 'path';
 import {
   approximateFingertricks,
   evaluatePath,
-  executableMoves,
   loadFingertrickTable,
   nearestDistinctRival,
-  parseCsv,
   PENALTY_FEATURES,
   penaltyWeights,
 } from '../composables/recon/fingertrickApproximator';
-import type { FingertrickPath, GripPair, PenaltyCounts } from '../composables/recon/fingertrickApproximator';
-import type { Move3x3 } from '../utils/parser/cube3x3';
-import { cube3x3, ROTATE_3X3 } from '../utils/parser/cube3x3';
+import type { FingertrickPath, HandGrips, PenaltyCounts } from '../composables/recon/fingertrickApproximator';
+import { ROTATE_3X3 } from '../utils/parser/cube3x3';
 import { fingertrickFixtures, parseFixtureAlg } from './fingertrickFixtures';
 
 const COST_MARGIN_EPSILON = 1e-6;
 
 const ROOT = path.resolve(__dirname, '..');
-const PAIR_DATASET_PATH = path.join(ROOT, 'utils/reconz_data/f2l_pair_times.csv');
 const table = loadFingertrickTable(
   fs.readFileSync(path.join(ROOT, 'utils/fingertrickCategorical.csv'), 'utf8'),
   fs.readFileSync(path.join(ROOT, 'utils/fingertrickContacts.json'), 'utf8'),
 );
-
-function readPairAlgs(): Move3x3[][] | null {
-  if (!fs.existsSync(PAIR_DATASET_PATH)) return null;
-  const [header, ...records] = parseCsv(fs.readFileSync(PAIR_DATASET_PATH, 'utf8'));
-  const algColumn = header.indexOf('alg');
-  if (algColumn < 0) throw new Error(`${PAIR_DATASET_PATH} has no "alg" column`);
-  return records
-    .filter(record => record.length > algColumn)
-    .map(record => cube3x3.parse(record[algColumn]))
-    .filter(parsed => parsed.invalid.length === 0)
-    .map(parsed => parsed.moves);
-}
 
 function removeGripInfo(categories: string[]) {
   return categories
@@ -140,23 +124,6 @@ function runFullVerification() {
   }
 
   console.log(`\n${fingertrickFixtures.length} fixtures, ${mismatches} mismatches`);
-
-  const pairAlgs = readPairAlgs();
-  if (!pairAlgs) {
-    console.log(`\nPair dataset not found at ${PAIR_DATASET_PATH}; skipped the missing move token check.`);
-  } else {
-    const missingCounts = new Map<Move3x3, number>();
-    for (const moves of pairAlgs) {
-      for (const move of moves) {
-        const hasEntry = executableMoves(move).some(candidate => (table.entries.get(candidate)?.length ?? 0) > 0);
-        if (cube3x3.isRotation(move) || hasEntry) continue;
-        missingCounts.set(move, (missingCounts.get(move) ?? 0) + 1);
-      }
-    }
-    const missing = [...missingCounts].sort((a, b) => b[1] - a[1]);
-    console.log(`\nMove tokens in the pair dataset with no table entry: ${missing.length}`);
-    for (const [move, count] of missing) console.log(`  ${move.padEnd(4)} ${count}`);
-  }
 
   const tiltMismatches: string[] = [];
   const tiltMissing: string[] = [];
