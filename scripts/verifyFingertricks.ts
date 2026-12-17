@@ -163,7 +163,7 @@ function runFullVerification() {
   for (const entries of table.entries.values()) {
     for (const entry of entries.filter(entry => entry.roll === 0)) {
       const tiltedMove = ROTATE_3X3.x[entry.move];
-      const tiltedStart: GripPair = [entry.start[0] - 1, entry.start[1] + 1];
+      const tiltedStart: HandGrips = [entry.start[0] - 1, entry.start[1] + 1];
       const inRange = [...entry.start, ...tiltedStart].every(grip => Math.abs(grip) <= 1);
       const thumbsShareFace = tiltedStart[0] !== 0 && tiltedStart[0] === -tiltedStart[1];
       if (!inRange || thumbsShareFace) continue;

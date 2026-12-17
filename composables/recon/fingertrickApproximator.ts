@@ -31,13 +31,13 @@ function penaltyCost(counts: PenaltyCounts, weights: PenaltyWeights) {
   return PENALTY_FEATURES.reduce((sum, feature) => sum + weights[feature] * counts[feature], 0);
 }
 
-export type GripPair = [number, number];
+export type HandGrips = [number, number];
 
 type RollAmount = 0 | 1 | 2;
 
 type FingertrickEntry = {
   move: Move3x3;
-  start: GripPair;
+  start: HandGrips;
   discomfort: number | null;
   roll: RollAmount;
   category: string;
@@ -88,8 +88,8 @@ export type FingertrickTable = ContactRules & {
 
 type FingertrickStep = {
   category: string;
-  grip: GripPair;
-  span: GripPair;
+  grip: HandGrips;
+  span: HandGrips;
   written: Move3x3 | null;
   discomfort: number;
   penalties: PenaltyCounts;
@@ -387,7 +387,7 @@ export function parseCsv(text: string): string[][] {
   return records;
 }
 
-function categoryKey(move: string, [left, right]: GripPair, roll: RollAmount = 0) {
+function categoryKey(move: string, [left, right]: HandGrips, roll: RollAmount = 0) {
   return `${move}${left}${right}${roll ? `r${roll}` : ''}`;
 }
 
@@ -612,10 +612,10 @@ function buildRegripRow(hands: Hands): MatrixRegrip[] {
 
 function buildRotationRows(rotationDiscomfort: ReadonlyMap<Rotation3x3, number | null>) {
   const physicalRotations = new Set(ROTATIONS_3X3.flatMap(rotation => executableMoves(rotation)));
-  const homeThumbPairs = thumbRange.flatMap(leftThumb => thumbRange
+  const homeThumbHands = thumbRange.flatMap(leftThumb => thumbRange
     .filter(rightThumb => leftThumb === 0 || rightThumb === 0)
     .map(rightThumb => ({ leftThumb, leftSpan: handLimits.homeSpan, rightThumb, rightSpan: handLimits.homeSpan })));
-  const endHands = homeThumbPairs.filter(hands => holdsCube(hands)).map(handsIndex);
+  const endHands = homeThumbHands.filter(hands => holdsCube(hands)).map(handsIndex);
   const rows = new Map<Move3x3, MatrixRotation[][]>();
   for (const physical of physicalRotations) {
     const discomfort = rotationDiscomfort.get(physical as Rotation3x3) ?? 0;
@@ -704,7 +704,7 @@ function endHands(hands: Hands, entry: FingertrickEntry): Hands | null {
     : { ...hands, leftThumb: thumb, leftSpan: span };
 }
 
-export function executableMoves(move: Move3x3): Move3x3[] {
+function executableMoves(move: Move3x3): Move3x3[] {
   const writtenAsClockwiseDouble = cube3x3.amount(move) === 2;
   return writtenAsClockwiseDouble ? [move, cube3x3.make(cube3x3.layer(move), -2)] : [move];
 }
