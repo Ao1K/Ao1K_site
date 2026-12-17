@@ -8,10 +8,18 @@ This file contains an overview of the style and core concepts of the project. Im
 
 This project is for a speed cubing website.
 
+## NOTE: Cubing is NOT a topic you know
+
+AIs have not been extensively trained on cubing topics. Your knowledge on speedcubing and general cubing concepts is often misguided or wrong. You will often feel inclined to describe things using the wrong terminology.
+
+To work around this, use ground-truth information, like in ## Terminology below. Ask the prompter questions if terminology is missing or cubing concepts like geometry or speed solving technique become relevant.
+
 ## Terminology
 
 Cubing terms or jargon may be used in user prompts. When this occurs, refer to `/docs/cubing-term-definitions.md`.
 If the jargon is not listed, ask for a definition and then add it.
+
+"Pair" often means a corner-edge f2l pair. Avoid using the word "pair" in other contexts.
 
 "Slot" specifically only refers to one of the four locations that an f2l pair gets solved into (front-right, back-right, front-left, or back-left). Do not use the word "slot" to refer to other types of locations or any other concept.
 

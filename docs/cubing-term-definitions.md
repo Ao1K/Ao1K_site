@@ -6,7 +6,7 @@
 | Move | Any turn of the face or faces of the cube, including full cube rotations (x, y, z). |
 | Angle | The direction the cube is viewed at by the cuber. Changing the viewing angle fundamentally changes the "location" of a piece. x y and z moves change the angle of the cube. Sometimes, angle refers to a combination of a rotation and an AUF applied to a cube. |
 | LL | Last layer. The layer solved after F2L, on the U face. |
-| EO | Edge orientation. Solved for the LL when all four LL edges have their LL-color sticker facing up. |
+| EO | Edge orientation. Definitions: 1. A property of an edge piece where the edge is logically determined to be good or bad. The rule is the one in `pairEdgeOriented` (`composables/recon/f2lIntuitiveDetection.ts`). 2. The first substep of 2look OLL where the top edges are made to be oriented and the remaining edges are already oriented. 3. A step in ZZ where all edges are made to be oriented. |
 | CO | Corner orientation. Solved for the LL when all four LL corners have their LL-color sticker facing up. |
 | EP | Edge permutation. Solved when the LL edges sit in the right places relative to the rest of the cube. A pending AUF does not make it unsolved. |
 | CP | Corner permutation. Solved when the LL corners sit in the right places relative to the rest of the cube. A pending AUF does not make it unsolved. |
