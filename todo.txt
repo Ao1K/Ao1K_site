@@ -102,6 +102,8 @@ Best f2l:
 1. Take top solves
 2. Assume that their pair choice was optimal. Or manually filter weird solves.
 3. Tune an algorithm's weights so you get the max number of matches between top solves pair choice and the algorithm's pair choice
+  - abandon f2l speed estimation alg and just optimize for this? Can consider just a few factors this way
+  - but still need a speed estimation term in the equation?
 4. ship that
 
 Ctrl+K to search for algs... somewhere.
@@ -124,3 +126,5 @@ For speed of pair, current plan:
 
 
 R' U' R U' R' U R2' U' R' is wrong in compiled
+
+Fix move playback highlighting move+space and not just move.
