@@ -45,6 +45,7 @@ const loadDocs = (docs: CompiledDoc[]): Doc[] =>
 export interface Suggestion {
   moves: Move3x3[];
   time: number;
+  estimatedSeconds?: number;
   steps: string[];
   name?: string;
   hasEOsolved?: boolean;
@@ -2716,15 +2717,15 @@ export class SimpleCubeInterpreter {
     ];
 
     const llIndices = this.getLLindices(steps, stepTypes);
-    const algs: { moves: Move3x3[], name: string, steps: string[], frequency: number, algset: SuggestableLLStep }[] = [];
+    const algs: { moves: Move3x3[], name: string, steps: string[], frequency: number, estimatedSeconds?: number, algset: SuggestableLLStep }[] = [];
 
     llIndices.forEach(index => {
       const stepAlgs = this.LLsuggester!.getAlgsForStep(index.step, index.index, index.minMovements, refPieceOrigins);
-      stepAlgs.forEach(({ moves, frequency, offHand }) => {
+      stepAlgs.forEach(({ moves, frequency, estimatedSeconds, offHand }) => {
         if (offHand && !this.savedAlgs?.ll.has(llAlgKey(moves))) {
           return;
         }
-        algs.push({ moves, name: index.name, steps: [index.step], frequency, algset: index.step });
+        algs.push({ moves, name: index.name, steps: [index.step], frequency, estimatedSeconds, algset: index.step });
       });
     });
 
@@ -2732,6 +2733,7 @@ export class SimpleCubeInterpreter {
     const suggestions: Suggestion[] = algs.map(alg => ({
       moves: alg.moves,
       time: speedEstimator.calcScore(alg.moves),
+      estimatedSeconds: alg.estimatedSeconds,
       steps: alg.steps,
       name: alg.name,
       frequency: this.applyHandednessModifier(alg.moves, alg.frequency, this.handedness),
@@ -2744,7 +2746,7 @@ export class SimpleCubeInterpreter {
       (a, b) =>
         algsetPriority(b.algset) - algsetPriority(a.algset) ||
         (b.frequency ?? 0) - (a.frequency ?? 0) ||
-        a.time - b.time,
+        (a.estimatedSeconds ?? a.time) - (b.estimatedSeconds ?? b.time),
       this.savedAlgs,
     );
   }

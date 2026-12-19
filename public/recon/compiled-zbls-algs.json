@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-10-07T17:59:55.414Z",
+  "timestamp": "2026-12-19T18:10:20.830Z",
   "step": "zbls",
-  "totalAlgorithms": 1966,
+  "totalAlgorithms": 1952,
   "algorithms": [
     {
       "alg": "r' F' r",
@@ -14,18 +14,8 @@
       "eoValue": 0
     },
     {
-      "alg": "R' U2' R U' R' U R",
-      "hash": "dcakefghijblxaidnqtkabcdef",
-      "eoValue": 0
-    },
-    {
       "alg": "L' U2' L U L' U' L",
       "hash": "bjacefghidklhrflnbtwabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "L' U2' L U' L' U L",
-      "hash": "cjbaefghidklcjrgnetwabcdef",
       "eoValue": 0
     },
     {
@@ -84,11 +74,6 @@
       "eoValue": 0
     },
     {
-      "alg": "U' R' U2' R U' R' U R",
-      "hash": "cbdkefghijalxldcnqthabcdef",
-      "eoValue": 0
-    },
-    {
       "alg": "U' R U2' R' U' R U R'",
       "hash": "cbdiefghajkldjohbqtwabcdef",
       "eoValue": 0
@@ -106,11 +91,6 @@
     {
       "alg": "U L' U' L U2' L' U L",
       "hash": "ajdbefghickllirenctwabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U L' U2' L U' L' U L",
-      "hash": "djcbefghiakldcrlnhtwabcdef",
       "eoValue": 0
     },
     {
@@ -174,16 +154,6 @@
       "eoValue": 0
     },
     {
-      "alg": "U2 R' U2' R U' R' U R",
-      "hash": "backefghijdlxgcjnqteabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U2' R' U2' R U' R' U R",
-      "hash": "backefghijdlxgcjnqteabcdef",
-      "eoValue": 0
-    },
-    {
       "alg": "U2 R U R' U2 R U' R'",
       "hash": "dcaiefghbjklkogdaqtwabcdef",
       "eoValue": 0
@@ -206,16 +176,6 @@
     {
       "alg": "U L' U2' L U2' L' U L",
       "hash": "adcjefghibklgqdlnctwabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U2 L' U2' L U' L' U L",
-      "hash": "ajdcefghibklidranktwabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U2' L' U2' L U' L' U L",
-      "hash": "ajdcefghibklidranktwabcdef",
       "eoValue": 0
     },
     {
@@ -279,28 +239,8 @@
       "eoValue": 258
     },
     {
-      "alg": "U U2' R' U2' R U' R' U R",
-      "hash": "cbdkefghijalxldcnqthabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U' U2' R' U2' R U' R' U R",
-      "hash": "adbkefghijclxfjinqtbabcdef",
-      "eoValue": 0
-    },
-    {
       "alg": "U2 R U2 R2 U' R2 U' R'",
       "hash": "cdbkefghijaldjhxnqtaabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U U2' L' U2' L U' L' U L",
-      "hash": "bjadefghickljirfnbtwabcdef",
-      "eoValue": 0
-    },
-    {
-      "alg": "U' U2' L' U2' L U' L' U L",
-      "hash": "djcbefghiakldcrlnhtwabcdef",
       "eoValue": 0
     },
     {
@@ -324,11 +264,6 @@
       "eoValue": 0
     },
     {
-      "alg": "U2 U2' R' U2' R U' R' U R",
-      "hash": "dcakefghijblxaidnqtkabcdef",
-      "eoValue": 0
-    },
-    {
       "alg": "F' L' U' L F",
       "hash": "oubdefghajklimkdaqtwabcdef",
       "eoValue": 260
@@ -337,11 +272,6 @@
       "alg": "L F U F' L'",
       "hash": "aclnefghijkpeuglnqcwabcdef",
       "eoValue": 10
-    },
-    {
-      "alg": "U2 U2' L' U2' L U' L' U L",
-      "hash": "cjbaefghidklcjrgnetwabcdef",
-      "eoValue": 0
     },
     {
       "alg": "L2 U2 L' U' L U' L' U2 L'",

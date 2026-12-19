@@ -22,7 +22,7 @@ The alg pipeline flows from source data (`utils/raw*data.json`, `utils/ZBLL.xlsx
 - `scripts/output/new_<label>_algs.json`, with algs marked `"new": true`, for review
 - `scripts/output/repaired-<label>-algs.json`, the raw input after repairs
 
-`--dry-run` lists the paths that would be written and writes none of them. Run it after any change to raw alg data or to the compiler, suggester hashing, or AUF canonicalization. Can be slow for `zbll`.
+`--dry-run` lists the paths that would be written and writes none of them. Run it after any change to raw alg data or to the compiler, suggester hashing, or AUF canonicalization. `zbll` takes about two minutes, because it stores an `LLEstimator` time (`estimatedSeconds`) with each alg. Those times rank ZBLL suggestions.
 
 ### `y-move-algs`
 `scripts/generateYMoveAlgs.ts`. Generates F2L candidate algs shaped `trigger1 y/y' [AUF] trigger2`. trigger1 is an R or L trigger and trigger2 is an R, L, or F trigger, each shaped `X U* X'`. It drops pointless and inefficient combinations and keeps only cases where the target edge starts in a different slot than it ends in. Output records are `ExactAlg`s (`new: true, step: 'f2l', add_y: false`). **Writes `y-move-algs.json` at the repo root**, not in `utils/`. Copying any results into `rawGenericData.json` is manual. One-off generator.
@@ -47,7 +47,7 @@ The alg pipeline flows from source data (`utils/raw*data.json`, `utils/ZBLL.xlsx
 ## LL speed estimator
 
 ### `fit-ll-speed`
-`scripts/fitLLSpeedModel.ts`. Reads `utils/reconz_data/ll_step_times.csv`, `utils/fingertrickCategorical.csv`, and `utils/fingertrickContacts.json`. Compares `LLEstimator` with `AlgSpeedEstimator` (scaled to seconds) and simpler baselines on held-out steps, then prints errors by solver and label, the weights, the slowest and fastest categories, and the largest errors. **Overwrites `utils/llSpeedWeights.json` and `utils/fingertrickTable.ts`.** Exits 1 without writing if `LLEstimator` doesn't beat `AlgSpeedEstimator`, or if a fingertrick search fails. Takes about 25 s. Run it after editing the fingertrick CSV, contacts, or `penaltyWeights`.
+`scripts/fitLLSpeedModel.ts`. Reads `utils/reconz_data/ll_step_times.csv`, `utils/fingertrickCategorical.csv`, and `utils/fingertrickContacts.json`. Compares `LLEstimator` with `AlgSpeedEstimator` (scaled to seconds) and simpler baselines on held-out steps, then prints errors by solver and label, the weights, the slowest and fastest categories, and the largest errors. **Overwrites `utils/llSpeedWeights.json` and `utils/fingertrickTable.ts`.** Exits 1 without writing if `LLEstimator` doesn't beat `AlgSpeedEstimator`, or if a fingertrick search fails. Takes about 25 s. Run it after editing the fingertrick CSV, contacts, or `penaltyWeights`, then run `compile-algs zbll` to update the stored ZBLL times.
 
 ## Fingertrick approximator
 

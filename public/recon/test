@@ -1,0 +1,26 @@
+R B' U' B R'
+B R U' R' B'
+B' R U R' B
+R' B' U' B R
+B L' U' L B'
+B' L' U' L B
+L B U B' L'
+R B' U2 B R'
+B' R U2 R' B
+B L' U2 L B'
+B R U R' B'
+B' L' U L B
+L B U' B' L'
+R B U2' B' R'
+R B' R B R2'
+R' U2 R B' U B
+r U' r B r2'
+L' B U B' L
+R U2' B U2' B' R'
+B L U2 L' B'
+r2 U B2 U' r2'
+r B U' r B r2'
+R U' B U' B' U2' R'
+r U R' U R U2 B r'
+R U2 R' r U R' U R U2 B r'
+R' F2 r2 B r2 F R

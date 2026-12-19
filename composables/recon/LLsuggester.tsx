@@ -2,6 +2,7 @@ import type { CompilableLLStep, SuggestableLLStep } from './LLinterpreter';
 import { addPostAuf, llAlgKey } from '../algs/algMoves';
 import { cube3x3 } from '../../utils/parser/cube3x3';
 import type { Move3x3 } from '../../utils/parser/cube3x3';
+import llSpeedWeights from '../../utils/llSpeedWeights.json';
 
 export interface CompiledLLAlg {
   caseIndex: number;
@@ -9,6 +10,7 @@ export interface CompiledLLAlg {
   refPieceMovement: number; // the number of clockwise 90 degree turns of effective green-white piece to go from front-right to starting position of alg
   minMovements: number[]; // the number of clockwise 90 degree turns to go from starting position to the minimum key position
   frequency?: number; // how often this alg is used in competition solves
+  estimatedSeconds?: number;
 }
 
 export type LLAlg = Omit<CompiledLLAlg, 'alg'> & { moves: Move3x3[] };
@@ -30,7 +32,9 @@ const AUF_COST = [0, 1, 2, 1]; // none, U, U2, U'
 const AUF_PREFERENCE = [0, 1, 3, 2]; // tiebreaker: prefer no AUF, then U, U', U2
 const AUF_BY_CASE_INDEX: readonly Move3x3[][] = [[], ["U'"], ['U2'], ['U']];
 
-type ValidAlg = { moves: Move3x3[], frequency: number };
+const HALF_TURN_AUF_INDEX = 2;
+
+type ValidAlg = { moves: Move3x3[], frequency: number, estimatedSeconds?: number };
 
 export type LLAlgMatch = ValidAlg & { offHand: boolean };
 
@@ -147,7 +151,13 @@ export default class LLsuggester {
       });
 
       const fullAlg = addPostAuf([...AUF_BY_INDEX[bestPreAUF], ...alg.moves], AUF_BY_INDEX[bestPostAUF]);
-      validAlgs.push({ moves: fullAlg, frequency: alg.frequency ?? 0 });
+
+      const { startAuf, endAuf, halfTurns } = llSpeedWeights.weights;
+      const halfTurnAufCount = [bestPreAUF, bestPostAUF].filter(aufIndex => aufIndex === HALF_TURN_AUF_INDEX).length;
+      const aufSeconds = (bestPreAUF ? startAuf : 0) + (bestPostAUF ? endAuf : 0) + halfTurnAufCount * halfTurns;
+      const estimatedSeconds = alg.estimatedSeconds === undefined ? undefined : alg.estimatedSeconds + aufSeconds;
+
+      validAlgs.push({ moves: fullAlg, frequency: alg.frequency ?? 0, estimatedSeconds });
     });
     return validAlgs;
   }

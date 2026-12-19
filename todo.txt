@@ -124,7 +124,4 @@ For speed of pair, current plan:
  - Categorize every move of the solve into its most-likely category, like R'01
  - Use simple statistical analysis to calculate the weight of each move
 
-
-R' U' R U' R' U R2' U' R' is wrong in compiled
-
 Fix move playback highlighting move+space and not just move.

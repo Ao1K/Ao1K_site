@@ -13,6 +13,8 @@ import { SimpleCube } from '../composables/recon/SimpleCube';
 import { cube3x3 } from './parser/cube3x3';
 import type { Layer3x3, Move3x3, Rotation3x3 } from './parser/cube3x3';
 import AlgSpeedEstimator from '../composables/recon/AlgSpeedEstimator';
+import { estimateLLSeconds } from '../composables/recon/LLEstimator';
+import { addPostAuf } from '../composables/algs/algMoves';
 import type { CompiledLLAlg } from '../composables/recon/LLsuggester';
 import type { CompilableLLStep } from '../composables/recon/LLinterpreter';
 import { ollFrequencies, pllFrequencies } from './algFrequencies';
@@ -20,8 +22,8 @@ import { collapseAufGroups, canonicalizeAufHashes } from './collapseAufVariants'
 import { eoAngleOfAlg } from './canonicalizeAuf';
 
 const LL_REPAIR_ROTATIONS: Rotation3x3[] = ['x', "x'", 'x2', 'z', "z'", 'z2'];
-const U_ANGLE_MOVES = new Set<Move3x3>(['U', "U'", 'U2']);
-const Y_ANGLE_MOVES = new Set<Move3x3>(['y', "y'", 'y2']);
+const U_ANGLE_MOVES = new Set<Move3x3>(['U', "U'", 'U2', "U2'"]);
+const Y_ANGLE_MOVES = new Set<Move3x3>(['y', "y'", 'y2', "y2'"]);
 const LL_ANGLE_MOVES = new Set<Move3x3>(['U', "U'", 'U2', "U2'", 'y', "y'", 'y2', "y2'"]);
 const SETUP_LAYERS = new Set<Layer3x3>(['y', 'U', 'd']);
 const LEFT_SLOT_MOVES = new Set<Move3x3>(['L', "L'", 'L2']);
@@ -34,6 +36,8 @@ interface CompiledExactAlg {
   hash: string;
   eoValue: number;
 }
+
+type LLHand = 'righty' | 'lefty';
 
 type CompiledLLAlgMoves = Omit<CompiledLLAlg, 'alg'> & { moves: Move3x3[] };
 
@@ -106,6 +110,9 @@ export function compileAlgs({ types, emit, shouldContinue = () => true }: Compil
     const combined = [...angle, ...algMoves];
     const firstNonAngle = combined.findIndex(move => !U_ANGLE_MOVES.has(move) && !Y_ANGLE_MOVES.has(move));
     const leading = combined.slice(0, firstNonAngle === -1 ? combined.length : firstNonAngle);
+    if (leading.some(move => cube3x3.amount(move) === -2)) {
+      throw new Error(`Alg "${cube3x3.format(algMoves)}" can't start with U2' or y2'. Use U2 or y2 instead.`);
+    }
 
     const reordered: Move3x3[] = [];
     for (let i = 0; i < leading.length; i++) {
@@ -163,16 +170,16 @@ export function compileAlgs({ types, emit, shouldContinue = () => true }: Compil
       compileExactAlgorithms(prepareExactAlgs(zblsAlgs, 'zbls'), 'zbls');
     }
     if (selectedAlgTypes.has('oll')) {
-      compileLLalgorithms(rawOLLrightyAlgs, 'oll', 'oll-righty');
-      compileLLalgorithms(rawOLLleftyAlgs, 'oll', 'oll-lefty');
+      compileLLalgorithms(rawOLLrightyAlgs, 'oll', 'righty');
+      compileLLalgorithms(rawOLLleftyAlgs, 'oll', 'lefty');
     }
     if (selectedAlgTypes.has('pll')) {
-      compileLLalgorithms(rawPLLrightyAlgs, 'pll', 'pll-righty');
-      compileLLalgorithms(rawPLLleftyAlgs, 'pll', 'pll-lefty');
+      compileLLalgorithms(rawPLLrightyAlgs, 'pll', 'righty');
+      compileLLalgorithms(rawPLLleftyAlgs, 'pll', 'lefty');
     }
     if (selectedAlgTypes.has('zbll')) {
-      compileLLalgorithms(rawZBLLrightyAlgs, 'zbll', 'zbll-righty');
-      compileLLalgorithms(rawZBLLleftyAlgs, 'zbll', 'zbll-lefty');
+      compileLLalgorithms(rawZBLLrightyAlgs, 'zbll', 'righty');
+      compileLLalgorithms(rawZBLLleftyAlgs, 'zbll', 'lefty');
     }
   };
 
@@ -615,14 +622,18 @@ export function compileAlgs({ types, emit, shouldContinue = () => true }: Compil
 
   const findUniqueOldAlgSet = (expandedAlgs: ExpandedExactAlg[]) => {
     const algSet = new Set<ExactAlgMoves>();
+    const firstAlgByKey = new Map<string, ExpandedExactAlg>();
     expandedAlgs.forEach((alg) => {
       // Don't include new variants in the base set
       if (alg.new) return;
 
-      if (algSet.has(alg)) {
-        console.warn(`Duplicate algorithm detected in rawAlgs.tsx at index ${alg.originalIndex}`);
-        console.log({...alg});
+      const key = cube3x3.format(unprimeHalfTurns(alg.moves));
+      const firstAlg = firstAlgByKey.get(key);
+      if (firstAlg) {
+        console.warn(`Skipping duplicate ${alg.step} alg "${cube3x3.format(alg.moves)}" (${alg.step} index ${alg.originalIndex}). Already added from ${alg.step} index ${firstAlg.originalIndex}.`);
+        return;
       }
+      firstAlgByKey.set(key, alg);
       algSet.add(alg);
     });
     return algSet;
@@ -831,12 +842,27 @@ export function compileAlgs({ types, emit, shouldContinue = () => true }: Compil
     return withFrequencies;
   }
 
-  const compileLLalgorithms = (rawAlgs: string[], step: CompilableLLStep, label: string = step) => {
+  const addZBLLseconds = (compiledData: CompiledLLAlgMoves[], hand: LLHand): CompiledLLAlgMoves[] => {
+    console.log(`Estimating speed of ${compiledData.length} ${hand} ZBLL algs...`);
 
+    return compiledData.map(compiled => {
+      const movesWithoutEndRotation = addPostAuf(compiled.moves, []);
+      const rightyMoves = hand === 'lefty' ? cube3x3.mirror(movesWithoutEndRotation, 'M') : movesWithoutEndRotation;
+      const estimate = estimateLLSeconds(rightyMoves);
+      if ('error' in estimate) {
+        throw new Error(`Cannot estimate speed of "${cube3x3.format(compiled.moves)}": ${estimate.error}`);
+      }
+      return { ...compiled, estimatedSeconds: Math.round(estimate.seconds * 1000) / 1000 };
+    });
+  };
+
+  const compileLLalgorithms = (rawAlgs: string[], step: CompilableLLStep, hand: LLHand) => {
+
+    const label = `${step}-${hand}`;
     const algs = rawAlgs.map(alg => parseRawAlg(alg));
     const compiledData = identifyLLalgs(prepareLLAlgs(algs, step, label), step);
 
-    emitCompiledAlgs(step === 'zbll' ? compiledData : addLLfrequencies(compiledData, step), label);
+    emitCompiledAlgs(step === 'zbll' ? addZBLLseconds(compiledData, hand) : addLLfrequencies(compiledData, step), label);
   }
 
   /**
