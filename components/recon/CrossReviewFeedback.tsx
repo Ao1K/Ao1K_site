@@ -36,7 +36,7 @@ function CrossPanel({ cross, categories = [], ...playback }: CrossPanelProps) {
         <div className="flex flex-row gap-2 text-sm font-medium">
           {cross.isUserCross && <span className="rounded-t-sm bg-primary-400 px-1.5 text-dark">Your Solution</span>}
           {categories.length > 0 && (
-            <span className="text-dark_accent">{categories.map(category => CATEGORY_LABELS[category]).join(' && ')}</span>
+            <span className="text-dark_accent">{categories.map(category => CATEGORY_LABELS[category]).join(', ')}</span>
           )}
         </div>
       )}
