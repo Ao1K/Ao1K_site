@@ -1,0 +1,2168 @@
+solve_id,solver,pairs_left,alg,duration_s
+4151,Leo Borromeo,4,U R U' R',0.3333
+4151,Leo Borromeo,3,D' R' U2' R U' D,0.5167
+4151,Leo Borromeo,2,U' F U' F',0.6667
+4151,Leo Borromeo,1,R' U R U' U R' U R U' R' U' R,1.0000
+4152,Leo Borromeo,3,R' U2' R,0.2667
+4152,Leo Borromeo,2,U R U R' U' R U R',0.4500
+4152,Leo Borromeo,1,L U' L' U2 L U' L',0.5500
+4153,Leo Borromeo,3,R U' R' U R U' R' U2 R U' R',0.5667
+4153,Leo Borromeo,2,y' U R U R',0.4167
+4153,Leo Borromeo,1,y' U' R U R' d' L' U L,1.2000
+4154,Leo Borromeo,4,d' L U' L2' U L,0.6167
+4154,Leo Borromeo,3,U R U' R' U' R U R',0.6667
+4155,Leo Borromeo,4,U' D U' R' U' R D',0.5500
+4155,Leo Borromeo,1,U L' U' L y U' L U L',0.7833
+4156,Leo Borromeo,4,R' U' R,0.2167
+4156,Leo Borromeo,3,U' U' L' U L2 U' L',0.6167
+4156,Leo Borromeo,2,y' U2' R' U R U' R' U' R,0.7833
+4156,Leo Borromeo,1,U' R U2' R' U' R U' R2' F R F' U2' R' F R F',1.1500
+4157,Leo Borromeo,4,y' R U2' R' L U' L',0.6333
+4157,Leo Borromeo,3,L' U' L U' R' U' R U R' U' R,0.9833
+4157,Leo Borromeo,2,y' U' R' U2' R2 U R',1.1000
+4157,Leo Borromeo,1,y U R U' R',0.4167
+4158,Leo Borromeo,3,y' L' U L,1.3333
+4158,Leo Borromeo,2,y U R U R',0.4333
+4158,Leo Borromeo,1,y' U' R U' R' U R U' R',0.5500
+4159,Leo Borromeo,4,U R U2' R' L U' L',0.6167
+4159,Leo Borromeo,3,U U' U R U' R' U L' U' L,0.7833
+4159,Leo Borromeo,2,U R U R',0.2500
+4159,Leo Borromeo,1,y R U2' R' U' R U R',0.7333
+4160,Leo Borromeo,4,U R U R' U' R U R',0.6833
+4160,Leo Borromeo,3,U2 R' U' R,0.2667
+4160,Leo Borromeo,2,y' U' L' L U' L' U L U' F U' F',1.1667
+4160,Leo Borromeo,1,U2' F' U' F U R U' R',0.6833
+4161,Leo Borromeo,2,R U' R' U R U R',0.4167
+4161,Leo Borromeo,1,L' U' L U' L' U L,0.4833
+4162,Leo Borromeo,4,R U' R' U' L U L',0.4000
+4162,Leo Borromeo,3,U R' U' R,0.3000
+4162,Leo Borromeo,2,L' U' L R U' R',0.6333
+4162,Leo Borromeo,1,U2 L' U' L,0.2333
+4163,Leo Borromeo,4,U R U R' L U L',0.7167
+4163,Leo Borromeo,3,R' U R U' R' U' R,0.7333
+4163,Leo Borromeo,2,U' R U R',0.2667
+4163,Leo Borromeo,1,y' F' R U R' U' R' F R,0.8000
+4164,Leo Borromeo,1,L' U' L U' L' U L,0.4500
+4165,Leo Borromeo,3,U' U' y' U R' U2' R U R' U' R,1.2333
+4165,Leo Borromeo,2,y' U' R' U' R,0.4333
+4165,Leo Borromeo,1,R U R',0.3333
+4166,Leo Borromeo,2,y R U' R2' U' R,0.5333
+4166,Leo Borromeo,1,U R' D' R U' R' D F R F',1.0167
+4167,Leo Borromeo,4,R U R',0.3000
+4167,Leo Borromeo,3,U2' L' U L y U' R' U R,0.7667
+4167,Leo Borromeo,2,R U R' U2' L U' L',0.5167
+4167,Leo Borromeo,1,R U2' R' U R U' R',0.4833
+4168,Leo Borromeo,4,R' u' E' R y U' L' U L,0.9833
+4168,Leo Borromeo,3,R U R' U' R U' R' U R' U' R,0.7333
+4168,Leo Borromeo,2,D2 U' F' U F U' D2,1.0333
+4168,Leo Borromeo,1,U' L U2 L2' B L B',0.7333
+4185,Leo Borromeo,2,L U' L',0.2000
+4185,Leo Borromeo,1,U U' F' U' F U R U' R',0.7667
+5054,Feliks Zemdegs,3,y L' U L U' L U L',0.9833
+5054,Feliks Zemdegs,2,U L F' L' F L' U L,0.8000
+5054,Feliks Zemdegs,1,R' F R F',0.4833
+5055,Feliks Zemdegs,3,U R U' R' y' U' R' U R,0.7667
+5055,Feliks Zemdegs,2,U R U' R' U' L' U' L,0.8333
+5055,Feliks Zemdegs,1,R U' R',0.3000
+5056,Feliks Zemdegs,3,R U' R' U R U' R' U U R U' R',1.0667
+5056,Feliks Zemdegs,2,y' U R U R',0.8167
+5056,Feliks Zemdegs,1,y' U' R U R' U' F' U F,1.0167
+5057,Feliks Zemdegs,3,y U2 R' F R F' R' U' R,1.3000
+5057,Feliks Zemdegs,2,U y' U R' U2 R U' R' U R,1.2167
+5057,Feliks Zemdegs,1,U' F' U' F,0.3833
+5058,Feliks Zemdegs,2,U' R U R' U' R U R',0.4500
+5058,Feliks Zemdegs,1,U' L' U2 L U2' L' U L,0.7833
+5059,Feliks Zemdegs,4,y L U' L',0.5000
+5059,Feliks Zemdegs,3,U R U R' L' U L,0.5667
+5059,Feliks Zemdegs,2,U' R U' R',0.2667
+5060,Feliks Zemdegs,4,U' R U R' U R U' R',0.5333
+5060,Feliks Zemdegs,3,d R U' R' U' R U' R' L U2 L',0.9833
+5060,Feliks Zemdegs,2,y' U' R U2' R' U2 U R U R2' U2' R,1.6667
+5060,Feliks Zemdegs,1,R U' R' U R U' R' U2 R U R' U' R U' R',0.9500
+5068,Feliks Zemdegs,4,U' R U' R' F R' F' R,0.6167
+5068,Feliks Zemdegs,3,y' U y' R' U2' R L' U L,1.5333
+5069,Feliks Zemdegs,4,U2 y' R' U' R L U L',1.1500
+5069,Feliks Zemdegs,3,F' L F L',0.4333
+5071,Feliks Zemdegs,4,L' U L y L U L',0.7333
+5071,Feliks Zemdegs,3,U R U' R' y L U L',0.8333
+5071,Feliks Zemdegs,2,U' R U2' R' U' R U R',0.6500
+5071,Feliks Zemdegs,1,U2 L' U2 L y' U' R U R',1.1333
+5072,Feliks Zemdegs,2,U' R' U' R U R' U' R,1.0667
+5072,Feliks Zemdegs,1,y' L' U L y' U' R U R',0.9167
+5073,Feliks Zemdegs,4,R U R' U' L U L',0.8333
+5073,Feliks Zemdegs,3,u U' R U R' u',0.6000
+5073,Feliks Zemdegs,2,U' L' U L y' R' U2' R,0.8333
+5073,Feliks Zemdegs,1,U R U' R' y' R' U' U' R U2 R' U' R,1.3333
+5074,Feliks Zemdegs,4,U L' U L y' R' U2' R,0.7500
+5074,Feliks Zemdegs,3,U R U' R' U2 R U' R',0.4833
+5074,Feliks Zemdegs,2,y' U U R F U F' U2' R',1.6500
+5074,Feliks Zemdegs,1,U' R U R',0.2333
+5080,Feliks Zemdegs,4,U' L U2 L',0.3667
+5080,Feliks Zemdegs,3,y' R' U2' R2 U R',0.5833
+5080,Feliks Zemdegs,2,y U R U2' R' U F' U' F,0.9000
+5080,Feliks Zemdegs,1,R' U R d' R R' U' R U R',1.1667
+5082,Feliks Zemdegs,4,d R' U2' R U R' U2' R,0.7167
+5082,Feliks Zemdegs,3,U R U2' R' U R U' R',0.4833
+5082,Feliks Zemdegs,2,y' y' U R U' R2' U' R,1.0167
+5083,Feliks Zemdegs,2,y R U' R' U' R U R',0.9833
+5083,Feliks Zemdegs,1,U R' U2' R,0.2000
+5084,Feliks Zemdegs,4,d U R' U2' R U R' U' R,1.2167
+5084,Feliks Zemdegs,3,U R U' R' L U2 L',0.5167
+5084,Feliks Zemdegs,2,R U R' U' L' U' L,0.5667
+5084,Feliks Zemdegs,1,y' U' R' U R U' R' U R,0.5833
+5085,Feliks Zemdegs,3,U' U' L' U L y' R' U2' R,1.0667
+5085,Feliks Zemdegs,2,F U F' U L' U' L,0.8500
+5085,Feliks Zemdegs,1,U2 R U2' R' U2 R U' R',0.6167
+5086,Leo Borromeo,4,y R U' R' U' R U R',0.9000
+5086,Leo Borromeo,3,y' D D R U' R' D2,0.7667
+5087,Leo Borromeo,3,L' U L U' L' U' L,0.6500
+5088,Leo Borromeo,3,R U2' R' U R U' R',0.5167
+5088,Leo Borromeo,2,y' U L' U2 L U L' U' L,1.0667
+5088,Leo Borromeo,1,U U' R U' R' U' R U R',1.0500
+5089,Leo Borromeo,2,U R U R' y' U' R U R',0.7000
+5089,Leo Borromeo,1,y F' U' F R' F R F',1.3667
+5090,Leo Borromeo,3,R U U' R' y' U R U R' U' F U' F',1.4833
+5090,Leo Borromeo,2,R U R' D2 R U' R' D2,0.6000
+5090,Leo Borromeo,1,U F' U' F U' R U R',0.7833
+5091,Leo Borromeo,4,U' R U R',0.6167
+5091,Leo Borromeo,3,U R' U' R U2' L U L',0.5167
+5091,Leo Borromeo,2,U L' U L U' L' U L U2' L' U L,1.0500
+5091,Leo Borromeo,1,y U U' U R' F R F' U' R' F R F',1.2333
+5092,Leo Borromeo,4,L' U L,0.2000
+5092,Leo Borromeo,3,U' U2 y L' U' L U2' R U R',1.3667
+5092,Leo Borromeo,2,y U' R U' R' U R U' R' L U2 L',1.6000
+5092,Leo Borromeo,1,U2 R U' R',0.3500
+5093,Leo Borromeo,4,U L U' L',0.4000
+5093,Leo Borromeo,3,d' U' R U R' y' U R' U' R,0.8333
+5093,Leo Borromeo,2,U R U' R',0.2000
+5093,Leo Borromeo,1,U' L' U' L U' L' U L,0.6667
+5094,Leo Borromeo,3,R' U2' R2 U R',0.4667
+5094,Leo Borromeo,2,y U2' R' U R,0.5167
+5094,Leo Borromeo,1,R U2' R' U2 R U' R',0.5667
+5095,Leo Borromeo,4,L' U L U R' U' R,0.5333
+5095,Leo Borromeo,3,U' R U' R' U R U' R' U U R U' R',1.4167
+5095,Leo Borromeo,2,y' y' U R' U R2 U' R',0.7500
+5095,Leo Borromeo,1,y R U' R' U' R U R',0.5833
+5107,Tymon Kolasiński,3,D R U' R' U D',0.4167
+5107,Tymon Kolasiński,2,L' U L U L' U' L,0.6333
+5107,Tymon Kolasiński,1,U2 L U2 L F' L' F L',0.7833
+5108,Tymon Kolasiński,3,d R U' R',0.9667
+5108,Tymon Kolasiński,2,d' R' U' R,0.4333
+5108,Tymon Kolasiński,1,y' R' U R U' R' U' R,0.7333
+5109,Tymon Kolasiński,3,U R U' R' U2 y' R' U' R,0.9000
+5109,Tymon Kolasiński,2,R U' U' R' U R U R',0.7167
+5109,Tymon Kolasiński,1,U2 L U' L' U L U' L',1.0167
+5110,Tymon Kolasiński,4,U' R U' R' y R' U' R,0.6500
+5110,Tymon Kolasiński,3,y' R U' R' U' R U R',0.6333
+5110,Tymon Kolasiński,2,U y' R U' R',0.3833
+5110,Tymon Kolasiński,1,y' U U L' U' L d R U' R',1.0000
+5111,Tymon Kolasiński,2,R R' R U' R',0.5833
+5111,Tymon Kolasiński,1,y' L' U L d R U R',0.8167
+5112,Tymon Kolasiński,2,U2 L' U' L y' R' U' R,0.9167
+5112,Tymon Kolasiński,1,U' y F L' U' L U L F' L',0.9500
+5113,Tymon Kolasiński,2,y U2' L' U L U R U R',1.0000
+5113,Tymon Kolasiński,1,y' R U R' U' R U R',0.6000
+5178,Tymon Kolasiński,4,d y U L U2 L' U2 L U' L',1.4000
+5178,Tymon Kolasiński,3,U R U' R' U' L' U' L,0.8167
+5179,Tymon Kolasiński,1,U' L' U L U' y' R U' R',0.7667
+5181,Tymon Kolasiński,2,L U' L' U L' U' L,0.6333
+5181,Tymon Kolasiński,1,y R' U R,0.4333
+5182,Tymon Kolasiński,4,U R U' R',0.3500
+5182,Tymon Kolasiński,3,U2 L' U L U' L' U L,0.6500
+5182,Tymon Kolasiński,2,y U R U2' R2' U' R,0.6167
+5182,Tymon Kolasiński,1,U2 R U' R' U' L F' L' U L F L',0.9167
+5183,Tymon Kolasiński,3,U d R U2' R' U2 R U' R',0.9500
+5183,Tymon Kolasiński,2,U2' R' U R U' R' U' R,0.5333
+5183,Tymon Kolasiński,1,U2' L' U L y' R U R',1.0667
+5184,Tymon Kolasiński,2,d' L' U L d' R U' R',1.1833
+5184,Tymon Kolasiński,1,U2 y' L' U' L U' L F' L' F,0.9167
+5185,Tymon Kolasiński,1,L' U' L U2' L' U L,0.6333
+5186,Tymon Kolasiński,3,R U R' U' D R U R' D',0.7000
+5186,Tymon Kolasiński,2,R U' R' U R' U' R,0.7500
+5186,Tymon Kolasiński,1,U2 y' R' U' R,0.4167
+5187,Tymon Kolasiński,4,U f' L f,0.5833
+5187,Tymon Kolasiński,1,L' U L,0.2833
+5188,Tymon Kolasiński,2,y U2' L' U' L U' L' U L,0.7167
+5188,Tymon Kolasiński,1,U2 R U' R' U2 R U' R',0.7500
+5189,Tymon Kolasiński,4,U2' R U' R2' U R,0.6333
+5189,Tymon Kolasiński,3,U L U L' R U R',0.6333
+5189,Tymon Kolasiński,2,y' U' L' U L U' L' U' L,0.6500
+5189,Tymon Kolasiński,1,R U' R' d R' U' R U' R' U' R,0.9000
+5429,Feliks Zemdegs,4,R U2' R' y' L U L',0.9000
+5429,Feliks Zemdegs,3,R U' R' U' L' U' L,0.6667
+5429,Feliks Zemdegs,2,U R' U R y L' U' L,0.8333
+5429,Feliks Zemdegs,1,R U' R' d R' U' R U' R' U' R,0.9667
+5430,Feliks Zemdegs,4,y R' U R,0.5333
+5430,Feliks Zemdegs,3,U y' U R' U' R,0.5667
+5431,Feliks Zemdegs,2,R' U2' R d' L' U L,0.7333
+5431,Feliks Zemdegs,1,U' U' R U2' R' U R U' R',0.8667
+5432,Feliks Zemdegs,4,U' L' U L,0.3000
+5432,Feliks Zemdegs,3,U' U' R' U R U' R U R',0.7000
+5432,Feliks Zemdegs,2,y R U R' U' R U R',0.7667
+5432,Feliks Zemdegs,1,y R U' R' U R U' R' U' R U R' U' R U' R',1.2667
+5433,Feliks Zemdegs,4,y' R' U' R U' R' U' R,0.8333
+5433,Feliks Zemdegs,3,U' R U R' U' R U R',0.6667
+5433,Feliks Zemdegs,2,U y' R U' R' d R' U R U' R' U R,1.4000
+5433,Feliks Zemdegs,1,U' R U' R' U R R' R U R',0.9667
+5435,Feliks Zemdegs,4,R' U R U' R U R',0.4667
+5435,Feliks Zemdegs,3,y' R U' R' U' R U' R' U R U' R',0.8333
+5435,Feliks Zemdegs,2,y' R U2' R' d R' U' R,0.8333
+5435,Feliks Zemdegs,1,U U U R U' R' U' R' D' R U R' D R,1.4333
+5436,Feliks Zemdegs,4,U' L U2 L',0.4333
+5436,Feliks Zemdegs,3,U' R' U2 R L' U' L,0.8667
+5436,Feliks Zemdegs,2,U R U' R' f R f',0.8000
+5436,Feliks Zemdegs,1,U2 R U2' R' U2 R U' R',0.7000
+5437,Feliks Zemdegs,4,U R U' R' U R U' R',0.5333
+5437,Feliks Zemdegs,3,L' U L R' U R,0.4667
+5437,Feliks Zemdegs,2,y' L' U L R U2' R' U R U R' U' R U' R',1.9333
+5437,Feliks Zemdegs,1,U y' U R U2' R',0.4667
+5438,Feliks Zemdegs,3,U' R U' R' U R U R',0.5667
+5438,Feliks Zemdegs,2,y' U' U' R U' R' U R U' R',0.7667
+5438,Feliks Zemdegs,1,U' L U' L' U L U' L',0.6333
+5439,Feliks Zemdegs,2,U' R U' R' U L' U' L,0.5667
+5439,Feliks Zemdegs,1,U' R U' R' U R' F R F',1.1667
+5440,Feliks Zemdegs,4,U R U' R' U R' U' R,0.6333
+5440,Feliks Zemdegs,3,U' R U' R' U2 R U' R',0.5333
+5440,Feliks Zemdegs,2,d U L' U' L U2' L' U L,0.7000
+5440,Feliks Zemdegs,1,R U' R' U2 R U' R',0.5333
+5441,Feliks Zemdegs,3,U' L U L' y' U L' U' L,0.8000
+5441,Feliks Zemdegs,2,L U2 L' R U' R',0.8667
+5441,Feliks Zemdegs,1,y y U2 R U' R' U y' U R' U' R,1.2333
+5442,Feliks Zemdegs,3,U R U' U' R' L U L',0.8000
+5442,Feliks Zemdegs,2,d R' U R U' R' U R,0.7667
+5442,Feliks Zemdegs,1,d d R U' U' R2' F R F',1.4667
+5443,Feliks Zemdegs,4,R' U R,0.3667
+5443,Feliks Zemdegs,3,U y' U R' U R U' R U R',0.7333
+5443,Feliks Zemdegs,2,L' U L,0.3000
+5443,Feliks Zemdegs,1,y' L U L',0.5667
+5444,Feliks Zemdegs,4,U L' U L R U' R',0.6000
+5444,Feliks Zemdegs,3,y' U' R U' R' U' R R' R U' R2' F R F',2.1000
+5444,Feliks Zemdegs,2,U' L' U L,0.3000
+5444,Feliks Zemdegs,1,y R' U' R U R' U R d L U L',1.2000
+5456,Leo Borromeo,2,U2 R U' R' U y' R' U' R,0.6667
+5456,Leo Borromeo,1,U R U R' U' R U R',0.4833
+5457,Leo Borromeo,1,U F U F' U' L' U L,0.8333
+5458,Leo Borromeo,4,U L U' L',0.9500
+5458,Leo Borromeo,1,y' U' R U2' R' U2 R U' R',0.7000
+5459,Leo Borromeo,4,y' R U' R' L U' L',0.6333
+5459,Leo Borromeo,3,y' R U2' R' U L U L',0.6167
+5459,Leo Borromeo,2,U' y U R U' R' U' R U R',1.0500
+5459,Leo Borromeo,1,y' R U' R' U' R U' R' U R U' R',0.9500
+5460,Leo Borromeo,4,U' R' U R2 U' R',0.6167
+5460,Leo Borromeo,3,U y' U R U' R' U L U L',0.7000
+5460,Leo Borromeo,2,L' U L U' L' U' L,0.5000
+5460,Leo Borromeo,1,U' R U' R' U y' U R' U' R,0.7667
+5461,Leo Borromeo,4,U R' U' R,0.3333
+5461,Leo Borromeo,3,U' U L' U' L R U' R',0.7167
+5461,Leo Borromeo,2,L' U L U' L U L',0.4500
+5461,Leo Borromeo,1,y' U' U' U' R U R' U2 R U' R',1.0167
+5462,Leo Borromeo,3,y' L' U' L U R U' R',0.8667
+5462,Leo Borromeo,2,y' U2 U' F' U F U' L U' L',1.1500
+5462,Leo Borromeo,1,U R U2' R' U R' F R F',0.6333
+5463,Leo Borromeo,2,U' U U2' R U2' R2' U' R2 U' R',1.2833
+5463,Leo Borromeo,1,y' U R U' R' U' R R' R U R',1.0500
+5464,Leo Borromeo,3,U L' U L U' L' U L,0.9333
+5464,Leo Borromeo,2,y U L' U' L,0.4167
+5464,Leo Borromeo,1,U2' F' U' F R' F R F',0.8000
+5465,Leo Borromeo,4,y' U R' U' R,0.4000
+5465,Leo Borromeo,3,U' L' U L,0.4000
+5465,Leo Borromeo,2,U L U' L' R U' R',0.5667
+5465,Leo Borromeo,1,y U' R' U' R y U' R U R',1.0000
+5466,Leo Borromeo,4,R U' R',0.2333
+5466,Leo Borromeo,3,U2' L U' L',0.4333
+5466,Leo Borromeo,2,U y' U L' U2 L2 U L2' U L,1.0833
+5466,Leo Borromeo,1,U2' y' R' U2' R U R' U' R,1.0667
+5467,Leo Borromeo,4,U R U' R',0.3000
+5467,Leo Borromeo,3,U2' L' U L U' L' U L,0.5167
+5467,Leo Borromeo,2,y U R U2' R2' U' R,0.6333
+5467,Leo Borromeo,1,U2 R U' R' U' R U' R' y L' U L,1.2333
+5468,Leo Borromeo,4,R U R' U2 U' U' U' R U2' R',1.2167
+5468,Leo Borromeo,3,U y' L U L',0.6000
+5468,Leo Borromeo,2,U2 L' U' L U' L' U L,0.5167
+5468,Leo Borromeo,1,U R U2' R' U y' R' U' R,0.6833
+5469,Leo Borromeo,3,U' U L' U L U' L U L',0.6000
+5469,Leo Borromeo,2,U' R U R' U' L' U L,0.5333
+5469,Leo Borromeo,1,y' U' R' U2' R U R' U' R,0.9000
+5470,Leo Borromeo,4,R U R' L U' L',0.5500
+5470,Leo Borromeo,3,U2 L' U L R' U R,0.6667
+5470,Leo Borromeo,2,U' R U R' U' R U R',0.4333
+5470,Leo Borromeo,1,y' U' R U R' U' R U R',0.5500
+5471,Leo Borromeo,3,U' R' U R U' R U F F' R',1.9833
+5471,Leo Borromeo,2,U D D L' U L U' D2,1.0333
+5471,Leo Borromeo,1,L' U' L U' L' U' L,0.4833
+5472,Leo Borromeo,4,R U2' R' U' L U' L',0.5500
+5472,Leo Borromeo,3,U' R U' R' U R' U2' R,0.6000
+5472,Leo Borromeo,2,U L' U' L,0.3167
+5472,Leo Borromeo,1,U R U' R' r U' r' U U r U r',1.0000
+5473,Leo Borromeo,4,R U2' R',0.3333
+5473,Leo Borromeo,3,U L' U2 L U' L' U L,0.5833
+5473,Leo Borromeo,2,U' R' U R,0.3667
+5473,Leo Borromeo,1,y' U' L' U' L U L' U' L,0.7000
+5474,Leo Borromeo,3,U R U' R' y' U' L' U' L,0.6333
+5474,Leo Borromeo,2,U y U L' U L U R U R',0.8500
+5474,Leo Borromeo,1,L' U U L U' L' U L,0.7500
+5700,Dylan Miller,4,y' L U2 L',0.3667
+5700,Dylan Miller,3,U D' U R U' R' D,1.2000
+5700,Dylan Miller,2,R U' R' L' U L,0.6000
+5700,Dylan Miller,1,U' R U2' R' U' R U R',0.8667
+5701,Dylan Miller,4,E' D' R U' R' U' L U L',0.8667
+5701,Dylan Miller,3,y' U' R' U R L U' L',0.8333
+5701,Dylan Miller,2,y L' U L,0.3667
+5701,Dylan Miller,1,y' U' R' U2' R U R' U' R,1.1000
+5702,Dylan Miller,4,y' U2' L U L',0.7667
+5702,Dylan Miller,3,U R' U' R2 U R2' U' R,0.7000
+5702,Dylan Miller,2,U L' U L,0.5333
+5702,Dylan Miller,1,y' U R' U' R U' R' U' R,0.7667
+5703,Dylan Miller,4,R' U R,0.4667
+5703,Dylan Miller,3,L' U' L y' U' L' U L,0.9667
+5704,Dylan Miller,4,L' U' L U' L' U L,0.7667
+5704,Dylan Miller,3,U2 y R' U2' R U R' U' R,1.3333
+5704,Dylan Miller,2,U' R U R' U' F U' F',1.0667
+5704,Dylan Miller,1,R U R' U' R U' R' U R' F R F',1.0333
+5705,Dylan Miller,4,U2' R U R',0.4667
+5705,Dylan Miller,3,L' L U' L' U L R' U2' R,0.8333
+5705,Dylan Miller,2,y' U' R U' R' U2 L' U' L,1.0333
+5705,Dylan Miller,1,U' R U' R' U2 R U' R',0.6000
+5758,Patrick Ponce,4,R U2' R' L U' L',0.5333
+5758,Patrick Ponce,3,y' R' U R U' R' U' R,0.8000
+5758,Patrick Ponce,2,U' L' U2 L2 U L2' U L,0.6333
+5758,Patrick Ponce,1,R U' R' y' R' U' R,0.6667
+5759,Patrick Ponce,4,U2 R U' R' U R U R',0.5000
+5759,Patrick Ponce,1,R U' R' U d R' U' R,1.4000
+5760,Patrick Ponce,3,U' y U' R U' R' U R U' R',0.7000
+5760,Patrick Ponce,2,y' R U' R' U' L U' L',0.5667
+5760,Patrick Ponce,1,y' U' R' U R R' U R U' R' U' R U' R' U R,1.7667
+5761,Patrick Ponce,3,R' U R U' R' U' R,0.6333
+5761,Patrick Ponce,2,U' U' L' U L2 U' L',0.6333
+5761,Patrick Ponce,1,U' L' U' L U L' U' L,0.8333
+5762,Patrick Ponce,3,U' R U' R' U' R' U' R,0.9667
+5762,Patrick Ponce,2,U L' U2 L U' L' U L,0.7000
+5762,Patrick Ponce,1,y' U R' U R U2' R' U2 R,0.9000
+5763,Patrick Ponce,4,U' F U' F',0.4333
+5763,Patrick Ponce,1,y' U' R U2' R' U R' F R F',0.8333
+5764,Patrick Ponce,4,U' R' U R U' R' U R,0.5333
+5764,Patrick Ponce,3,y' U' R' U' R,0.4667
+5765,Patrick Ponce,3,U2' R U R' y' L U' L',1.4667
+5765,Patrick Ponce,2,U R U2' R' U' R U R',0.6667
+5765,Patrick Ponce,1,U' y U' R U2' R' U2 R U' R',0.9333
+5766,Patrick Ponce,3,U' R U' M' B' r',0.5000
+5766,Patrick Ponce,2,L' L L' U L U L' U' L U L' U' L,1.3000
+5766,Patrick Ponce,1,F' U F R' F R F',0.7333
+5767,Patrick Ponce,4,U' R U' R' U R U' R',0.4667
+5767,Patrick Ponce,3,y' R U R' U' R U R' y' R U R',1.0333
+5767,Patrick Ponce,2,U2 R' F U2' F' R,0.6667
+5767,Patrick Ponce,1,R U' R2' U' R U' R U R' U R U R',1.2000
+5768,Patrick Ponce,1,U' y U R U' R' U' y L' U L,0.9333
+5769,Patrick Ponce,4,L' U L y' U R' U R,0.7333
+5769,Patrick Ponce,1,R U' R' U2 R U' R',0.4000
+5825,Patrick Ponce,4,L' U' L,0.5667
+5825,Patrick Ponce,1,y' d U R U' R' U R U' R2 F R F',1.0000
+5826,Patrick Ponce,1,U y' U U R U R' U2 R U' R' U R U' R',1.4667
+5827,Patrick Ponce,2,y' d F' R' U' R F,1.2333
+5827,Patrick Ponce,1,U' R U' R' U R U R',0.8000
+5828,Patrick Ponce,4,U R' U R L' U L,1.0333
+5828,Patrick Ponce,3,y R U' R' y' U' R' U R,1.0333
+5828,Patrick Ponce,2,d U' U R' U2' R U R' U2' R,1.2000
+5828,Patrick Ponce,1,L' U L U L' U' L,0.5667
+5829,Patrick Ponce,4,L U L',0.3000
+5829,Patrick Ponce,3,U U2' R U R' D U' U' D' R U R' U2 R U' R',1.8000
+5829,Patrick Ponce,2,U L' U' L d' L U L',0.7333
+5829,Patrick Ponce,1,R U' R' U' R U R',0.4667
+5830,Patrick Ponce,4,L' U L2 U' L',0.4000
+5830,Patrick Ponce,1,U' R U R' U' R U R',0.5333
+5831,Patrick Ponce,2,y' R U2' R' U R U' R',0.7333
+5831,Patrick Ponce,1,U' R' U R' F R F' R,0.6333
+5832,Patrick Ponce,4,y U' L' U L2 U' L',0.6667
+5832,Patrick Ponce,3,U' U' L' U L R U R',0.8333
+5832,Patrick Ponce,2,D2 L' U' L D2',0.6333
+5832,Patrick Ponce,1,y U R U R' U R U' R',0.7333
+5833,Patrick Ponce,3,d R U2 R' U R U' R' y R R' U R U' R' U' R' U' R,1.7333
+5833,Patrick Ponce,2,y' R' U R U' R' U R,0.6000
+5833,Patrick Ponce,1,U' R U' R' U y' R' U2' R U R' U2' R,1.2000
+6149,Dylan Miller,4,U' R' U R,0.6667
+6149,Dylan Miller,3,U' R U' R' U R U' R' U2 R U' R',0.8333
+6149,Dylan Miller,2,L U2 L' U' L U2 L',1.0667
+6149,Dylan Miller,1,U L' U L U2' L' U L,0.5667
+6150,Dylan Miller,4,R U' R2' U R,0.5333
+6150,Dylan Miller,3,U' R U R' y' U R U R' r' U' R U M',1.6000
+6150,Dylan Miller,2,R' B B' D' R U' R' D R U R U' R',1.5000
+6150,Dylan Miller,1,U2 y' R U R' U' R U R',0.8667
+6151,Dylan Miller,4,d' R U' R2' U' R,0.9667
+6151,Dylan Miller,3,U U' R U R' U L' U L y' U' L' U L,1.4333
+6151,Dylan Miller,2,y U2 l F' l' U' F U' F',0.8000
+6151,Dylan Miller,1,U U R U' R' U R U' R' U2 R U' R',1.2000
+6152,Dylan Miller,4,U R U R' U' L' U L,0.6333
+6152,Dylan Miller,3,U R U' R2' U R,0.9000
+6152,Dylan Miller,2,U' R U R' U' R U R',0.6000
+6152,Dylan Miller,1,d L' U L U2' L' U L,1.2333
+6153,Dylan Miller,4,R U R2' U' R,0.4333
+6153,Dylan Miller,3,y' U' R U R' U' R U' R2' U' R,1.5667
+6153,Dylan Miller,2,U' R U2' R' U' F U' F',0.7333
+6153,Dylan Miller,1,R U' R' U y' R' U' R U' R' U' R,0.8333
+6154,Dylan Miller,4,y' U L U2 L' U' L U L',1.0333
+6154,Dylan Miller,3,U2' R U R' U' R U2' R',1.1000
+6154,Dylan Miller,2,U' d' L U2 L' U L U' L',0.9000
+6154,Dylan Miller,1,y' U' R' U' R,0.5667
+6155,Dylan Miller,4,D L' U' L U D',1.0667
+6155,Dylan Miller,3,R' U R2 U' R',0.4667
+6155,Dylan Miller,2,U2' L' U2 L U L' U' L,0.8333
+6155,Dylan Miller,1,y U2' U R U' R' U R U' R2' F R F',1.3000
+6156,Dylan Miller,4,L U L',0.3000
+6156,Dylan Miller,3,D R U R' U R U' R' D',1.3333
+6156,Dylan Miller,2,U' F' U' F U R U' R',0.8333
+6156,Dylan Miller,1,U' R' U' R y U R U' R',0.9000
+6157,Dylan Miller,4,d' R U' R' L U' L' d' R U' R' L U' L',1.7333
+6157,Dylan Miller,3,d R U' R',0.4000
+6157,Dylan Miller,2,y U R U' y F' R U R',2.0000
+6157,Dylan Miller,1,y' R' F R F',0.9667
+6159,Dylan Miller,4,L' U L R' U R,0.6333
+6159,Dylan Miller,3,U' L' U L,0.4000
+6159,Dylan Miller,2,R U2' R' U' L U L',0.6667
+6159,Dylan Miller,1,R U2' R' U2 R U' R',0.7667
+6190,Dylan Miller,4,y' R U R' U R U' R',0.9333
+6190,Dylan Miller,3,U' R' U R F U F',0.8000
+6190,Dylan Miller,2,U R' U' R U R' U' R,0.5333
+6190,Dylan Miller,1,U' L U' L' U' L U2 L' y' F U' F' U' L' U L,1.9667
+6191,Dylan Miller,4,R' U R,0.5000
+6191,Dylan Miller,3,y' U' R U R' y' U' R' U R,0.8000
+6191,Dylan Miller,2,y' U R' U2' R U F U F',1.6000
+6191,Dylan Miller,1,U R' U R U' d' R U R',0.8000
+6198,Ruihang Xu,3,U' U' R U R' y' R U2' R',0.9667
+6198,Ruihang Xu,2,L' U L R' U R,0.4000
+6198,Ruihang Xu,1,y' U2' R U' R' U R U R',0.7000
+6199,Ruihang Xu,2,R U' R' y' U' R' U R,0.6333
+6199,Ruihang Xu,1,y U' L' U L U L' U L U' L' U L,0.7333
+6207,Matty Hiroto Inaba,4,U2 L' U' L U' L' U L,0.5333
+6207,Matty Hiroto Inaba,3,U' y U' R' U' R U' R' U R,0.8667
+6207,Matty Hiroto Inaba,2,U' R U R' U' R U' R' y' U R' U' R,0.8333
+6207,Matty Hiroto Inaba,1,U2' y L' U2 L U' L' U L,0.9000
+6208,Matty Hiroto Inaba,4,R' U2' R U R' U' R,0.6333
+6208,Matty Hiroto Inaba,3,U R U R' U' R U2' R',0.9667
+6208,Matty Hiroto Inaba,2,y' R U' R',0.3000
+6208,Matty Hiroto Inaba,1,y' R U' R' U2 R U' R',0.7333
+6209,Matty Hiroto Inaba,4,U L U L',0.3333
+6209,Matty Hiroto Inaba,3,U R U R' U2' R U R',0.5667
+6209,Matty Hiroto Inaba,2,L' U' L U R' U2' R,0.4667
+6209,Matty Hiroto Inaba,1,L' U L y' R U2' R',0.6667
+6210,Matty Hiroto Inaba,4,L' U L U' L U L',0.4000
+6210,Matty Hiroto Inaba,3,U L' U L R' U R,0.7667
+6210,Matty Hiroto Inaba,2,y' R' U' R R' U' R U R' U' R,1.0000
+6210,Matty Hiroto Inaba,1,U R U R',0.2333
+6211,Matty Hiroto Inaba,4,U L U2 L2' U' L,0.6000
+6211,Matty Hiroto Inaba,3,U' y U' L' U2 L U' L' U L,0.9000
+6211,Matty Hiroto Inaba,2,U R U' R' y L' U' L,0.9333
+6211,Matty Hiroto Inaba,1,y L' U' L U L' U' L,0.7667
+6213,Matty Hiroto Inaba,2,d' U' R U R',0.3667
+6213,Matty Hiroto Inaba,1,y' R U' R' U R U' R',0.5000
+6214,Matty Hiroto Inaba,3,U' R U R',0.2333
+6214,Matty Hiroto Inaba,2,y' y' U' R' U' R2 U2' R',1.4667
+6214,Matty Hiroto Inaba,1,U' R' U R U' R' R U' U R' U' R,0.9000
+6215,Matty Hiroto Inaba,3,U R' U2' R U' R' U R,0.5333
+6224,Tymon Kolasiński,1,R U R',0.2333
+6225,Tymon Kolasiński,2,U' R U R' U' F U F',0.6000
+6225,Tymon Kolasiński,1,U2 R U' R',0.4333
+6225,Tymon Kolasiński,1,U' R' F R2 U' R' U' R U R' F' U',0.7933
+6308,Tymon Kolasiński,2,L' U L U' L' U' L,0.5000
+6308,Tymon Kolasiński,1,U R U' R' y' R' U' R,0.5667
+6309,Ruihang Xu,4,R U' R',0.1667
+6309,Ruihang Xu,3,y y R U' R' U' F U' F',0.8667
+6309,Ruihang Xu,2,R U R',0.2000
+6309,Ruihang Xu,1,y U' R U R' U2 R U' R',0.7667
+6310,Tymon Kolasiński,3,y' U' L' U L U L' U' L,0.7000
+6310,Tymon Kolasiński,2,D' R U R' D,0.3667
+6310,Tymon Kolasiński,1,R U' R' U R U2' R' U R U' R',0.6000
+6311,Tymon Kolasiński,4,L U2 L' U' L U L',0.4333
+6311,Tymon Kolasiński,1,R U R' U R U' R',0.4667
+6312,Ruihang Xu,2,y U' R U' R',0.8000
+6312,Ruihang Xu,1,U L' U L U L' U' L,1.0333
+6313,Tymon Kolasiński,1,U' L U' L' U L U2' L' U L U L',0.9667
+6314,Tymon Kolasiński,2,U R' U2' R U' R' U R,0.7000
+6314,Tymon Kolasiński,1,U2 L' l U' R' F R U M',0.6000
+6315,Tymon Kolasiński,2,R' L' U2 L R,0.5333
+6315,Tymon Kolasiński,1,U' L' U' L U2' U U' L' U L U' L' U L,1.2667
+6316,Tymon Kolasiński,4,U L U L',0.2667
+6316,Tymon Kolasiński,3,U R' U' R L' U' L,0.5667
+6316,Tymon Kolasiński,2,y R U' R',0.4333
+6316,Tymon Kolasiński,1,U L' U L F' L F L',1.2667
+6317,Tymon Kolasiński,3,d' L' U L U' L U L',0.5667
+6317,Tymon Kolasiński,2,y' U2' R U R' U R U' R',1.2000
+6317,Tymon Kolasiński,1,y U U' U R U' R' U R U R',0.7333
+6318,Tymon Kolasiński,3,R' U R,0.2000
+6318,Tymon Kolasiński,2,y' R' U R U' R' U2 R U' R' U' R,0.8667
+6318,Tymon Kolasiński,1,R U' R' d R' U R,0.7000
+6319,Tymon Kolasiński,3,U L U' L' U L U' L',0.8667
+6319,Tymon Kolasiński,2,R U' R' U' R U R',0.4333
+6319,Tymon Kolasiński,1,U' L F' L' F L' U L,0.5667
+6320,Tymon Kolasiński,2,R' D' R U' R' D R U R U' R',0.8333
+6320,Tymon Kolasiński,1,y' R U R' d' L' U L,0.6667
+6321,Tymon Kolasiński,2,U U' R U R' L U L',0.7000
+6321,Tymon Kolasiński,1,U R U R' U2 R U' R2' F R F',1.0000
+6322,Tymon Kolasiński,3,U' R U R2' U2' R,0.5333
+6323,Tymon Kolasiński,3,L' U L2 U' L',0.4333
+6324,Tymon Kolasiński,3,L' U' L U' R U' R' U R U' R',0.7000
+6325,Tymon Kolasiński,3,y' U' R' U R D' R U' R' D,1.2000
+6326,Tymon Kolasiński,1,U' R U' R' U2 y' R' U' R,0.8333
+6365,Matty Hiroto Inaba,2,U' U' L' U2 L2 U y' F',1.0667
+6365,Matty Hiroto Inaba,1,R U' R2' F R F',0.5667
+6366,Ruihang Xu,4,U L U' L',0.4333
+6366,Ruihang Xu,3,R U' R' U' R U R' U' R U R',0.6333
+6366,Ruihang Xu,2,U R' U' R L' U L,0.3667
+6366,Ruihang Xu,1,U R' U' R U' R' U R,0.4333
+6367,Tymon Kolasiński,4,d L U L',0.4667
+6367,Tymon Kolasiński,3,R' U' R L' U L,0.5000
+6367,Tymon Kolasiński,2,d' U' L' U L U' L' U L,0.5667
+6367,Tymon Kolasiński,1,U R U R' U R R' U' R' F R F',0.7667
+6368,Tymon Kolasiński,3,R' U R,0.2000
+6368,Tymon Kolasiński,2,R U R' U' R U R',0.4333
+6368,Tymon Kolasiński,1,y' y U' L U2 L' U L U L' U L U' L',1.2000
+6369,Tymon Kolasiński,4,U U' R' U' R,0.5333
+6369,Tymon Kolasiński,3,U' L U2 L' U' L U L',0.5333
+6369,Tymon Kolasiński,2,U2' L' U2 L U L' U' L,0.6667
+6369,Tymon Kolasiński,1,R U2' R' U2 R U' R',0.4667
+6370,Tymon Kolasiński,1,U R' U' R,0.2333
+6371,Tymon Kolasiński,2,L' U L U L' U' L,0.5000
+6371,Tymon Kolasiński,1,d R' U R,0.4333
+6374,Matty Hiroto Inaba,2,R U' R',0.2667
+6374,Matty Hiroto Inaba,1,U y' R U' R' U R U' R2' F R F',0.7000
+6375,Matty Hiroto Inaba,4,U' R U2' R' U2' f R f',0.6667
+6375,Matty Hiroto Inaba,3,R U2' R' L U' L',0.6000
+6375,Matty Hiroto Inaba,2,y' R U R' U R U R',0.7667
+6375,Matty Hiroto Inaba,1,U2 R' U2' R U' R' U R,0.5667
+6376,Matty Hiroto Inaba,4,L' U' L U' L' U L,0.5333
+6376,Matty Hiroto Inaba,3,U' R U' x' M' U' L',0.7667
+6376,Matty Hiroto Inaba,2,R U2' R' y U R U' R',0.7000
+6377,Matty Hiroto Inaba,4,L U L',0.3000
+6377,Matty Hiroto Inaba,3,R' U2' R U' L' U' L,0.5333
+6377,Matty Hiroto Inaba,2,U' R' U2' R U R' U2' R,0.6000
+6377,Matty Hiroto Inaba,1,U2' R U R' U' R U R',0.7333
+6378,Matty Hiroto Inaba,4,L' U L,0.2000
+6378,Matty Hiroto Inaba,3,R' U R U L U L',0.5667
+6378,Matty Hiroto Inaba,2,R' U R U' R U R' U R U' R',0.7333
+6378,Matty Hiroto Inaba,1,d' U' R U2' R' U' R U R',0.7000
+6379,Matty Hiroto Inaba,4,L' U2 L,0.2333
+6379,Matty Hiroto Inaba,1,L' U L U L' U' L,0.3333
+6380,Matty Hiroto Inaba,4,L' U L U R U R',0.4667
+6380,Matty Hiroto Inaba,3,L U L',0.1667
+6380,Matty Hiroto Inaba,2,U2 R U2' R2' U' R2 U' R',0.7000
+6380,Matty Hiroto Inaba,1,U' L' U' L y' U2 R U2' R',0.7000
+6415,Matty Hiroto Inaba,3,y' F' U' F R U2' R' U' R U R',1.1000
+6415,Matty Hiroto Inaba,2,U L U2 L' U' L U2 L',0.7000
+6415,Matty Hiroto Inaba,1,U L' U' L y' r R' U R U' r',1.0333
+6416,Matty Hiroto Inaba,4,L' U' L,0.3000
+6416,Matty Hiroto Inaba,3,U' L U L' U L U' L',0.4333
+6416,Matty Hiroto Inaba,2,U R U' R2' U' R,0.4000
+6416,Matty Hiroto Inaba,1,R U' R' U y' U R' U' R,0.5667
+6417,Matty Hiroto Inaba,3,y' y U L' U' L U' L' U L2 U' L',1.2333
+6417,Matty Hiroto Inaba,2,y' R' U R,0.3667
+6417,Matty Hiroto Inaba,1,U R' F' R U R U' R' F,0.5333
+6418,Matty Hiroto Inaba,4,R U' R' U R' U' R,0.4333
+6418,Matty Hiroto Inaba,3,y' U R U' R2' U R,0.5000
+6445,Tymon Kolasiński,3,L' U2 L2 U L',0.5667
+6445,Tymon Kolasiński,2,y U' R U R' U R U' R',0.6000
+6445,Tymon Kolasiński,1,d' R' U' R,0.3667
+6446,Tymon Kolasiński,4,L U L',0.4000
+6446,Tymon Kolasiński,3,U R U R' U R U' R',0.6000
+6446,Tymon Kolasiński,2,d' L U L',0.6000
+6446,Tymon Kolasiński,1,R U R' d' L' U L,0.6333
+6447,Tymon Kolasiński,3,L' U' L,0.2667
+6447,Tymon Kolasiński,2,d' L' U2 L2 F' L' F,0.6333
+6447,Tymon Kolasiński,1,U' R' U R,0.3667
+6448,Tymon Kolasiński,1,d R' U' R U' R' U' R,0.6667
+6449,Tymon Kolasiński,2,U' L' U' L U2' L' U L,0.8667
+6449,Tymon Kolasiński,1,R U R' U2 R U' R',0.6667
+6450,Tymon Kolasiński,4,L' U L,0.2000
+6450,Tymon Kolasiński,3,y R U' R' U R' U' R,0.5333
+6450,Tymon Kolasiński,2,U2 y' R' U R,0.7000
+6450,Tymon Kolasiński,1,U' r U' R' U R U r',1.0333
+6451,Tymon Kolasiński,2,L' U L U' L' U L,0.4000
+6451,Tymon Kolasiński,1,d' L' U L2 F' L' F,0.5000
+6452,Tymon Kolasiński,2,U' L' U L,0.4000
+6452,Tymon Kolasiński,1,R U' R' y' R' U' R,0.7667
+6453,Tymon Kolasiński,2,R U' R' U R U' R' U2 R U' R',0.6333
+6453,Tymon Kolasiński,1,y' U' R U R',0.4000
+6453,Tymon Kolasiński,1,R' F R2 U' R' U' R U R' F' U2',1.3267
+6454,Tymon Kolasiński,3,U' L U L',0.3667
+6454,Tymon Kolasiński,2,u' R U R' E',1.0000
+6454,Tymon Kolasiński,1,R U R' U R U R',0.2667
+6455,Tymon Kolasiński,2,U R' U' R U' R' U R,0.4667
+6455,Tymon Kolasiński,1,y' U' R' U2 R U2' R' U R,0.7667
+6457,Tymon Kolasiński,4,R' U R U' R' U' R,0.4667
+6457,Tymon Kolasiński,3,U' L' U2 L U2' L' U L,0.5667
+6457,Tymon Kolasiński,2,L U' L' U L U' L',0.9667
+6457,Tymon Kolasiński,1,R U2' R' U R U' R',0.8000
+6458,Tymon Kolasiński,4,R' U R2 U' R',0.4333
+6458,Tymon Kolasiński,3,d' L U2 L' U' L U L',0.6333
+6458,Tymon Kolasiński,2,y R U2' R' U R U' R',0.6333
+6458,Tymon Kolasiński,1,L' U L U L' U L U' L' U L,0.7667
+6459,Tymon Kolasiński,3,L' U L U' L' U L U2' L' U L,0.6333
+6460,Tymon Kolasiński,2,R U2' R2' F R F',0.5333
+6460,Tymon Kolasiński,1,R' U R U' R' U' R,0.5667
+6503,Tymon Kolasiński,2,R U' R' U' R U R',0.6000
+6503,Tymon Kolasiński,1,y' U' R U R' U2 R U' R',0.6667
+6504,Tymon Kolasiński,4,U' R U R' U' L' U L,0.5667
+6504,Tymon Kolasiński,3,U2' L U L' U' L U L',0.5667
+6504,Tymon Kolasiński,2,D' R U R' D,0.3667
+6504,Tymon Kolasiński,1,U2 R U' U' R' U2 R U' R',0.6667
+6505,Tymon Kolasiński,3,U' R' U' R,0.3333
+6505,Tymon Kolasiński,2,y' U R U' R' U' R U R',0.6333
+6505,Tymon Kolasiński,1,y' U' R U R' U R U' R',0.5000
+6506,Tymon Kolasiński,3,L U L',0.3333
+6506,Tymon Kolasiński,2,U R' U R,0.3333
+6506,Tymon Kolasiński,1,L' U' L,0.2667
+6507,Tymon Kolasiński,4,U d R' U' R,0.6000
+6507,Tymon Kolasiński,3,U2 R U' R',0.3000
+6507,Tymon Kolasiński,2,L U L' y' U' L' U L,0.6333
+6507,Tymon Kolasiński,1,y' U' R' U' R,0.4667
+6508,Tymon Kolasiński,2,y' R U' R' U R U' R',0.7667
+6508,Tymon Kolasiński,1,U R' U' R U' R' U' R,0.4667
+6509,Tymon Kolasiński,1,R U' R' U R U' R' U2 R U' R',0.5667
+6510,Tymon Kolasiński,3,U' F U' F',0.7000
+6510,Tymon Kolasiński,2,U2 R U' R',0.3667
+6510,Tymon Kolasiński,1,U L U L' U2 L U' L',0.5333
+6511,Tymon Kolasiński,4,L U L',0.2000
+6511,Tymon Kolasiński,3,U2 R' U2' R2 U R',0.5667
+6511,Tymon Kolasiński,2,y U' R U R' U' R U R',0.8333
+6511,Tymon Kolasiński,1,y U R' U' R U' R' U' R R' U' R U R' U' R U R' U' R,1.8000
+6512,Tymon Kolasiński,4,U R U' R' U R' U' R,0.5667
+6512,Tymon Kolasiński,3,u' L' U' L U2 D,0.5333
+6512,Tymon Kolasiński,2,R' U R U R U R',0.5000
+6512,Tymon Kolasiński,1,y R U' R' U R U' R',0.5667
+6529,Ruihang Xu,3,U' L' U L U L' U L U' L' U L,0.6833
+6529,Ruihang Xu,2,y U' R U2' R' U' R U R',0.5833
+6529,Ruihang Xu,1,U' R' U R y U' R U' R',0.6167
+6560,Ruihang Xu,4,y' U R U' R' U L U L',0.5833
+6560,Ruihang Xu,3,y' R U2' R' U U R R' U R U' R' R U R' U' R U' R',1.3333
+6560,Ruihang Xu,2,U R' U R y R' U2' R,0.5667
+6560,Ruihang Xu,1,U' R U R' y' U R' U' R,0.5167
+6562,Ruihang Xu,4,U' R U R',0.1833
+6562,Ruihang Xu,3,y R U' R2' U' R,0.4833
+6562,Ruihang Xu,2,y' R' R U R' U2' R U R' U2' R,1.3667
+6562,Ruihang Xu,1,U L' U L U' L' U L,0.4167
+6563,Ruihang Xu,4,R U R' y' U L U L',0.6167
+6563,Ruihang Xu,3,U' y U R U2' R' U' R U R',1.2000
+6563,Ruihang Xu,2,U' L' U' L2 U2 L',0.4667
+6563,Ruihang Xu,1,U' R' D R U R' D' R,0.5667
+6564,Ruihang Xu,4,L' U2 L U L' U' L,0.6000
+6564,Ruihang Xu,3,y U' y' U R' U' R,0.6500
+6564,Ruihang Xu,2,U' U' R' F R F' R U R',0.8333
+6564,Ruihang Xu,1,y U2' R' U R U' R' U R,0.5333
+6565,Ruihang Xu,4,y' U' R' U R U' R' U R,0.8167
+6565,Ruihang Xu,3,U' L U L',0.2167
+6565,Ruihang Xu,2,y' R U' R2' U' R,0.4333
+6565,Ruihang Xu,1,R U' R' U' R U R',0.4000
+6566,Ruihang Xu,4,L U' L',0.2500
+6566,Ruihang Xu,3,D R U R' u',0.5333
+6566,Ruihang Xu,2,R U' R' U' R U' R' U R U' R',0.6333
+6566,Ruihang Xu,1,y R' U2' R y U' R U R',0.9000
+6567,Ruihang Xu,4,y' R U R',0.3667
+6567,Ruihang Xu,3,y y U R U' R' U R U R',0.8000
+6567,Ruihang Xu,2,y U U R U' R' L U2 L',0.8333
+6567,Ruihang Xu,1,U R' F R F' U R U R',0.9167
+6568,Ruihang Xu,3,L' U L U' L' U L,0.4167
+6568,Ruihang Xu,2,y R' U2' R2 U R2' U R y' R R' y R' F R F' R U R',2.1667
+6568,Ruihang Xu,1,L' U L U' L' U L,0.3333
+6569,Ruihang Xu,4,U R U2' R2' U' R,0.4333
+6569,Ruihang Xu,3,U' y' U' R U' R' U' R U R',1.0500
+6569,Ruihang Xu,2,y U2' R U2' R' U' R U R',0.6667
+6569,Ruihang Xu,1,y y U R U R' U2 R U' R',0.7000
+6570,Ruihang Xu,3,U' L' U L U R U R',0.4333
+6570,Ruihang Xu,2,y' U R U2' R' U2 R U' R',0.6667
+6570,Ruihang Xu,1,y' R U' R' U y' U R' U' R,0.7167
+6613,Tymon Kolasiński,3,L U L' U L U' L',0.6000
+6613,Tymon Kolasiński,2,d' L U' L' U L U L',0.6667
+6613,Tymon Kolasiński,1,d R' U' R,0.4333
+6620,Ruihang Xu,4,y' U L' U L U' L U L',0.6000
+6620,Ruihang Xu,3,R U' R' U R' U' R,0.5000
+6620,Ruihang Xu,2,U L' U' L,0.2667
+6620,Ruihang Xu,1,U' R U2' R' U' R U R',0.5000
+6621,Ruihang Xu,4,U' R U' R' U' R' U' R,0.6000
+6621,Ruihang Xu,3,L' U L U' L' U L y' U R' U2' R,1.2000
+6621,Ruihang Xu,2,y U L' U L U' L U L',0.5667
+6621,Ruihang Xu,1,y' U2' R U R',0.4667
+6622,Ruihang Xu,2,R U' R' U L U L',0.5000
+6622,Ruihang Xu,1,U' R U' R' U R U' R',0.5333
+6623,Ruihang Xu,3,U' U R U2' R' U' R U R',0.6667
+6623,Ruihang Xu,2,U' L U2 L',0.6333
+6623,Ruihang Xu,1,y R U' R' U y' U R' U' R,0.7000
+6624,Ruihang Xu,2,y' D U R U' U' R' u',1.1333
+6624,Ruihang Xu,1,U' R U' R',0.3333
+6626,Ruihang Xu,4,R' U2' R U R' U' R,0.7667
+6626,Ruihang Xu,3,U' L' U L y' R' U2' R,0.5333
+6626,Ruihang Xu,2,D R U' R' D',0.3667
+6626,Ruihang Xu,1,U2' R' F R F' U2 R U2' R',0.9667
+6627,Ruihang Xu,3,y U R U' R' R U' R2' U' R,0.9333
+6627,Ruihang Xu,2,L' L U L' U' L,0.4000
+6627,Ruihang Xu,1,U2 R U' R2' F R F',0.4667
+6628,Tymon Kolasiński,3,L' U2 L U L' U' L,0.7000
+6628,Tymon Kolasiński,2,R U' R' U' R U R',0.4333
+6628,Tymon Kolasiński,1,y U R' D' R U' R' D R U R U' R',0.8667
+6629,Tymon Kolasiński,3,U L' U L,0.4000
+6629,Tymon Kolasiński,2,R' U2' R U R' U' R,0.4667
+6629,Tymon Kolasiński,1,U2 F' U F U R U R',0.7667
+6630,Tymon Kolasiński,4,u' R U' R' D,0.5333
+6630,Tymon Kolasiński,3,d R' U2' R U R' U' R,0.7000
+6630,Tymon Kolasiński,2,U R U' R' U y' U R' U' R,0.7333
+6630,Tymon Kolasiński,1,y U' L' U' L U' L' U L,0.6000
+6631,Tymon Kolasiński,3,y L' U2 L2 U L',0.6667
+6631,Tymon Kolasiński,2,d L U L',0.4000
+6631,Tymon Kolasiński,1,F' U F U' R R' R U R' U' R U' R',1.4333
+6632,Tymon Kolasiński,4,U2 L U L',0.3667
+6632,Tymon Kolasiński,3,U' R' U' R U R' U2' R,0.8333
+6633,Tymon Kolasiński,4,F R' F' R,0.5667
+6633,Tymon Kolasiński,3,d' R U2' R' U R U' R',0.6333
+6634,Tymon Kolasiński,2,d R' U' R,0.4000
+6634,Tymon Kolasiński,1,y' U' R U R',0.4000
+6635,Tymon Kolasiński,2,R U R' y' R U R',0.7333
+6635,Tymon Kolasiński,1,d' U' R U2' R' U2 R U' R',0.7333
+6636,Matty Hiroto Inaba,1,y' U' R U R' U2' R U' R' U R U' R',0.8000
+6637,Matty Hiroto Inaba,2,U' L' U' L,0.3000
+6637,Matty Hiroto Inaba,1,U2 R U2' R' U' R U R',0.7333
+6638,Matty Hiroto Inaba,3,L' U L U' L' U L,0.6667
+6638,Matty Hiroto Inaba,2,y U' U R U' R' U L' U' L,0.9333
+6638,Matty Hiroto Inaba,1,R U' R' U R U R' U R U' R',0.5333
+6639,Matty Hiroto Inaba,3,R' U2' R U' R' U R,0.6000
+6639,Matty Hiroto Inaba,2,U' L' U' L2 U2 L',0.5667
+6639,Matty Hiroto Inaba,1,U' L' U' L U' L' U L,0.5333
+6640,Matty Hiroto Inaba,2,R' U2' R d' L' U L,0.7333
+6640,Matty Hiroto Inaba,1,U' y L' U' L U L' U' L,1.1000
+6641,Matty Hiroto Inaba,4,U L' U L2 U' L',0.4333
+6641,Matty Hiroto Inaba,3,U' U' R U' R' y R U' R',0.9667
+6641,Matty Hiroto Inaba,2,y' F y' U' R',1.0333
+6641,Matty Hiroto Inaba,1,U2 R' U' R,0.2000
+6643,Matty Hiroto Inaba,4,U y' L' U L,0.8333
+6643,Matty Hiroto Inaba,3,R U R' U' L U L',0.4333
+6643,Matty Hiroto Inaba,2,y U R U' R' U L' U' L,0.9333
+6643,Matty Hiroto Inaba,1,U' R U' R' d R' U' R,0.6000
+6644,Matty Hiroto Inaba,4,L' U L y' U' L' U L,0.5333
+6644,Matty Hiroto Inaba,3,y U' L' U2 L U' L' U L,0.7333
+6644,Matty Hiroto Inaba,2,y U' R U R',0.4000
+6644,Matty Hiroto Inaba,1,U' L' U L2 F' L' F,0.4333
+6652,Ruihang Xu,4,U' R U' R' U R U R',0.4333
+6652,Ruihang Xu,3,y R U R' U R U' R',0.5000
+6652,Ruihang Xu,2,U' U R' U' R U' R' U' R,0.6000
+6652,Ruihang Xu,1,y y U R U R2' F R F',0.6333
+6660,Matty Hiroto Inaba,3,y' U R U2' R' L U' L',0.8000
+6660,Matty Hiroto Inaba,2,U2' R U R' U2 R U' R',0.5667
+6660,Matty Hiroto Inaba,1,U' L' U L U2' L' U L,0.6000
+6661,Matty Hiroto Inaba,4,L U' L',0.3333
+6661,Matty Hiroto Inaba,3,U2' L' U L R U' R',0.4667
+6661,Matty Hiroto Inaba,2,y L U' L' U L U L',0.5000
+6661,Matty Hiroto Inaba,1,R' F R F' R U' R',0.5000
+6662,Matty Hiroto Inaba,3,y' U R U R' U2' R U R',1.0333
+6662,Matty Hiroto Inaba,2,y' U' L' U L R U' R',0.7000
+6662,Matty Hiroto Inaba,1,y' R U R' U R U R',0.5333
+6663,Matty Hiroto Inaba,3,R U2' R2' U' R,0.4667
+6664,Tymon Kolasiński,1,U U' R' U' R U' R' U' R,0.8000
+7788,Yiheng Wang,4,U' R U' R',0.2667
+7788,Yiheng Wang,3,y' R U' R' U R U R',0.6333
+7788,Yiheng Wang,2,U2' L' U L,0.2667
+7788,Yiheng Wang,1,L U L' U' L U L',0.5333
+7828,Tymon Kolasiński,4,d L U' L',0.6400
+7828,Tymon Kolasiński,3,U' R U R2' U' R,0.4000
+7828,Tymon Kolasiński,2,U2' R' F R2 U' R' U2 F',0.6000
+7828,Tymon Kolasiński,1,U' R U2' R' U2 R U' R',0.7200
+7829,Tymon Kolasiński,3,L' U' L2 U2 L',0.4800
+7829,Tymon Kolasiński,2,U R U2' R' U' R U R',0.6600
+7829,Tymon Kolasiński,1,y' U' R U2' R' U2 R U' R',1.0000
+7830,Tymon Kolasiński,2,d' R U' R' U R U' R',0.8400
+7830,Tymon Kolasiński,1,U' L F' L' F U L F' L' F,0.9000
+7831,Tymon Kolasiński,3,U2' R' U R U' R' U' R,0.6200
+7831,Tymon Kolasiński,2,U' L' U2 L U L' U' L,0.6000
+7831,Tymon Kolasiński,1,U' L U L' U' L U L',0.7600
+7832,Tymon Kolasiński,4,R U' R',0.2400
+7832,Tymon Kolasiński,3,U' L' U' L U' R' U' R,0.7400
+7832,Tymon Kolasiński,2,L' U L U L' U' L y' U' L' U L,0.9200
+7832,Tymon Kolasiński,1,U2 F' U L' U L U2' F,1.1400
+7833,Tymon Kolasiński,3,R' U R U' R' U' R,0.5600
+7833,Tymon Kolasiński,2,U' R U R' L U' L',0.8000
+7833,Tymon Kolasiński,1,U' R U' R' F R' F' R,0.5600
+7835,Tymon Kolasiński,4,U L' U L U' L' U L,0.4600
+7835,Tymon Kolasiński,3,U L U' U L' U L U2 L',1.1800
+7835,Tymon Kolasiński,2,U' R' U R,0.3400
+7835,Tymon Kolasiński,1,y' U' R' U' R R' R U R' U' R,0.9200
+7836,Tymon Kolasiński,2,U R' U2' R U R' U2' R,0.5600
+7836,Tymon Kolasiński,1,y U' U' L' U L2 l' U r' R U2' R' F R,1.2800
+7837,Tymon Kolasiński,2,R U R' U' L' U2 L,0.5200
+7838,Tymon Kolasiński,3,U R' U' R2 U R' R' U R D R U' R' u',1.6000
+7838,Tymon Kolasiński,2,U2 R U' R' U R U' R',0.4800
+7838,Tymon Kolasiński,1,U2' L U L' U' L U L',0.8200
+7839,Tymon Kolasiński,4,L U2 L',0.2400
+7839,Tymon Kolasiński,3,U' R U' R' U R' U' R,0.5200
+7839,Tymon Kolasiński,2,U2 y' R U' R' U' R U' R' U R U' R',0.8800
+7839,Tymon Kolasiński,1,U R' U' R U' R' U' R,0.4600
+7840,Tymon Kolasiński,3,y U' R U R' U R U R',0.7600
+7841,Tymon Kolasiński,4,U L' U L2 U L',0.5400
+7841,Tymon Kolasiński,3,U2 y' R' U' R U' R' U R,0.7000
+7841,Tymon Kolasiński,2,L U' L' U L U L',0.5600
+7841,Tymon Kolasiński,1,U' R U R' U r U' r' U2 r U r',0.8200
+7842,Tymon Kolasiński,4,U' L' U L2 U L',0.6800
+7842,Tymon Kolasiński,3,y U2 R U' R',0.4200
+7842,Tymon Kolasiński,2,U U' L U2 L',0.5400
+7842,Tymon Kolasiński,1,y' U' R U R' U2 R U' R2' F R F',0.7800
+7843,Tymon Kolasiński,4,U L' U L d R' U R,0.7600
+7843,Tymon Kolasiński,3,U' F U F' U L' U' L,0.9000
+7843,Tymon Kolasiński,2,U L U L' U2 L U' L' U L U' L',1.4200
+7843,Tymon Kolasiński,1,y' R U2' R2' U' R2 U' R',0.8000
+7844,Tymon Kolasiński,4,R U2' R',0.3600
+7844,Tymon Kolasiński,3,y U' R U' R',0.4800
+7845,Tymon Kolasiński,2,L' U L y' L' U L U' L' U L,0.7600
+7845,Tymon Kolasiński,1,U2 R U2' R' U' R U R',0.6000
+7846,Tymon Kolasiński,4,R' U R,0.2000
+7846,Tymon Kolasiński,3,U R U' R' L U' L',0.5000
+7846,Tymon Kolasiński,2,U' R U2' R' U R U' R',0.5200
+7846,Tymon Kolasiński,1,U' L' U2 L U L' U' L,0.5200
+7847,Tymon Kolasiński,4,R U R' U R U' R',0.5200
+7847,Tymon Kolasiński,3,E D L U L',0.6200
+7847,Tymon Kolasiński,2,U2 R U2' R' U' R U R',1.0000
+7847,Tymon Kolasiński,1,d R U R' U R' F R F',0.7800
+7867,Feliks Zemdegs,1,R U2' R2' F R F',0.7500
+7868,Feliks Zemdegs,4,R U' R' y' L U L',1.3167
+7868,Feliks Zemdegs,3,U' R' U' R,0.5333
+7868,Feliks Zemdegs,2,U R U R' U R' F R y' R',1.2833
+7868,Feliks Zemdegs,1,U R U' R' U R U2' R2' F R F',0.7833
+7869,Feliks Zemdegs,4,y' R' U' R U R' U' R,0.7000
+7869,Feliks Zemdegs,3,y' R U' R' U R' U' R,0.7167
+7869,Feliks Zemdegs,2,y' R' U2 R U' R' U R,0.6333
+7869,Feliks Zemdegs,1,R U' R2' F R F' R U2' R' U R U' R',1.0167
+7870,Feliks Zemdegs,4,R' U' R L U' L',0.7333
+7870,Feliks Zemdegs,3,d U R U' R' U R U R' U' R U' R',0.9000
+7870,Feliks Zemdegs,2,y U' R U' R',0.8167
+7870,Feliks Zemdegs,1,y U' R U2' R' U' R U R',0.8167
+7871,Feliks Zemdegs,3,U' L U L' U' L U L',0.9333
+7871,Feliks Zemdegs,2,y' R U R2' U2' R,0.8167
+7871,Feliks Zemdegs,1,y' R' U R U' R' U' R,0.6667
+7875,Feliks Zemdegs,4,U y' U R U2' R2' F R y' R',1.5833
+7875,Feliks Zemdegs,3,U y' R U' R',0.4000
+7875,Feliks Zemdegs,2,R' U R y' L U L',0.6500
+7875,Feliks Zemdegs,1,U U R U' R' U' R U' R' U R U' R',1.2500
+7876,Feliks Zemdegs,4,d U R U' R',0.4667
+7876,Feliks Zemdegs,3,L' U L U' U' L U L',0.8167
+7876,Feliks Zemdegs,2,y' U2' R U R' L U L',1.1000
+7876,Feliks Zemdegs,1,U2 R U' R' U2 R U' R',0.7667
+7877,Feliks Zemdegs,3,R U R' L U' L',0.7167
+7878,Feliks Zemdegs,4,y' L' U L,0.3667
+7878,Feliks Zemdegs,3,R U2' R2' U' R,0.5167
+7878,Feliks Zemdegs,2,y' R' R U L' U' L,0.9667
+7879,Feliks Zemdegs,4,R U R' U' L U L',0.7167
+7879,Feliks Zemdegs,3,L' U' L d L U L',0.7833
+7879,Feliks Zemdegs,2,U R U' R' U R' U' R U R' U' R,0.7500
+7879,Feliks Zemdegs,1,U2 y' R' U R U' R' U R,0.6167
+7880,Feliks Zemdegs,2,U' L' U' L U' U' L' U L,0.9500
+7880,Feliks Zemdegs,1,R U R' U' R U R' U2' R U2' R',1.2333
+7881,Feliks Zemdegs,3,U' U' U L' U L U' F U' F',1.7833
+7881,Feliks Zemdegs,2,R U R' D' R U' R' D,0.6833
+7881,Feliks Zemdegs,1,R U' R' F' U' F R U' R' U' R U R',1.0667
+7882,Feliks Zemdegs,4,U U R' U' R,0.5167
+7882,Feliks Zemdegs,3,U y' R' F U F' R,0.6500
+7882,Feliks Zemdegs,2,U R' U' R2 U R2' R,0.8833
+7882,Feliks Zemdegs,1,U' y U' R U R' d R' U' R,0.9667
+7883,Feliks Zemdegs,4,L' U L,0.2667
+7883,Feliks Zemdegs,3,d' U' U' R U R' U D R U' R' D',1.0833
+7883,Feliks Zemdegs,2,R' U' R U' R' U R,0.4500
+7883,Feliks Zemdegs,1,y' R' U2' R U R' U2' R,0.9000
+7884,Feliks Zemdegs,4,U L U L',0.4167
+7884,Feliks Zemdegs,3,y' U' R U2' R' U2 R U' R',0.8833
+7884,Feliks Zemdegs,2,U2 R' U2' R U R' U' R,0.5333
+7884,Feliks Zemdegs,1,y' y' U' R U R2' F R F',1.2667
+7885,Feliks Zemdegs,4,R U R' y R U' R',0.6833
+7885,Feliks Zemdegs,3,y' L' U' L U' U' L' U L,1.2833
+7886,Feliks Zemdegs,3,D R U R' U' R U R' D',0.8500
+7886,Feliks Zemdegs,2,U' R U R' U f R f',0.7833
+7886,Feliks Zemdegs,1,R U R' U' U' R U' R',0.7833
+7887,Feliks Zemdegs,4,d R U R2' U' R,0.6833
+7887,Feliks Zemdegs,3,U y' d R2' F R2 F',0.7500
+7887,Feliks Zemdegs,2,y R' U R U' R' U R,1.0333
+7887,Feliks Zemdegs,1,y' R' U' R U' R' U' R,0.5500
+7888,Feliks Zemdegs,4,R U' R' U R R' R U' R',0.6333
+7888,Feliks Zemdegs,1,U' U' R U' R' U R U' U' R' U R U' R' U R U2' R',1.3333
+7889,Feliks Zemdegs,4,L' U L U' R U R',0.5667
+7889,Feliks Zemdegs,3,y' R U' R' U y' U R' U' R,0.8833
+7889,Feliks Zemdegs,2,U' R U' R' U L' U' L,0.6833
+7889,Feliks Zemdegs,1,d R' U2' R U R' U R U' R' U2 R,0.9833
+7890,Feliks Zemdegs,3,R' U' R,0.2333
+7890,Feliks Zemdegs,2,y' y' U' R' U2 R U' R' U R,1.3833
+7891,Feliks Zemdegs,4,y' U' L' U L,0.5333
+7891,Feliks Zemdegs,3,R U' R2' U R,0.4167
+7891,Feliks Zemdegs,2,U' R U' R' U d R' F' U' F R,1.2333
+7891,Feliks Zemdegs,1,U L' U' L,0.2500
+7892,Kyle Santucci,3,y' y' U' y' R' U2 R U' R' U R,1.6333
+7892,Kyle Santucci,2,y' L' U L U L' U L U' L' U L,1.0000
+7892,Kyle Santucci,1,y R U' R' d U R' U' R,0.7000
+7893,Kyle Santucci,4,U U' U L U2 L' U' L U L',1.1000
+7893,Kyle Santucci,3,U' U R' F R2 U' R' U2 F',0.7000
+7893,Kyle Santucci,2,y L' U2 L U L' U' L,0.8333
+7893,Kyle Santucci,1,d R' U R U' R' U' R,0.6000
+7894,Kyle Santucci,4,U' U R U' R' d R' U' R,0.9000
+7894,Kyle Santucci,3,U' U L' L U L' L U' L' U L U L' U' L,1.3667
+7894,Kyle Santucci,2,U2 L U' L' U L U' L',1.0333
+7894,Kyle Santucci,1,U2 R U R' U' R U R',0.5000
+7895,Kyle Santucci,3,U2 L' U L U' L' U' L,0.7000
+7895,Kyle Santucci,2,U R U R' y' L' U L,0.5667
+7895,Kyle Santucci,1,y U' R U' R' U R U R',0.5333
+7896,Kyle Santucci,3,y' U U y' R U' R' y U R' U R,1.8000
+7896,Kyle Santucci,2,u' R R' R U R' U R U' R' D,0.9000
+7896,Kyle Santucci,1,R U' R' U R U' R' U R U' R',0.5000
+7897,Kyle Santucci,4,d U L U' L',0.4667
+7897,Kyle Santucci,3,U R U' R' d R' U R,0.9000
+7897,Kyle Santucci,2,U R U R' L U L',0.4333
+7897,Kyle Santucci,1,y' R' U2 R U' R' U R,0.7667
+7898,Kyle Santucci,4,U L' U L,0.4667
+7898,Kyle Santucci,3,R U R' U' d' R U' R' U R' U' R,1.0000
+7898,Kyle Santucci,2,L' U' L d R' U' R,0.5667
+7898,Kyle Santucci,1,U' R' F R F' R U' R' U R U' R',0.7333
+7899,Kyle Santucci,4,R' U R,0.2667
+7899,Kyle Santucci,3,U' R U2' R' d R' U' R,0.6000
+7899,Kyle Santucci,2,U2 R U' R' U R U R',0.5000
+7899,Kyle Santucci,1,L' U L U' L' U L,0.6000
+7900,Kyle Santucci,4,U' R U2' R' U R U' R',0.4667
+7900,Kyle Santucci,3,y' U2' R U R' L U' L',0.7667
+7900,Kyle Santucci,2,y' U' U R' F R F' R U' R',1.5667
+7900,Kyle Santucci,1,d' U' R U R' U R U' R',0.7667
+7901,Kyle Santucci,3,y' y' U U' R U2' R' U2 R U' R',1.1333
+7901,Kyle Santucci,2,y' D2 L U L' U D2 U' U R U2' R' U' D2 R U R' U' D2,2.1667
+7901,Kyle Santucci,1,R' F R F' U R U' R',0.5667
+7902,Kyle Santucci,3,U R U R' U' L U' L',0.6000
+7902,Kyle Santucci,2,U L' U L d R' U R,0.8000
+7902,Kyle Santucci,1,U' R U' R' U R U' R' U R U' R',0.8667
+7903,Kyle Santucci,4,d d L' U2 L U' L' U L,1.3000
+7903,Kyle Santucci,3,y U R U2' R' U2 L' U' L,1.0000
+7903,Kyle Santucci,2,R U' R' U R U' R' U R U' R',0.6667
+7903,Kyle Santucci,1,U R' U' R U' R D r' U' r D' R2' U' R,1.0333
+7904,Kyle Santucci,3,U2 R U R' U' R U R',0.6667
+7904,Kyle Santucci,2,y' y' U' R U' R2' U' R,0.7000
+7904,Kyle Santucci,1,U U' R U' R' d' L' U L,0.8000
+7905,Kyle Santucci,4,U' L U' L',0.4333
+7905,Kyle Santucci,3,U' y U' R U' R' y' U' L' U L,1.5333
+7905,Kyle Santucci,2,U R U' R' U2 R U' R',0.4333
+7905,Kyle Santucci,1,d' R U R' U2 R U' R',0.7000
+7906,Kyle Santucci,3,y U2 U R U' U R' U' R U' R' U R U R',1.8667
+7906,Kyle Santucci,2,y' R U2' R' U' D2 R U R' U' D2,0.9333
+7906,Kyle Santucci,1,R U2' R' U R U' R',0.9667
+7907,Kyle Santucci,4,R' U' R U' R' U R,0.4667
+7907,Kyle Santucci,3,y' R U' R' U' L' U' L,0.9000
+7907,Kyle Santucci,2,U R U' R' U' R U R',0.5667
+7907,Kyle Santucci,1,y U R U' R',0.3667
+7908,Kyle Santucci,4,U' L' U L,0.3667
+7908,Kyle Santucci,3,d' U U y' R' F R F' R' U' R,1.9000
+7908,Kyle Santucci,2,y' U U L' U2 L U L' U' L,1.1667
+7908,Kyle Santucci,1,U R' U' R U' R' U R,1.2333
+7909,Kyle Santucci,4,U L' U L R' U R,0.6333
+7909,Kyle Santucci,3,y' R U' R' U D' R U' R' D,0.7667
+7909,Kyle Santucci,2,R U' R' U D R U2' R' U R U' R' D',1.1667
+7909,Kyle Santucci,1,U' R' D' R U' R' D R,0.5333
+7910,Kyle Santucci,3,U y' U R U' R' L U' L',1.0333
+7910,Kyle Santucci,2,y U y' U R' U' R U R' U2' R,1.1000
+7910,Kyle Santucci,1,y' R' U' R U R' U R U2' R' U R,1.2333
+7911,Kyle Santucci,3,U2' L U L',0.4000
+7912,Kyle Santucci,4,L U L',0.2667
+7912,Kyle Santucci,3,R' U R y' R' U' R,0.6667
+7912,Kyle Santucci,2,U' R U2' R' L U2 L',1.0667
+7912,Kyle Santucci,1,d' r' U' R' F R U r,1.0333
+7913,Kyle Santucci,3,U y' y U' L' U L,0.7667
+7913,Kyle Santucci,2,U L U L',0.4333
+7913,Kyle Santucci,1,y' U2 R' U2' R U' R f' U' f,1.0333
+7914,Kyle Santucci,4,R' U R,0.5333
+7914,Kyle Santucci,3,d U R' U2' R U R' U' R,0.6667
+7914,Kyle Santucci,2,U' L' U R L U' R',0.7333
+7914,Kyle Santucci,1,F U' F' U' L' U L,0.7000
+7915,Kyle Santucci,3,y' d R U2' R2' U' R,0.8000
+7915,Kyle Santucci,2,U R U' R' d R' U R,0.5333
+7915,Kyle Santucci,1,U2 R U' R' U R' D' r U r' D R2 U R',1.1667
+7916,Kyle Santucci,4,R U' R',0.2667
+7916,Kyle Santucci,3,y R U' R' U R U' R' L U' L',0.7000
+7916,Kyle Santucci,2,U2 R U' R' d' L' U L,0.8333
+7916,Kyle Santucci,1,R U' R' U R U' R',0.4000
+7917,Matty Hiroto Inaba,3,U2' L' U' L2 U L',1.1333
+7917,Matty Hiroto Inaba,2,y U' R U2' R' U R U' R',0.7000
+7917,Matty Hiroto Inaba,1,y' y' U R U2' R' U2 R U' R',1.0667
+7919,Matty Hiroto Inaba,4,y' R' U' R R' R U R' U' R,1.1000
+7919,Matty Hiroto Inaba,3,y' R U' R' U R' U' R,0.4667
+7919,Matty Hiroto Inaba,2,y' R' U' U' R U' R' U R,1.0333
+7919,Matty Hiroto Inaba,1,d' U' L' U2 L U2' L' U L,1.0333
+7920,Matty Hiroto Inaba,3,U2 L' U L U' L' U' L,0.8333
+7920,Matty Hiroto Inaba,2,U R U R' u' D L' U L,1.0000
+7920,Matty Hiroto Inaba,1,U' y R U' R' U R U R',0.5000
+7921,Matty Hiroto Inaba,3,R U' R' U R' U' R,0.3667
+7921,Matty Hiroto Inaba,2,y' U L' U L F U2' F',0.9333
+7921,Matty Hiroto Inaba,1,U' R' R R' U R U2' R' U R,0.7667
+7923,Matty Hiroto Inaba,3,U2 R U R' U R U' R',0.6333
+7924,Matty Hiroto Inaba,2,y' U' L' U' L,0.6667
+7924,Matty Hiroto Inaba,1,U' R U' R' y' U2 R' U' R,1.4000
+7925,Matty Hiroto Inaba,3,L' U L U L' U' L U L' U2 L,0.7000
+7925,Matty Hiroto Inaba,2,y U2' L' U' L R U' R',1.5000
+7925,Matty Hiroto Inaba,1,d R U' R' U R U' R' U R' F R F',1.0333
+7926,Matty Hiroto Inaba,2,y' U R U' R' U R U' R',0.7000
+7926,Matty Hiroto Inaba,1,y U R U R' U2 R U' R',0.7667
+7927,Matty Hiroto Inaba,3,L U' L',0.2667
+7927,Matty Hiroto Inaba,2,R U R' U' F U' F',0.7333
+7927,Matty Hiroto Inaba,1,R U R' U R U' R',0.4667
+7928,Matty Hiroto Inaba,4,y' L' U L,0.3333
+7928,Matty Hiroto Inaba,3,U R U2' R' y U L' U' L,0.8000
+7928,Matty Hiroto Inaba,2,d' U' L' U L,0.4667
+7928,Matty Hiroto Inaba,1,d' L' U L U' L' U' L,0.6000
+7929,Matty Hiroto Inaba,3,U' L' U L U' L' U' L,0.5333
+7929,Matty Hiroto Inaba,2,d' R U2' R' U' R U R',0.8333
+7929,Matty Hiroto Inaba,1,L' U L U' L' U L U' L' U L,0.8333
+7930,Matty Hiroto Inaba,2,y' U' R' U R U' R' U' R,0.8000
+7930,Matty Hiroto Inaba,1,U R U' R' U R R' R U R',0.7667
+7931,Matty Hiroto Inaba,3,L' U' L,0.3667
+7931,Matty Hiroto Inaba,2,U' R U2' R' U R U R',0.9000
+7931,Matty Hiroto Inaba,1,y' U' L' U L y' U' R U' R',1.1333
+7932,Matty Hiroto Inaba,4,U R' U' R,0.2333
+7932,Matty Hiroto Inaba,3,y' U2 L' U L U' L' U L,0.6333
+7932,Matty Hiroto Inaba,2,R U2' R' U2 R U' R',0.6667
+7932,Matty Hiroto Inaba,1,d' U' R U' R' U' R U R',0.6000
+7933,Matty Hiroto Inaba,3,U2 R U2' R' U U' U R U' R',1.3667
+7933,Matty Hiroto Inaba,2,y U' L U2 L',0.3333
+7933,Matty Hiroto Inaba,1,U' R U' R' U R U R',0.5000
+7934,Matty Hiroto Inaba,4,U L U L',0.3000
+7934,Matty Hiroto Inaba,3,U R' U' R L' U' L,0.6000
+7934,Matty Hiroto Inaba,2,U' R' U2' R U' R' U R,0.5000
+7934,Matty Hiroto Inaba,1,d' U' L' U L U' L' U' L,0.5667
+7935,Matty Hiroto Inaba,4,U2 R' U' R,0.3667
+7935,Matty Hiroto Inaba,3,L' U L,0.4000
+7935,Matty Hiroto Inaba,2,U' y L' U L,0.5000
+7935,Matty Hiroto Inaba,1,U2 R' U' R U' R' U R,0.5333
+7936,Matty Hiroto Inaba,3,U2 R' U' R U' R' U' y' B,1.3000
+7936,Matty Hiroto Inaba,2,d' U' L' U L2 U' y' F',1.3333
+7936,Matty Hiroto Inaba,1,U' R U2' R' U R U' R',0.7000
+7937,Matty Hiroto Inaba,2,y' U2 R U R' U R U' R',0.7667
+7938,Matty Hiroto Inaba,4,R' U2 R,0.2000
+7938,Matty Hiroto Inaba,3,U L' U2 L U' L' U L,0.5333
+7938,Matty Hiroto Inaba,2,U' R U' R' U R U R',0.5000
+7938,Matty Hiroto Inaba,1,L U' L' U' L U' L' U L U' L',1.3667
+7939,Matty Hiroto Inaba,4,R' U R U' L U L',0.5000
+7939,Matty Hiroto Inaba,3,U R U' R' U R' U' R,0.4667
+7939,Matty Hiroto Inaba,2,y' U R U2' R' U R' U' R,0.5667
+7940,Matty Hiroto Inaba,2,y' U2 L' U L U' L' U L,1.0333
+7940,Matty Hiroto Inaba,1,y' U R' U' R,0.4667
+7941,Matty Hiroto Inaba,3,y' U' R' U2' R U R' U' R,0.8000
+7941,Matty Hiroto Inaba,2,L' U' L R U' R',0.4333
+7941,Matty Hiroto Inaba,1,y' U' R U2' R' U' R U R',0.5667
+7952,Ben Baron,3,L' U L y' L U L',0.7200
+7952,Ben Baron,2,U' y' R' U2 R U' R U R',1.1200
+7952,Ben Baron,1,d' R U' R' U R U R',0.7200
+7953,Ben Baron,4,U L U2 L' U' L U L',0.6800
+7953,Ben Baron,3,R' F R2 U' R' U2 F',0.6400
+7953,Ben Baron,2,y L' U2' L U L' U' L,0.8800
+7953,Ben Baron,1,y' U R' U R U' R' U' R,0.8000
+7955,Ben Baron,4,L F F' U2 L' R U R',1.2800
+7955,Ben Baron,3,U R' U' R R' R U R' U' R,0.8000
+7955,Ben Baron,2,y' L' U L,0.8000
+7955,Ben Baron,1,U' R U R' U' R U R' R U' R' U R U' U' R' U R U' R',2.3200
+7956,Ben Baron,4,R' U' R L U' L',0.6000
+7956,Ben Baron,3,d' L U' L',0.5200
+7956,Ben Baron,2,U2 y' R' U2' R2 U R',0.7600
+7956,Ben Baron,1,y U' R R' U' R U R',0.8800
+7957,Ben Baron,3,U2 L' U L U' L' U' L,0.6800
+7957,Ben Baron,2,y' L' U' L U y' L U L',1.3600
+7957,Ben Baron,1,R U' R' U R R' R U' R',0.9200
+7958,Ben Baron,2,U r' R F' M',0.8000
+7958,Ben Baron,1,U2 y' U F' U2' F U' R U R',1.2800
+7959,Ben Baron,4,U y' R' U R,0.5200
+7959,Ben Baron,3,U2 L' U L2 U L',0.5200
+7959,Ben Baron,2,y' R' U' R U' R' U R,0.6400
+7959,Ben Baron,1,y' R2' F R F' R U2' R' U R,1.5600
+7960,Ben Baron,2,y R U' R' R U' R' U' R U R',1.2800
+7960,Ben Baron,1,y' R U' R' U R U R',0.5600
+7961,Ben Baron,3,U' R U R2' U' R,0.4000
+7961,Ben Baron,2,D R U R' U' R U R' D',1.0000
+7961,Ben Baron,1,U R U2' R' U' R U R',0.6800
+7962,Ben Baron,4,U' U' R U R' U2 R U' R',1.2800
+7962,Ben Baron,3,U L U2 L' U L U' L',1.0800
+7962,Ben Baron,2,U y' R U2' R2' F R F',0.9200
+7962,Ben Baron,1,L U' L' U2 y R' U' R,1.1600
+7963,Ben Baron,3,U' y' R U2' R' U R' U' R,1.2400
+7964,Ben Baron,4,y R' U R,0.8000
+7964,Ben Baron,1,R' U R U R' U' R U2 R' U' R,1.0400
+7965,Ben Baron,3,U R U R' L U L',0.4800
+7965,Ben Baron,2,U R R' U R U R' U y L' U' L,1.2400
+7965,Ben Baron,1,U F' U' F U R U' R',0.9600
+7966,Ben Baron,4,R' U' R,0.2800
+7966,Ben Baron,3,y' R U2' R' U y' R' U' R,1.2400
+7966,Ben Baron,2,U y' L' U2 L U' L' U L,0.8800
+7966,Ben Baron,1,U' U' R' U R U R' U' R,1.2000
+7967,Ben Baron,3,y' R' U' R,0.3600
+7967,Ben Baron,2,U U U' D2 F' U F D2',2.0800
+7967,Ben Baron,1,U2' R U R2' F R F',0.5600
+7968,Ben Baron,4,y' R' U' R,0.4400
+7968,Ben Baron,1,U' R' U' R U R' U' R,0.5200
+7969,Ben Baron,4,L' U L,0.3200
+7969,Ben Baron,1,y U' R' U2' R U' R B' R' B,0.9600
+7970,Ben Baron,4,U f R f',0.4000
+7970,Ben Baron,3,U R U2' R' L U' L',0.9600
+7970,Ben Baron,2,U2 L' U2 L U L' U' L,0.7600
+7970,Ben Baron,1,U' U' R U2' R2' F R F',0.7600
+7971,Ben Baron,4,U2' L' U L R' U R,1.4400
+7971,Ben Baron,3,U2 L U' L' U L U' L',0.6800
+7971,Ben Baron,2,y' U' R' U2 R U' R' U R,0.7600
+7971,Ben Baron,1,U F' R U R' U' R' F R,1.1200
+7972,Ben Baron,2,U2 L' U L U' R U R',1.0400
+7972,Ben Baron,1,U2 L' U L U2' L' U L,0.6400
+7973,Ben Baron,4,U' L U' L' U L U' L',0.6400
+7973,Ben Baron,1,U2 y' R' U2' R2 B' R' B,0.9600
+7974,Ben Baron,4,L U L2' U' L,0.5600
+7974,Ben Baron,3,y U R U' R' U R U' R',0.6800
+7974,Ben Baron,2,U U' F U' F' U' L' U' L,1.0400
+7974,Ben Baron,1,U' y U' U U' R U R' U R U' R',1.4000
+7976,Ben Baron,3,d' L' U2 L U' L' U L,0.6000
+7976,Ben Baron,2,d' L' U L U' L' U L R' U R,2.0800
+7976,Ben Baron,1,F U2' F' U L' U' L,0.8000
+7977,Ben Baron,3,U' R' U R U' R' U' R,0.6000
+7977,Ben Baron,2,R U' R' U' R U' R' U R U' R',0.7600
+7977,Ben Baron,1,U2 L U' L' U L U' L',1.0400
+7978,Dylan Miller,3,y' U R U' R' L' U L y' U2 R U' R' U2 R R R' U' R',2.2000
+7978,Dylan Miller,2,U' U U' L' U L,0.9000
+7978,Dylan Miller,1,R U2' R2' R R' U' R2 U' R',0.8333
+7979,Dylan Miller,4,L' U L U R' U' R,0.4333
+7979,Dylan Miller,3,U D R U' R' D',0.4000
+7979,Dylan Miller,2,R' D' R U' R' D R,0.6667
+7979,Dylan Miller,1,y R D R' U R D' R' U' R' U R,1.3000
+7980,Dylan Miller,2,U2' y R U2' R' U R U' R',0.6333
+7980,Dylan Miller,1,y' U2 y' R U' R' U2 R U' R',0.9000
+7981,Dylan Miller,3,y' U L' U' L,0.9000
+7981,Dylan Miller,2,U' F' U' F U R U' R',1.0333
+7981,Dylan Miller,1,U R' U' R,0.3000
+7982,Dylan Miller,4,L U2 L' U' L U L',0.8667
+7982,Dylan Miller,1,U' y L' U' L U' L' U L,0.9667
+7983,Dylan Miller,3,R' U U' U R U L U L',1.6667
+7984,Dylan Miller,4,U y' R' U R,0.4333
+7984,Dylan Miller,3,F U R U' R' F' R U' R',0.6667
+7984,Dylan Miller,2,y' R U R',0.8333
+7984,Dylan Miller,1,U2 L F' L' F,0.3667
+7985,Dylan Miller,4,U2 R' U' R,0.6333
+7985,Dylan Miller,3,d' R' U' R U' R' U R,0.5667
+7985,Dylan Miller,2,y' y' R' U2 R U2' R' U R,0.7667
+7985,Dylan Miller,1,U2' R U' R' d R' U' R,1.0000
+7986,Dylan Miller,4,L' U2 L,0.3667
+7986,Dylan Miller,3,R' U R U' R' U' R,0.7333
+7986,Dylan Miller,2,F U R U' R' F' R U' R',0.9667
+7986,Dylan Miller,1,y' d R U' R' d R' U' R U' R' U' R,1.7333
+7987,Dylan Miller,4,U2 y' R U2' R' U R U' R',0.6667
+7987,Dylan Miller,3,U' F U' F' R' U' R,0.9333
+7987,Dylan Miller,2,D y' R U R' D',0.7667
+7987,Dylan Miller,1,U2' L' U2 L U' L' U L,0.6333
+7988,Dylan Miller,4,U F U' F',0.5000
+7988,Dylan Miller,3,U R U' R',0.3000
+7988,Dylan Miller,2,y U R' U R U' R' U' R,1.0000
+7988,Dylan Miller,1,y' R' U' R U R' U2 R,0.8667
+7990,Dylan Miller,4,L U' L',0.7000
+7990,Dylan Miller,1,U2' L' U L d R U' R',0.7000
+7991,Dylan Miller,4,y' R U' R2' U R,0.9000
+7991,Dylan Miller,3,U' R U R' U L U L',0.9667
+7991,Dylan Miller,2,U R U R' U' R U R',0.5667
+7991,Dylan Miller,1,y' U R' F R F',0.9000
+7992,Dylan Miller,4,y R' U' R L U' L',0.8000
+7993,Dylan Miller,3,U y' L' U L,0.5000
+7993,Dylan Miller,2,d' R U' R' U' R U' R' U R U' R',0.7667
+7993,Dylan Miller,1,L' U L U2' F U F',0.7000
+7994,Dylan Miller,4,R U R' F U F' y' U R U' R' d L' U L,1.5333
+7994,Dylan Miller,3,U R U' R' U' L U L',0.4667
+7994,Dylan Miller,2,R U' R' y R U R' U R U' R',0.7333
+7994,Dylan Miller,1,U' L' U' L U' L' U U' L U' L' U L,0.9333
+7995,Dylan Miller,4,U L' U L R' U R,0.8000
+7995,Dylan Miller,3,y' U' R' U R L' U L,0.5667
+7995,Dylan Miller,2,U' y D' L' U' L U D,0.7667
+7995,Dylan Miller,1,R U' R' U2 y' R' U' R U' R' U R,1.4000
+7996,Dylan Miller,4,U y' L U L',0.5333
+7996,Dylan Miller,3,U' R U2' R' U' F U' F',0.7667
+7997,Dylan Miller,1,U' R U' R' U R U' R' U2' R' F R F',0.8333
+7998,Dylan Miller,4,L U L',0.2667
+7998,Dylan Miller,3,U' U R U' R' R U R' U' R U' R' U2 y' R' U' R,1.4000
+7998,Dylan Miller,2,U R U' R' y' L' U' L,0.8333
+7998,Dylan Miller,1,U' R U2' R2' U' R2 U' R',0.6333
+7999,Dylan Miller,2,y' d R U' R' r' U' R U M',1.0667
+7999,Dylan Miller,1,y' R' U2 R U' R' U R,0.5000
+8000,Dylan Miller,4,L U' L',0.2333
+8000,Dylan Miller,3,y' R U2' R' L U' L',1.0333
+8000,Dylan Miller,2,R U R' U' R U R',0.5000
+8000,Dylan Miller,1,U2' f R f',0.4667
+8001,Dylan Miller,1,d R U' R' d R' U2 R U2' R' U R,1.2333
+8002,Dylan Miller,4,R' U2 R U2' R' U R,0.9000
+8002,Dylan Miller,3,y' R U' R' U R U' R' F U' F',1.3667
+8002,Dylan Miller,2,U' L' L U2 R U2' R' r' U' R U M',1.4667
+8002,Dylan Miller,1,U' R U R',0.2667
+8038,Patrick Ponce,3,U' d U R' U R U' R U R',1.2800
+8038,Patrick Ponce,2,y y D R U R' u',1.5200
+8038,Patrick Ponce,1,U' R U2' R' d R' U' R,0.7600
+8039,Patrick Ponce,4,U L U' L',0.4000
+8039,Patrick Ponce,3,U U R U R2' U' R,1.0000
+8039,Patrick Ponce,2,U2' R U R' F U F',0.5200
+8039,Patrick Ponce,1,U2 R U' R' U R U' R' U2 R U' R',0.6800
+8040,Patrick Ponce,1,L' U' L U L' U' L,0.4800
+8041,Patrick Ponce,4,L U' L' U L U L',0.5200
+8041,Patrick Ponce,3,U' L' U' L R' U' R,0.6000
+8041,Patrick Ponce,2,y' y U L' U2 L U L' U2 L,1.1200
+8041,Patrick Ponce,1,U R' F R F',0.3600
+8042,Patrick Ponce,4,y U' L' U' L R U' R' U R U' R',0.8000
+8042,Patrick Ponce,3,y R' U2' R2 U R',0.4800
+8042,Patrick Ponce,2,d' U' R' U' R U2 R' U' R,1.2400
+8042,Patrick Ponce,1,U R U R',0.2400
+8043,Patrick Ponce,4,U L U' L' U L' U' L,0.4800
+8043,Patrick Ponce,1,y' U' U2 L' U2 L U' L F' L' F,1.1200
+8044,Patrick Ponce,4,R U' R2' U R,0.5600
+8044,Patrick Ponce,3,y' R' F U F' U' R,0.7600
+8045,Patrick Ponce,2,U2 U L' U' L,0.5200
+8045,Patrick Ponce,1,U' U' U' R' U R U R' U R U' R' U' R,1.0000
+8047,Patrick Ponce,4,y' U' U' L' U' L2 U L',0.9200
+8047,Patrick Ponce,3,U2 R U' R' U R U R',0.6000
+8047,Patrick Ponce,2,d' R U' R' U L U L',1.2400
+8047,Patrick Ponce,1,U R U' R' U F' U' F,1.0400
+8048,Patrick Ponce,4,R U U' R' U' R U R',0.6000
+8048,Patrick Ponce,1,y' y' R U' R' U R U' R' U R' F R F',1.1600
+8049,Patrick Ponce,4,y R' U R,0.4400
+8049,Patrick Ponce,3,y' R U2' R' U2 L' U' L,1.0800
+8049,Patrick Ponce,2,d' R U R',0.4000
+8049,Patrick Ponce,1,U2' L' U L,0.2800
+8050,Patrick Ponce,4,R U R' U' L U L',0.4000
+8050,Patrick Ponce,3,y y' L' U' L d L U L',1.0400
+8050,Patrick Ponce,2,R U' R' U R' U' R U R' U' R,0.8400
+8050,Patrick Ponce,1,U U U' U R U' R' d U R' U' R,1.1600
+8051,Patrick Ponce,1,y' U' R U' R' U R U R',0.9600
+8052,Patrick Ponce,3,L' U L U' F U' F',0.7200
+8052,Patrick Ponce,2,r U' R' U R U r',0.4800
+8052,Patrick Ponce,1,F U R U' R' U R U' R' F' y R U' R' U2 R U' R',1.9200
+8053,Patrick Ponce,4,D R U' R' D',0.3600
+8053,Patrick Ponce,3,R' U2' R2 U R',0.6400
+8054,Patrick Ponce,3,d R' U' R U R' U' R,0.7200
+8054,Patrick Ponce,2,y' L' U' L R' U R,1.0400
+8054,Patrick Ponce,1,U' L' U' L U' L F' L' F,0.4800
+8055,Patrick Ponce,4,U2' R U' R' U R' U' R,0.5600
+8055,Patrick Ponce,3,U L' U U U' L U R U R',1.4400
+8055,Patrick Ponce,2,y' U U R U' R' U' L' U' L,1.2400
+8055,Patrick Ponce,1,U2 R U2' R' U' R U R',0.4800
+8056,Patrick Ponce,4,L' U L R' U R,0.6000
+8056,Patrick Ponce,3,U' R U R' y' U2 R' U' R,0.9600
+8056,Patrick Ponce,2,U F' L F L',0.5200
+8056,Patrick Ponce,1,R U R',0.2400
+8057,Patrick Ponce,3,y U' R' U R L' U L,0.6400
+8057,Patrick Ponce,2,U R U R' U2 R U' R',0.5200
+8057,Patrick Ponce,1,U2 R' U' R U' R' U R,0.7600
+8058,Patrick Ponce,4,U2 R U' R' U R' U' R,0.4400
+8058,Patrick Ponce,3,U' D R U R' u',0.4000
+8058,Patrick Ponce,2,y' U R U' R2' F R F',1.1200
+8058,Patrick Ponce,1,y R U R' U' R U R',0.5600
+8060,Patrick Ponce,4,U' R U' R',0.2800
+8060,Patrick Ponce,3,y' U L' U' L R U' R',0.6400
+8060,Patrick Ponce,2,U' L U L',0.2800
+8060,Patrick Ponce,1,U y' R U R',0.4400
+8062,Patrick Ponce,3,L U' L2' U L,0.5600
+8062,Patrick Ponce,2,R U' R' d R' U' R,0.6400
+8062,Patrick Ponce,1,y' R U' R' U R U R2' F R F',1.0000
+8069,Twan Dullemond,3,U U L' U' L2 U L',0.6667
+8069,Twan Dullemond,2,U R' U' R U R' U' R U' L' U' L,0.8667
+8069,Twan Dullemond,1,y U' U' U' R U2' R' U R U' R',1.1333
+8070,Twan Dullemond,3,U R U R' U R U' R',0.6000
+8070,Twan Dullemond,2,y' U U R U2' R' U2 L' U' L,1.0000
+8070,Twan Dullemond,1,F R' F' R U' R U R',1.0000
+8071,Twan Dullemond,4,U2' R' U' R U R' U' R,0.8333
+8071,Twan Dullemond,3,U U R B' U2' B R',0.8667
+8071,Twan Dullemond,2,R U U' U' R2' F R F',0.9000
+8071,Twan Dullemond,1,U' U' L' U' L U L' U' L,1.5667
+8073,Twan Dullemond,3,U L U' L' U' L U L',0.7333
+8073,Twan Dullemond,2,L' U2 L y' R' U2' R,0.7667
+8073,Twan Dullemond,1,y' R' U R U' R' U' R,0.8333
+8074,Twan Dullemond,2,y U R U2' R' U' R U R',0.8667
+8074,Twan Dullemond,1,L' U2 L U' L' U L,0.7000
+8075,Twan Dullemond,3,y' U L U' L',0.5333
+8075,Twan Dullemond,2,U' L' U2 L U' L' U L,0.5333
+8075,Twan Dullemond,1,y U' R U R' U' R U2' R',0.9667
+8076,Twan Dullemond,3,L U L' R U R',0.5667
+8076,Twan Dullemond,2,y' R U R' U' R U2' R',0.8000
+8076,Twan Dullemond,1,U L' U L U' L' U L U' L F' L' F,0.8000
+8077,Twan Dullemond,3,y' R' U2' R U F U F',1.0000
+8077,Twan Dullemond,2,U' D' R U' R' D,0.6333
+8077,Twan Dullemond,1,U' R U' R' d R D r' U' r D' R2' U' R,1.6667
+8078,Twan Dullemond,3,y' R U R' L U2 L',0.8667
+8078,Twan Dullemond,2,y' U2 R U R',0.7333
+8078,Twan Dullemond,1,y U2 R U2' R' U' R U R',0.8000
+8079,Twan Dullemond,3,U R U' R' d L' U L,0.6000
+8079,Twan Dullemond,2,U' R U R' d' L' U L,0.7000
+8079,Twan Dullemond,1,F' R U R' U' R' F R,0.7333
+8080,Twan Dullemond,4,y' L' U L,0.7000
+8080,Twan Dullemond,3,R U2' R2' U' R,0.5000
+8080,Twan Dullemond,2,U' R U' R' d R' U2' R R' R U R' U2' R,1.5333
+8080,Twan Dullemond,1,U M U' R' F F' F R U M',1.1000
+8081,Twan Dullemond,3,U2 L' U' L,0.4333
+8081,Twan Dullemond,2,U R U R' U' R U R',1.0333
+8081,Twan Dullemond,1,y' L F' L' F L' U L,0.8333
+8082,Twan Dullemond,4,R' U' R,0.3000
+8082,Twan Dullemond,3,y' U' R U' R' U R' U' R,1.1667
+8082,Twan Dullemond,2,U2 R U2' R' d R' U' R,0.7667
+8082,Twan Dullemond,1,y' R' U' R U' R R' U R' U' U' R y U' R' D' r U r' D R2 U R',2.6000
+8083,Twan Dullemond,1,U' U' U' R U2' R' d R' U' R,1.2667
+8084,Twan Dullemond,4,L U2 L',0.3667
+8084,Twan Dullemond,3,R U R2' U' R,0.5000
+8084,Twan Dullemond,2,U' R U' R' d U R U' R',0.6667
+8084,Twan Dullemond,1,y R U R' U' R U R',0.5333
+8085,Twan Dullemond,2,U' U R U2' R' U' R U R',1.0000
+8085,Twan Dullemond,1,y U' R U2' R' U' R U R',0.8000
+8087,Twan Dullemond,2,U' L' U L U L' U L U' L' U L,1.0000
+8087,Twan Dullemond,1,U2 r U' R' U R U r',0.8333
+8088,Twan Dullemond,2,y U U R' U2' R2 U R',0.9000
+8088,Twan Dullemond,1,U' U' U' R' U2' R U R' U' R,0.9000
+8089,Twan Dullemond,4,U L' U' L,0.4333
+8089,Twan Dullemond,3,U' L' U2 L2 U L2' U L,0.7333
+8089,Twan Dullemond,2,U' R' U R R U' R' U y U L' U' L,1.7667
+8089,Twan Dullemond,1,R U R' U R U' R',0.4333
+8091,Twan Dullemond,4,L' U L U' R U R',0.6000
+8091,Twan Dullemond,3,U L U' L' U L' U' L,0.6333
+8091,Twan Dullemond,2,y U R U2' R' U R' U' R,0.6667
+8091,Twan Dullemond,1,U' U U R U' R' U' R U' R2' F R F',1.1667
+8092,Twan Dullemond,2,y' U L' U2 L U L' U' L,0.8667
+8092,Twan Dullemond,1,y' U R' U' R,0.4333
+8093,Twan Dullemond,2,U R' U' R U' L' U' L,0.8000
+8093,Twan Dullemond,1,U' y F' U F U' R U' R',1.1000
+8884,Ruihang Xu,3,U' L' U L U' U' R U' R',0.6333
+8884,Ruihang Xu,2,y' U' R U' R' U' L U L',0.7333
+8884,Ruihang Xu,1,R U R',0.2000
+8885,Ruihang Xu,4,R U' R',0.2667
+8885,Ruihang Xu,3,y' R U' R' U' L' U L U L' U' L,0.9667
+8885,Ruihang Xu,2,U2 R U' R',0.5000
+8885,Ruihang Xu,1,y' R' D R U' R' D' R,0.5000
+8886,Ruihang Xu,4,U2 U R U' R' y' R U2' R',0.9000
+8886,Ruihang Xu,3,y' U R U R' U R U' R',0.8667
+8886,Ruihang Xu,2,y' D U R U' R' u',0.5333
+8886,Ruihang Xu,1,U R U2' R' U R U' R',0.4667
+8887,Ruihang Xu,3,y y L' U L y' U' L U L',1.1333
+8887,Ruihang Xu,2,y R U R' u' U R U' R' D,0.8333
+8887,Ruihang Xu,1,U R' U R U R' U' R,0.4667
+8888,Ruihang Xu,4,R' U' R U' D R U' R' D',0.5667
+8888,Ruihang Xu,3,R U' R' y R' U' R U L' U L,1.0667
+8888,Ruihang Xu,2,R' D' R U R' D R,0.3667
+8888,Ruihang Xu,1,U' R' U2' R U R' U' R,0.4667
+8889,Ruihang Xu,4,U R U' R' U' R U R',0.4333
+8889,Ruihang Xu,1,y' U' R U' R' F R' F' R,0.7000
+8890,Ruihang Xu,3,R U' R' U' R U' R2' U' R,0.5000
+8890,Ruihang Xu,2,U y' R' U R2 U' R',0.6000
+8890,Ruihang Xu,1,U R' U R U R' U R U' R' U R,0.7333
+8891,Ruihang Xu,4,R' U2' R2 U R',0.5000
+8891,Ruihang Xu,3,y y U R U' R' U' R U R',0.6000
+8891,Ruihang Xu,2,y R U' R',0.2667
+8891,Ruihang Xu,1,L U2 L' U' L U L',0.6000
+8892,Ruihang Xu,4,R U R',0.2667
+8892,Ruihang Xu,3,y U' R U' R2' U R,0.9333
+8892,Ruihang Xu,2,D2' U R U R' D2',0.8000
+8892,Ruihang Xu,1,R U' R',0.4667
+8893,Ruihang Xu,4,y' R U' R',0.3667
+8893,Ruihang Xu,3,y' D U' R U' R' u',0.6000
+8893,Ruihang Xu,2,U' R U' R' y' U2 R U' R',0.6333
+8893,Ruihang Xu,1,y R U' R' U R U' R',0.4333
+8894,Ruihang Xu,4,y' U2' L U L',0.5333
+8894,Ruihang Xu,3,U' D R U' U' R' U R U' R' D',0.9000
+8894,Ruihang Xu,2,U' R U' R' U R U R',0.3667
+8894,Ruihang Xu,1,y R U2' R' U2 R U' R',0.7333
+8914,Ruihang Xu,4,y R' U2' R U R' U2' R,0.7667
+8914,Ruihang Xu,3,y' R' U' R2 U R',0.4333
+8914,Ruihang Xu,2,U' R' U' R U' R' U R,0.5000
+8914,Ruihang Xu,1,y' U' R U' R' U' R U' R' U R U' R',0.8000
+8915,Ruihang Xu,4,U' R' U R,0.2000
+8915,Ruihang Xu,3,D R' F R F' R U' R' u',0.5333
+8915,Ruihang Xu,2,L' U' L U2' L' U L,0.5333
+8915,Ruihang Xu,1,U2' R' F R F' R U' R2' F R F',0.6000
+8916,Ruihang Xu,3,U' L U' L' y' U R U' R',0.7333
+8917,Ruihang Xu,4,L' U' L,0.2333
+8917,Ruihang Xu,3,y U2' L' U L U' L' U' L,0.5000
+8917,Ruihang Xu,2,y U R U' R' U' L' U' L,0.6000
+8917,Ruihang Xu,1,y L F' L' F,0.5000
+8918,Ruihang Xu,4,U' R' U' R U' R' U R,0.6000
+8918,Ruihang Xu,3,y' U R U' R2' U R,0.5667
+8918,Ruihang Xu,2,y' U R' U2' R,0.4333
+8918,Ruihang Xu,1,U2' F' U F U' R U' R',0.9000
+9431,Yiheng Wang,3,y' R' U2' R2 U R',0.8667
+9431,Yiheng Wang,2,U' L' U' L,0.5167
+9431,Yiheng Wang,1,U R' U2' R,0.2667
+9432,Yiheng Wang,3,L' U2 L R' U F R F',0.6667
+9432,Yiheng Wang,2,R U' R',0.1667
+9432,Yiheng Wang,1,y' U' R U R' U R' F R F',0.6500
+9433,Yiheng Wang,2,y' U R' U R U' R U R',0.7167
+9433,Yiheng Wang,1,U' R' U' R D' R U' R' U2 R U' R' D,0.7500
+9434,Yiheng Wang,4,R U R' L' U L,0.4667
+9434,Yiheng Wang,3,y L' U2 L U2' L' U L,0.7667
+9434,Yiheng Wang,2,R U' R2' U R,0.4167
+9434,Yiheng Wang,1,F R' F' R,0.2167
+9435,Yiheng Wang,3,U' L' U U L R' U R,0.9167
+9435,Yiheng Wang,2,U R U2' R' U2 L' U' L,0.9000
+9435,Yiheng Wang,1,y U' L' U2 L U2' L' U L,0.7167
+9436,Yiheng Wang,2,U' R U' R' U R U R',0.4000
+9436,Yiheng Wang,1,U' y' R U R' U R' F R F',0.5833
+9437,Yiheng Wang,3,L U L',0.2000
+9437,Yiheng Wang,2,y L' U L U' R U R',0.5333
+9437,Yiheng Wang,1,y' U2' R U R' U R U' R',0.5667
+9438,Yiheng Wang,4,U' U L U' L',0.5333
+9438,Yiheng Wang,3,y U' R U R',0.3500
+9438,Yiheng Wang,2,U2' L' U L U L U L',0.5500
+9438,Yiheng Wang,1,U L U2 L2' U' L2 U' L',0.7167
+9439,Yiheng Wang,1,U' y' F U' F' U2 L' U' L,1.3833
+9440,Yiheng Wang,2,R' U R U' R' U' R,0.4333
+9440,Yiheng Wang,1,U R U' R',0.2000
+9441,Yiheng Wang,2,R' U R U' R U R' U R U' R',0.8167
+9441,Yiheng Wang,1,d' U' R U2' R2' F R F',0.6500
+9443,Yiheng Wang,3,L' U' L d' R U' R',0.7000
+9443,Yiheng Wang,2,y' U D R U' R' D',0.6500
+9443,Yiheng Wang,1,U' L' U2 L U2' L' U L,0.4833
+9444,Yiheng Wang,4,L U2 L',0.2500
+9444,Yiheng Wang,1,U' L F' L' F,0.6000
+9445,Yiheng Wang,4,U L' U' L,0.3333
+9445,Yiheng Wang,3,y U R U' R' U R' U' R,0.7333
+9445,Yiheng Wang,2,U L' U2 L,0.3167
+9445,Yiheng Wang,1,U' R U2 R' U' R U R',0.8333
+9446,Yiheng Wang,4,U' L' U' L,0.5667
+9446,Yiheng Wang,1,U' R U2 R2' F R F',0.5500
+9463,Yiheng Wang,2,L' U' L,0.2000
+9463,Yiheng Wang,1,U y R U' R' U R U' R',0.5167
+9506,Yiheng Wang,3,y' U R' U2' R U R' U' R,0.6000
+9506,Yiheng Wang,2,U' L' U2 L U2' L' U2 L,0.6667
+9506,Yiheng Wang,1,U R U' R',0.2667
+9507,Yiheng Wang,4,R' U' R,0.1667
+9507,Yiheng Wang,3,y' L' U L U L' U' L,0.5000
+9507,Yiheng Wang,2,U R U' R' U' R U R',0.3333
+9507,Yiheng Wang,1,U R' U2' R U R' U2' R,0.4000
+9508,Yiheng Wang,3,L' U L,0.1667
+9508,Yiheng Wang,2,y U R U2' R' U2 R U' R',1.1333
+9508,Yiheng Wang,1,y' R U' R' U R U' R',0.5667
+9509,Yiheng Wang,4,R U R',0.3333
+9509,Yiheng Wang,3,y' R U' R',0.3667
+9509,Yiheng Wang,2,U L' U' L y' U' L' U L,0.7333
+9509,Yiheng Wang,1,U' F R' F' R,0.6667
+9510,Yiheng Wang,1,R' U' R y U R U' R',0.5667
+9511,Yiheng Wang,3,R' U R U R' U' R,0.4333
+9512,Yiheng Wang,2,U' R U R' y' U R' U' R,0.6667
+9512,Yiheng Wang,1,U2' L' U L U' L' U L U' L' U L,0.6667
+9513,Yiheng Wang,4,D' R' U' R u,0.7333
+9513,Yiheng Wang,3,U R U' R',0.5667
+9513,Yiheng Wang,2,L' U L2 U' L',0.3333
+9513,Yiheng Wang,1,U L' U L U2' L' U L,0.3333
+9514,Yiheng Wang,4,R' U' R,0.2000
+9514,Yiheng Wang,3,y' U R' U R U R' U' R,0.5000
+9514,Yiheng Wang,2,U L' U' L U' L' U L,0.4667
+9514,Yiheng Wang,1,y L' U2 L U2' L' U L,0.5667
+10891,Yiheng Wang,2,y R U' U' R' U' R U R',1.0667
+10891,Yiheng Wang,1,U' y' L' U L U' L' U L2 F' L' F,0.9167
+10892,Yiheng Wang,4,y' R U' R',0.7167
+10892,Yiheng Wang,3,U' L' U L y U' R' U R,0.5667
+10892,Yiheng Wang,2,y L' U' L U' L' U L,0.5500
+10892,Yiheng Wang,1,y U' R U R' U R U R',0.5500
+10893,Yiheng Wang,3,U R U' R' U' L U L2' U' L,0.8667
+10893,Yiheng Wang,2,U' U L U' L',0.4333
+10893,Yiheng Wang,1,R U' R' U R U R',0.6000
+10894,Yiheng Wang,3,U R' U' R F R' F' R,0.5500
+10894,Yiheng Wang,2,U' L' U2 L,0.3500
+10894,Yiheng Wang,1,R' U' R,0.2833
+10895,Yiheng Wang,2,F' U2' F,0.3833
+10895,Yiheng Wang,1,U2' L' U' L,0.3167
+10896,Yiheng Wang,3,R U' R' U R' U' R,0.4500
+10896,Yiheng Wang,2,U' L' U2 L U2' L' U L,0.6333
+10896,Yiheng Wang,1,U' R' U2' R2 U R2' U R,0.6167
+10897,Yiheng Wang,1,U' d' L' U L,0.4167
+10898,Yiheng Wang,4,U R U' R' U R U' R',0.3667
+10898,Yiheng Wang,3,U L' U' L,0.2000
+10898,Yiheng Wang,2,y U' R' U' R U R' U2' R,0.6667
+10898,Yiheng Wang,1,U R U' R' U R' D' r U r' D R2 U R',0.9333
+10900,Yiheng Wang,4,R U R' U' R U R',0.4667
+10900,Yiheng Wang,3,U L' U2 L U' L' U L,0.6000
+10900,Yiheng Wang,2,R' U2' R D' U' R' U R D,0.8667
+10900,Yiheng Wang,1,U R' U' R U R' U2' R,0.6667
+10901,Yiheng Wang,4,U' L' U L,0.1667
+10901,Yiheng Wang,3,y R U' R' L' U L,0.5000
+10901,Yiheng Wang,2,U' R U' R2' U R,0.6333
+10901,Yiheng Wang,1,y L' U L,0.3000
+10902,Yiheng Wang,1,y R U R' U R U' R',0.4500
+10903,Yiheng Wang,4,U R' U' R U L U' L',0.4500
+10903,Yiheng Wang,1,U L' U' L,0.2167
+10904,Yiheng Wang,3,y' R U' R',0.3000
+10904,Yiheng Wang,2,y' U2' R U' R' U' L' U' L,1.0833
+10904,Yiheng Wang,1,U2' R U R' U R U' R',0.4333
+10905,Yiheng Wang,3,E' R U' R' D',0.5000
+10906,Yiheng Wang,3,U' y' R' U2' R U R' U' R,0.6833
+10906,Yiheng Wang,2,L' U2 L U' D L' U L D',0.6500
+10906,Yiheng Wang,1,U2' L' U L U2' L' U L,0.5000
+10907,Yiheng Wang,3,U R U R' U2 R U' R',0.5500
+10907,Yiheng Wang,2,U2' y R U R',0.3333
+10907,Yiheng Wang,1,y' L' U2 L U' L' U L,0.5167
+10908,Yiheng Wang,3,R' F R F',0.2500
+10908,Yiheng Wang,2,y U2' R U R2' F R F',0.7167
+10908,Yiheng Wang,1,L U2 L' U' L U2 L',0.5000
+10909,Yiheng Wang,4,L' U' L R' U' R,0.4167
+10909,Yiheng Wang,3,U2 R U' R' U' L U L',0.4333
+10909,Yiheng Wang,2,y' U' y U2' L' U l R M' U R',1.5667
+10909,Yiheng Wang,1,U' y' R U R' U R U R',0.7167
+10910,Yiheng Wang,3,L' U' L U' L' U L,0.4500
+10910,Yiheng Wang,2,R U' R' U R U' R' U' L U' L',0.6167
+10910,Yiheng Wang,1,U' R U' R' y' U R' U' R,0.5167
+11596,Yiheng Wang,2,U' L' U2 L U2' L' U L,0.8667
+11596,Yiheng Wang,1,R' F R F' U R U' R',0.4000
+11597,Yiheng Wang,3,R U2' R',0.2333
+11597,Yiheng Wang,2,U' L' U' L,0.2333
+11597,Yiheng Wang,1,y' U' L' U2 L U L' U' L,0.9167
+11598,Yiheng Wang,1,U U R' U R U2' y R' D' r U r' D R2 U' R' R R' U' R U' R',1.9333
+11599,Yiheng Wang,3,L U' L',0.3667
+11599,Yiheng Wang,2,U2 R U' R' U' R' U' R,0.4667
+11599,Yiheng Wang,1,y U L' U' L U' L' U' L,0.7500
+11600,Yiheng Wang,4,L U L',0.2333
+11600,Yiheng Wang,3,U R U' R',0.2667
+11600,Yiheng Wang,2,y' U R U2' R' U L U L',0.6333
+11600,Yiheng Wang,1,R U2' R' U' R U R',0.4167
+11601,Yiheng Wang,4,L U' L' U L U' L',0.4167
+11601,Yiheng Wang,3,R' U2' R U R' U' R,0.4500
+11601,Yiheng Wang,2,L' U L d U R' U2' R U' R' U R,1.3833
+11601,Yiheng Wang,1,U' R U R',0.1667
+11603,Yiheng Wang,3,R U R' y U' L U L',0.5500
+11603,Yiheng Wang,2,U' R U R',0.3333
+11603,Yiheng Wang,1,y' R U R' U2 R U' R',0.5167
+11604,Yiheng Wang,2,y' U' L' U' L,0.5667
+11604,Yiheng Wang,1,R U' R' U' R U R' U' R U2' R',0.8333
+11605,Yiheng Wang,3,L' U L U' L U L',0.3333
+11605,Yiheng Wang,2,R U R' y' R U R',0.4500
+11605,Yiheng Wang,1,y U2' R U R' U' R' F R F' U' R U' R',0.9500
+11606,Yiheng Wang,1,y' R' U' R U' U' R' U2' R,0.9500
+11607,Yiheng Wang,4,U R U' R' U R U R',0.3667
+11607,Yiheng Wang,3,U' L U L',0.3333
+11607,Yiheng Wang,2,U2 L' U' L U2' L' U L,0.8167
+11607,Yiheng Wang,1,U2' y R U R' U' R U R',0.4833
+11608,Yiheng Wang,2,U U' U R U' R' U R U R',0.8500
+11608,Yiheng Wang,1,y U R U R' U' R U R',0.5500
+11609,Yiheng Wang,1,U2 L' U' L,0.2333
+11610,Yiheng Wang,4,R U' R',0.2500
+11610,Yiheng Wang,3,D D' y' R U' R' U R U' R' U' L U' L',1.3167
+11610,Yiheng Wang,2,D R U' R' D',0.2667
+11610,Yiheng Wang,1,R' F R F' U R U' R' R U' R' R U R' U' R U' R' U R U' R',1.4333
+11611,Yiheng Wang,2,U R' U' R U D' R U R' D,0.9000
+11611,Yiheng Wang,1,y U L U2 L2' U' L2 U' L',1.1333
+11612,Yiheng Wang,3,R U R',0.3333
+11612,Yiheng Wang,2,L' U2 L U2' L' U U' L U L F' L' F,0.8333
+11612,Yiheng Wang,1,U' L U' L',0.2333
+11613,Yiheng Wang,2,U L U L',0.2833
+11613,Yiheng Wang,1,y' R U R' U' R' D' R U R' D R,0.8000
+11614,Yiheng Wang,4,R U R',0.1500
+11614,Yiheng Wang,3,U' y R U' R' U R' U' R,0.6333
+11614,Yiheng Wang,2,U2' R U R',0.2167
+11614,Yiheng Wang,1,y' L' U L,0.3167
+11615,Yiheng Wang,4,R' U R,0.3167
+11615,Yiheng Wang,3,L' U' L,0.2000
+11615,Yiheng Wang,2,U' R U' R' U R U R',0.4000
+11615,Yiheng Wang,1,y' L' U L U L' U L U' L' U L,0.7500
+11616,Yiheng Wang,3,U R U' R' L' U L,0.3333
+11616,Yiheng Wang,2,R U' R' U' R U R',0.3333
+11616,Yiheng Wang,1,U' L U L' U2' L U L',0.4333
+11617,Yiheng Wang,4,R' U' R,0.2333
+11617,Yiheng Wang,3,U2' L' U L U' L U L',0.4333
+11617,Yiheng Wang,2,U R U R' U' R U R',0.3833
+11617,Yiheng Wang,1,y' U' U R U2' R' U R U' R',0.8167
+11618,Yiheng Wang,3,D L U L' D',0.2667
+11618,Yiheng Wang,2,y U' L' U L U' R U R',0.6833
+11618,Yiheng Wang,1,L' U L U' y' R U' R',0.5167
+11619,Yiheng Wang,3,y R U2' R' U' L U' L',0.6167
+11619,Yiheng Wang,2,R' U R U R' U' R,0.4667
+11619,Yiheng Wang,1,U2 R U' R' U R R' R U R',0.5500
+11620,Yiheng Wang,4,L U L',0.2667
+11620,Yiheng Wang,3,U2' y R U' R' U R U R',0.5333
+11620,Yiheng Wang,2,y' U2 L' U' L U2' U L' U L,1.0500
+11620,Yiheng Wang,1,R U' R2' F R F' y U2' L' U L2 F' L' F,1.0000
+11621,Yiheng Wang,4,U R U' R' L' U L,0.4167
+11621,Yiheng Wang,1,U y' U R U R' U2 R U' R',0.7833
+11623,Yiheng Wang,4,U' L' U L U' L' U L,0.6833
+11623,Yiheng Wang,3,U2 U2' y R U' R2' U R,0.8667
+11623,Yiheng Wang,2,y' U R' U' R,0.4167
+11623,Yiheng Wang,1,y U L' U' L U' L' U' L,0.7167
+11624,Yiheng Wang,4,R' U R,0.2167
+11624,Yiheng Wang,3,U' R U R' L U L',0.3333
+11624,Yiheng Wang,2,U2 R U' R' U' L' U' L,0.6500
+11624,Yiheng Wang,1,U y L' U2 L U' L' U L,0.8667
+11625,Yiheng Wang,4,U' R' U' R,0.2833
+11625,Yiheng Wang,3,U R U2' R' U' R U R',0.4167
+11625,Yiheng Wang,2,U' L U U' L' U' L' U U' L U2' L' U L U L U L',1.3167
+11625,Yiheng Wang,1,y' U R U' R' U2 R U' R',0.5500
+11626,Yiheng Wang,3,D' U2' L' U L U' D,0.5833
+11626,Yiheng Wang,2,L U L' y' U2 R U2' R',0.5667
+11626,Yiheng Wang,1,U2 L' u' E' L,0.9500
+11627,Yiheng Wang,4,U' L' U L,0.2667
+11627,Yiheng Wang,3,R U2' R2' F R F',0.3167
+11627,Yiheng Wang,2,U' y U' y U L' U L,0.9833
+11628,Yiheng Wang,3,U2' L U L' y' U L' U' L,0.6333
+11628,Yiheng Wang,2,R' U R U R U R',0.4500
+11628,Yiheng Wang,1,d' R U' R' U y' U R' U' R,0.6167
+11629,Yiheng Wang,4,R' U2' R,0.2333
+11629,Yiheng Wang,3,U' L U L' R U R',0.3500
+11629,Yiheng Wang,2,L' U' L y' U' R U R',0.5333
+11629,Yiheng Wang,1,y' U' R U R' U R U' R',0.5500
+11630,Yiheng Wang,3,U' U R U R' R U2' R' U2 R U' R',1.3333
+11630,Yiheng Wang,2,R' R U' R' U2' R U R' U' R,0.7833
+11630,Yiheng Wang,1,U L' U' L U' U' L' U2 L,0.7833
+11632,Yiheng Wang,3,U R U' R' L U2 L',0.7333
+11632,Yiheng Wang,2,R U2' R' U' R U R',0.7167
+11632,Yiheng Wang,1,U L' U' L U' L' U' L,0.4667
+11633,Yiheng Wang,4,y' R U2' R' L U' L',0.5500
+11633,Yiheng Wang,1,U' L' U L U' L' U' L,0.3833
+11634,Yiheng Wang,1,U L' U L U' L' U L U' L' U L,0.6667
+11635,Yiheng Wang,1,U' F R' F' R,0.3167
+11636,Tymon Kolasiński,2,L U L',0.2500
+11636,Tymon Kolasiński,1,L' U L U L' U L2 F' L' F,0.8000
+11637,Tymon Kolasiński,3,U' L' U L U' L' U L U2' L' U L,0.9667
+11637,Tymon Kolasiński,2,R U R' D' R U' R' D,0.5333
+11637,Tymon Kolasiński,1,R U' R' U2 y' R' U' R,0.6500
+11638,Tymon Kolasiński,3,R U' R2' U R,0.3333
+11638,Tymon Kolasiński,2,U' L' L R U2' R' U' R U R',1.1833
+11638,Tymon Kolasiński,1,U L' U L U L' U L U' L L' U L F' L' F,1.1000
+11639,Tymon Kolasiński,3,R U R' U' R U R',0.4333
+11639,Tymon Kolasiński,2,U' L' U' L,0.2833
+11639,Tymon Kolasiński,1,y' L' U U' L U2' L F' L' F U2' L' U' L U' L' U L,1.7333
+11640,Tymon Kolasiński,3,U2 L' U L,0.4167
+11640,Tymon Kolasiński,2,R U2' R' U R U' R',0.4167
+11640,Tymon Kolasiński,1,y' U2' l' U' L U l L2' U L,1.1500
+11641,Tymon Kolasiński,1,U' R' F R2 U R' U' F',1.3667
+11642,Tymon Kolasiński,3,U R' U R,0.3167
+11642,Tymon Kolasiński,2,d R U R' U' R U2' R',0.7333
+11642,Tymon Kolasiński,1,y U R' D' r U r' D R,0.6833
+11643,Tymon Kolasiński,2,U R U' R' U R U' R' U2 R U' R',0.6333
+11643,Tymon Kolasiński,1,L L' U' L' U L U' L' U L U2' L' U L,0.9833
+11644,Tymon Kolasiński,2,U L' U L U' L' U L,0.5167
+11644,Tymon Kolasiński,1,R' F R F' R U' R',0.3667
+11645,Tymon Kolasiński,2,U2 R U2' R' U R U' R',0.6000
+11645,Tymon Kolasiński,1,U' L' U L U' L' U L2 F' L' F,0.6500
+11646,Tymon Kolasiński,1,U' R U' R' F' U' F,0.6500
+11647,Tymon Kolasiński,1,U2 r U' R' U' R r' U2 r U r',0.7500
+11648,Tymon Kolasiński,2,U2 R' U' R U R' U2' R,0.6167
+11648,Tymon Kolasiński,1,U' R U' R' U R U' R' U R U' R',0.9000
+11649,Tymon Kolasiński,3,d' L' U L2 U' L',0.5333
+11649,Tymon Kolasiński,2,U2' L' U' L,0.3167
+11649,Tymon Kolasiński,1,U' R U R' U' R' F R F' U R U' R',1.2667
+11650,Tymon Kolasiński,3,U' L' U L,0.2500
+11650,Tymon Kolasiński,2,U R U' R' y R' U2' R,0.5500
+11650,Tymon Kolasiński,1,D R U' R' U R' U' F U R2 U' R' F' D',1.2333
+11651,Tymon Kolasiński,4,R' U R,0.3167
+11651,Tymon Kolasiński,3,U y L' U L U' L' U L,0.8500
+11651,Tymon Kolasiński,2,y U D R' U R D',0.9000
+11651,Tymon Kolasiński,1,R U' R2' F R F' R U2' R',0.6000
+11652,Tymon Kolasiński,1,R U R' F' U' F,0.6500
+11653,Tymon Kolasiński,4,R U R' U' R U R',0.5000
+11653,Tymon Kolasiński,3,U' L' U' L U' L' U L,0.5667
+11653,Tymon Kolasiński,2,y U' R' F R F' R' U' R,1.0000
+11653,Tymon Kolasiński,1,U2 y' R U2' R2' U' R2 U' R',0.9000
+11654,Tymon Kolasiński,1,U2 r U r' U2 r R' U r' R2 U' R',1.3167
+11655,Tymon Kolasiński,3,U D' L' U L u,0.5000
+11655,Tymon Kolasiński,2,U' U2 R U' R' U' L' U' L,1.0833
+11655,Tymon Kolasiński,1,S' R U R' S,0.3833
+11656,Tymon Kolasiński,2,y D' U2' R U R' U R U' R' D,0.9000
+11656,Tymon Kolasiński,1,U' R' F R2 U R' U' F',0.7333
+11657,Tymon Kolasiński,3,U R' U' R2 U R2' U' R,0.6500
+11657,Tymon Kolasiński,2,y' R' U R U' R' U' R,0.6500
+11657,Tymon Kolasiński,1,U2 L' U' L2 D l' U' l D' L' U L' U' L,1.5333
+11658,Tymon Kolasiński,2,U L' L L' U L U' L' U' L,1.0000
+11658,Tymon Kolasiński,1,U' U r' U' r U2 r' R U' M',0.7167
+11659,Tymon Kolasiński,3,U L' U2 L U2' L' U L,0.5667
+11660,Tymon Kolasiński,3,L U2 L' U L U' L',0.9333
+11660,Tymon Kolasiński,2,U L' U' L d R' U' R,0.8667
+11660,Tymon Kolasiński,1,U' F U R U' R2' F' R,0.6667
+11661,Tymon Kolasiński,3,R' U U' R2 U R' U R U' R',0.7000
+11661,Tymon Kolasiński,2,U2 R' U' R,0.2167
+11661,Tymon Kolasiński,1,y' U' L' U' L F' L F L',0.9500
+11662,Tymon Kolasiński,1,U R2' U2' F R2 F' U2' R' U R',0.8333
+11664,Tymon Kolasiński,3,R' U' R,0.2167
+11664,Tymon Kolasiński,2,U2' L U L',0.4000
+11664,Tymon Kolasiński,1,U L' U' l L' U L U' l' U L,1.0833
+11665,Tymon Kolasiński,4,u' R' U2 R U' D,0.4000
+11665,Tymon Kolasiński,3,R U' R' U R U R',0.4500
+11665,Tymon Kolasiński,2,U' L' U' L U L' U' L,0.5167
+11666,Tymon Kolasiński,2,U' R' U' R y L U' L',0.7167
+11666,Tymon Kolasiński,1,U2 R U' R' U r r' r U' r' U' r U r',1.2167
+11667,Tymon Kolasiński,4,D U R U' U' R' D',0.5000
+11667,Tymon Kolasiński,3,U L U L',0.5000
+11667,Tymon Kolasiński,2,U L' U L U' L' U' L,0.4833
+11667,Tymon Kolasiński,1,d' U' R U2' R' U r U' R' U' R U r',1.0833
+11668,Tymon Kolasiński,3,y U D' L' U L D,0.7167
+11668,Tymon Kolasiński,2,U R' U R U' R' U' R,0.6667
+11668,Tymon Kolasiński,1,F R' F' R2 U R' U R' F R F',0.7000
+11669,Tymon Kolasiński,4,U2 L' U L U' L U L',0.6500
+11669,Tymon Kolasiński,3,d' L' U L,0.3333
+11669,Tymon Kolasiński,2,U' R U' R' U R U' R' L U2 L',0.7333
+11669,Tymon Kolasiński,1,U F' U F U R U' R',0.8833
+11670,Tymon Kolasiński,2,y U' R U R' U2 R U' R',0.8167
+11670,Tymon Kolasiński,1,U' l' U L U L' l U2 l' U' l,0.7333
+11671,Tymon Kolasiński,3,R U' R',0.2833
+11671,Tymon Kolasiński,2,y' L' U' L U2' L' U L,0.8167
+11671,Tymon Kolasiński,1,F R U R' U' F' U2 R U' R',0.9333
+11672,Tymon Kolasiński,4,U2 R U' R' U R' U' R,0.7500
+11672,Tymon Kolasiński,3,y' U' R' U R,0.4167
+11672,Tymon Kolasiński,2,y' U' R U R2' U' R,0.5333
+11672,Tymon Kolasiński,1,U2 U' F' U' L' U2 L U' F,0.9833
+11673,Tymon Kolasiński,3,U' U' L' U' L2 U L',1.0333
+11673,Tymon Kolasiński,2,U2 y' L U L' U' L U L',0.7667
+11673,Tymon Kolasiński,1,U' U' R' D' r U r' D R,0.9333
+11674,Tymon Kolasiński,2,U' R U' R',0.3167
+11674,Tymon Kolasiński,1,y U2' U F' L' U' L U' F,0.9167
+11675,Tymon Kolasiński,3,R' U' R,0.5167
+11675,Tymon Kolasiński,2,y' U R' U2' R U R' U' R,0.7500
+11675,Tymon Kolasiński,1,U' R U' R' r U' R' U' R U r',0.8500
+12389,Xuanyi Geng,1,L' U2 L U' F R U' R' F',0.6667
+12390,Xuanyi Geng,3,R' F U' F' R,0.4000
+12390,Xuanyi Geng,2,U R U2' R' U R U' R',0.4000
+12390,Xuanyi Geng,1,U L' U L U' L F' L2' L F L' U L,1.3000
+12391,Xuanyi Geng,2,R' U R,0.2333
+12391,Xuanyi Geng,1,U2' F' U2' L' U2 L U2' F,1.0333
+12392,Xuanyi Geng,4,R U' R',0.1667
+12392,Xuanyi Geng,3,y' R U R' U' R U R',0.6333
+12392,Xuanyi Geng,2,L U L' U' L U U L',0.6667
+12392,Xuanyi Geng,1,U2' S L' U L S',0.5333
+12393,Xuanyi Geng,2,F R' F' R,0.2667
+12393,Xuanyi Geng,1,U' L' U2 L U' L F' L2' U' L U F,0.7333
+12394,Xuanyi Geng,4,L U2 L',0.2333
+12394,Xuanyi Geng,3,U' R U' R',0.2000
+12394,Xuanyi Geng,2,U L' U2 L R' U R,0.4667
+12394,Xuanyi Geng,1,U' L' U' L U' R' F R U R' F' R,1.0333
+12395,Xuanyi Geng,3,U' L' U' L,0.2000
+12395,Xuanyi Geng,2,y U R' U' R,0.4333
+12395,Xuanyi Geng,1,U2' F U F' L' U' L,0.6333
+12396,Xuanyi Geng,3,R' U' R,0.2333
+12396,Xuanyi Geng,2,U' L U L' U L U' L',0.6000
+12396,Xuanyi Geng,1,L' U2 L U F U' F',0.6667
+12397,Xuanyi Geng,4,U L' U' L,0.2667
+12397,Xuanyi Geng,1,U' R U' R' U R U2' R2' F R F',0.6000
+12398,Xuanyi Geng,2,U L' U' L d R' U' R,0.6333
+12398,Xuanyi Geng,1,U' R U R' U' R' F R F' R U R',0.6000
+12399,Xuanyi Geng,4,L' U' L,0.1667
+12399,Xuanyi Geng,1,U l' U L U' L' U' l,0.7000
+12400,Tymon Kolasiński,3,R U R',0.2000
+12400,Tymon Kolasiński,2,U2 y' L U2 L' U' L U L',0.8833
+12400,Tymon Kolasiński,1,F' U2 L' U L U' F,0.5833
+12401,Tymon Kolasiński,3,U' L U' L',0.3500
+12402,Tymon Kolasiński,4,y' L U L',0.3833
+12402,Tymon Kolasiński,3,U R' F U' F' R,0.5000
+12402,Tymon Kolasiński,2,L' U' L U L' U' L U' D R U R' D',1.4333
+12402,Tymon Kolasiński,1,U' R' D' r U' r' D R U R U' R',0.8333
+12403,Tymon Kolasiński,3,L U L',0.3333
+12403,Tymon Kolasiński,2,y' R' U' R,0.3667
+12403,Tymon Kolasiński,1,U' F R' F' R f S' R' F' R,1.0333
+12405,Tymon Kolasiński,3,U2' L' U2 L2 U L',0.6667
+12405,Tymon Kolasiński,2,y' U R' U' R U R' U' R,0.7667
+12405,Tymon Kolasiński,1,U2' R' F R F' R U R2' F R F',0.7000
+12406,Tymon Kolasiński,3,U' L' U' L,0.2500
+12406,Tymon Kolasiński,2,d L' U' L,0.4333
+12406,Tymon Kolasiński,1,d' U' R U R' F' U' F,0.6167
+12407,Tymon Kolasiński,1,U2 y' U2' L' U L U' l' U L U2' L' U' l,1.3167
+12408,Tymon Kolasiński,3,U' R' U2' R U R' U2' R,0.6167
+12408,Tymon Kolasiński,2,L' U2 L U2' L' U L,0.4833
+12408,Tymon Kolasiński,1,U' R U R' M' U' R r' U2 r U' r',0.7833
+12409,Tymon Kolasiński,2,U2 R U R' U' R U R',0.5167
+12409,Tymon Kolasiński,1,y U M' U' R r' U2 r U' r',0.9333
+12410,Tymon Kolasiński,4,L' U' L,0.2333
+12410,Tymon Kolasiński,1,y U' R U R' U2 S' R U' R' S,0.8333
+12556,Xuanyi Geng,1,y L' U' L U' L' U L,0.8000
+12562,Xuanyi Geng,2,F R' F' R U R' U2' R,0.5000
+12562,Xuanyi Geng,1,R U2' R2' R F R' F' R,0.6000
+12578,Xuanyi Geng,2,L' U L R U' R',0.3667
+12578,Xuanyi Geng,1,U' L' U L F U R U R' U' F',0.6333
+12579,Xuanyi Geng,3,D' L' U' L U' D,0.4000
+12579,Xuanyi Geng,2,L F' L' F L' U L,0.3667
+12579,Xuanyi Geng,1,y' U U' R' F r U2' r' F' R,0.8333
+12580,Xuanyi Geng,2,F U F',0.3667
+12580,Xuanyi Geng,1,y U' R U R' U F R' F' R,0.9333
+12581,Xuanyi Geng,1,F U' R U R' U2' F',0.5000
+12582,Xuanyi Geng,3,U2' L' U' L,0.2667
+12582,Xuanyi Geng,2,R U2' R' U' L U L',0.5333
+12582,Xuanyi Geng,1,R U2' R' F' L' U2 L U' F,0.8667
+12599,Tymon Kolasiński,4,L U2 L',0.3167
+12599,Tymon Kolasiński,3,U L' U' L U2' L' U L,0.4167
+12599,Tymon Kolasiński,2,U R' U' R U R' U' R,0.5000
+12599,Tymon Kolasiński,1,U U' R U R' U F' L' U' L F,1.2500
+12600,Tymon Kolasiński,2,u' R U R' U D,0.4500
+12600,Tymon Kolasiński,1,R U' R' U R B U' B' R',0.7500
+12601,Tymon Kolasiński,2,L U L' U' L U L',0.4667
+12601,Tymon Kolasiński,1,U R U' R' U r U' r' U2 r U r',0.6833
+12602,Tymon Kolasiński,4,y' R U R' U2' R' U R,0.7500
+12602,Tymon Kolasiński,3,U' L U L',0.3167
+12602,Tymon Kolasiński,2,F U F' U L' U' L,0.5833
+12602,Tymon Kolasiński,1,R U R2' F R F',0.7000
+12603,Tymon Kolasiński,1,r U' r' U r U r' U R U' R',1.1833
+12604,Tymon Kolasiński,4,U L' U' L,0.4833
+12604,Tymon Kolasiński,3,D' R U' R' D,0.6333
+12604,Tymon Kolasiński,2,L U2 L' U' L U2 L',0.4500
+12604,Tymon Kolasiński,1,y U' R U R' F R' F' R,0.6833
+12605,Tymon Kolasiński,2,L' U L U L' U' L,0.5000
+12605,Tymon Kolasiński,1,y U L' U L U' L' U L,0.5833
+12606,Tymon Kolasiński,2,U R' U2' R,0.3833
+12606,Tymon Kolasiński,1,U R U' R2' D' R U2 R' D R,0.5500
+12607,Tymon Kolasiński,1,U2 U L F' L' F,0.6667
+12608,Tymon Kolasiński,4,R' U' R,0.3500
+12609,Tymon Kolasiński,3,U' R U R' U2 R U' R',0.6333
+12609,Tymon Kolasiński,2,y' U L' U L U' R U R',0.8000
+12609,Tymon Kolasiński,1,L' U L2 F' L' F l' U l U l' U' l,1.2000
+12610,Tymon Kolasiński,4,U U' R' F R F' R U' R',1.2667
+12610,Tymon Kolasiński,3,y U L U' L',0.4000
+12610,Tymon Kolasiński,2,U R U R' U f R f',0.5833
+12610,Tymon Kolasiński,1,U' r U2' r' U2 r U r' U2 r U2' r',1.0500
+12611,Tymon Kolasiński,2,L' U' L U2' L' U L,0.4833
+12611,Tymon Kolasiński,1,y' U' l' U' L U' L' U2 l U' L' U L,1.0000
+12613,Tymon Kolasiński,2,U2 L' U L,0.2833
+12613,Tymon Kolasiński,1,U R U' R2' F R2 U R' U' F',0.6667
+12621,Xuanyi Geng,4,L' U L,0.2000
+12621,Xuanyi Geng,3,U' R U' R' L U2 L',0.4667
+12621,Xuanyi Geng,2,U R' U' R U R' U' R,0.4000
+12621,Xuanyi Geng,1,U2' R U R' U2 R U' R',0.4667
+12622,Xuanyi Geng,1,U2 F' U L' U' L U' F,0.7333
+12623,Xuanyi Geng,3,U' R' U R,0.3667
+12623,Xuanyi Geng,2,U' L' U' L U R U' R',0.4333
+12623,Xuanyi Geng,1,U L' U' L U2 L' U' L U2 L F' L' F,0.7333
+12625,Xuanyi Geng,3,y L' U' L,0.4667
+12628,Xuanyi Geng,2,R U R' U2' R U' R',0.5333
+12628,Xuanyi Geng,1,y U' F' L' U2 L U' F,0.7000
+12630,Xuanyi Geng,4,U R U' R' L U2 L',0.5333
+12630,Xuanyi Geng,3,U' R' U2' R,0.3000
+12630,Xuanyi Geng,2,F U' F',0.5667
+12630,Xuanyi Geng,1,y U2' L' U2 L U' L' U L,0.6333
+12670,Yiheng Wang,3,U R U' R' U' L U L',0.5000
+12670,Yiheng Wang,2,y U L' U' L U' L' U L,0.5000
+12670,Yiheng Wang,1,y L' U2 L U2' L' U L,0.5667
+12671,Yiheng Wang,2,R U R' L U' L',0.7667
+12671,Yiheng Wang,1,F R' F' R2 U R',0.4333
+12672,Yiheng Wang,1,U' L U L' U' L U L',0.4333
+12673,Yiheng Wang,2,U R U' R' U' R U R',0.3667
+12673,Yiheng Wang,1,y' U R U' R' U R U R',0.4667
+12674,Yiheng Wang,3,U' L U2 L',0.3000
+12674,Yiheng Wang,2,U2 L' U' L U L' U' L,0.6000
+12674,Yiheng Wang,1,U y L' U L,0.4000
+12675,Yiheng Wang,3,U R' U R,0.3333
+12675,Yiheng Wang,2,U2' R U R' U R U' R',0.6000
+12675,Yiheng Wang,1,L' U L U' L' U L U' L' U L,0.9000
+12676,Yiheng Wang,2,U' R' U' R U2 R' U' R,0.6667
+12676,Yiheng Wang,1,U' L' U' L U' L' U L,0.4667
+12677,Yiheng Wang,2,U R U' R',0.2000
+12677,Yiheng Wang,1,y' U R U' R',0.3333
+12678,Yiheng Wang,2,y' U2 L' U U L U2' L' U L,1.3333
+12678,Yiheng Wang,1,U R U R',0.5333
+12679,Yiheng Wang,3,R U R',0.1667
+12680,Yiheng Wang,3,R U' R' L U2 L',0.4333
+12680,Yiheng Wang,2,U' L' U L,0.2333
+12680,Yiheng Wang,1,y' U2 R' U' R,0.5667
+12681,Yiheng Wang,1,U2 L' U' L U' L' U L,0.6667
+12682,Yiheng Wang,2,U L' U2 L2 U L',0.5000
+12682,Yiheng Wang,1,U' L' U' L,0.3333
+12683,Xuanyi Geng,3,U R U2' R' U L U L',0.5333
+12683,Xuanyi Geng,2,U2 R U' R' F U2' F',0.6333
+12683,Xuanyi Geng,1,U2 F' L' U' L U' L' U L U' F,0.9000
+12684,Xuanyi Geng,2,R' U' R F R' F' R,0.3667
+12684,Xuanyi Geng,1,y U' F' U' F U R U R',0.9667
+12685,Xuanyi Geng,3,D L' U L u',0.5000
+12686,Xuanyi Geng,4,U R U' R',0.2667
+12686,Xuanyi Geng,3,U2' f R f',0.5333
+12686,Xuanyi Geng,2,U L' U L2 U' L',0.5000
+12686,Xuanyi Geng,1,U U' F U F' L' U' L,0.6333
+12687,Xuanyi Geng,2,U2' y' L' U L U' L' U L,1.7000
+12687,Xuanyi Geng,1,U' F' L' U' L F,0.4000
+12688,Xuanyi Geng,1,U' R U' R2' D' R U2 R' D R,0.6333
+12689,Xuanyi Geng,1,F U' F' L' U' L,0.6667
+12690,Xuanyi Geng,3,D' U U' R' U2' R u,0.7333
+12690,Xuanyi Geng,2,R U2' R',0.2333
+12690,Xuanyi Geng,1,U L' U' L U' F U' R U' R' U' F',0.7667
+12691,Xuanyi Geng,2,L' U L U L' U' L,0.4000
+12691,Xuanyi Geng,1,U F' U L' U L F U R U' R',0.7000
+12692,Xuanyi Geng,3,U2 R U R' L' U L y' L' U L,0.8000
+12692,Xuanyi Geng,2,u U R U2' R' D',0.6333
+12692,Xuanyi Geng,1,U F R U' R' F',0.5000
+12693,Xuanyi Geng,3,L U2 L',0.3667
+12693,Xuanyi Geng,2,U' L' U2 L U2' L' U L,0.6000
+12693,Xuanyi Geng,1,U2 F' U L' U2 L F,0.6667
+12694,Xuanyi Geng,4,U L' U L,0.3000
+12694,Xuanyi Geng,3,d' R U' R2' U' R,0.6000
+12694,Xuanyi Geng,2,U' L' U' L,0.3333
+12694,Xuanyi Geng,1,U2' R' F R F' R U' R',0.4333
+12695,Xuanyi Geng,3,F' L F L',0.2000
+12695,Xuanyi Geng,2,U' D' R U R' D,0.4667
+12695,Xuanyi Geng,1,U' F' L' U2 L F,0.5000
+12812,Leo Borromeo,2,R U' R' F U2' F',0.5500
+12812,Leo Borromeo,1,U R U2' R' y' U R' U' R,0.7667
+12813,Leo Borromeo,4,U' L U L',0.3167
+12813,Leo Borromeo,3,U F U F' U' L' U L,0.8833
+12813,Leo Borromeo,2,U2' R' F R F' R' U' R,0.5667
+12813,Leo Borromeo,1,U R U2' R2' F R F',0.3333
+12814,Leo Borromeo,2,y' y' U R U R' U' R U R',0.8500
+12814,Leo Borromeo,1,y R U' R2' F R F',0.5500
+12815,Leo Borromeo,4,R' U R,0.3500
+12815,Leo Borromeo,3,y' R' F U' F' R,0.8000
+12815,Leo Borromeo,2,U' R U2' R' U2 L' U' L,0.8667
+12815,Leo Borromeo,1,U2 R U' R' y' U R' U' R,0.7167
+12816,Leo Borromeo,3,U' R U' R' U R U' R',0.5500
+12816,Leo Borromeo,2,y' U R U' R' U R U R',1.2833
+12816,Leo Borromeo,1,U' L F' L' F L' U' L U L' U' L U2' y' R U' R' R U U' R' U' R U R' U2 R U' R',2.6333
+12817,Leo Borromeo,3,R U2' R' U' R U R',0.5667
+12817,Leo Borromeo,2,L U2 L' U L U' L',0.9333
+12817,Leo Borromeo,1,y U' R U R' U' F' U F R U' R' U R U2' R' U R U' R',1.5167
+12818,Leo Borromeo,3,R' U R U' R' U R2 U R' L' U L,0.8333
+12818,Leo Borromeo,2,U2' D' R U R' U' R U R' D,0.9500
+12818,Leo Borromeo,1,U R' F R F' R U' R' U R U' R',1.3000
+12819,Leo Borromeo,4,U L' U L U' L U L',0.4333
+12819,Leo Borromeo,3,R' U2' R U' R' U R,0.5500
+12819,Leo Borromeo,2,u' U' R U' R' u,0.5333
+12819,Leo Borromeo,1,U2 R U2' R2' F R2 U R' U' F',0.7500
+12820,Leo Borromeo,2,u' L' U L D,0.4500
+12820,Leo Borromeo,1,U' U' L' U L U' L' U L,0.8833
+12822,Leo Borromeo,4,R U' R2' U R,0.4333
+12822,Leo Borromeo,3,L' U2 L2 U' L',0.4167
+12822,Leo Borromeo,2,R U R' U' L' U L,0.6833
+12822,Leo Borromeo,1,U R' F R F' R U' R' U R U' R',0.7333
+12823,Leo Borromeo,3,U2 R U2' R' U R U' R',1.0500
+12823,Leo Borromeo,2,U' L' U L R' U R,0.5167
+12823,Leo Borromeo,1,y' U2 R U2' R' U' R U R',0.6500
+12824,Leo Borromeo,4,L U L',0.2333
+12824,Leo Borromeo,3,y U' L U L' U' L U L',0.6000
+12824,Leo Borromeo,2,U' L' U2 L U2' L' U L,0.6500
+12824,Leo Borromeo,1,U' R U R' U R U' R',0.6500
+12825,Leo Borromeo,4,U L U' L' R U' R',0.6333
+12825,Leo Borromeo,3,y' U L' U L y' U' L' U l r R',1.5500
+12825,Leo Borromeo,2,D' R U' R' u,0.3167
+12825,Leo Borromeo,1,U2 R U' R' U' R U R',0.7333
+12826,Leo Borromeo,3,y' U2 L' U2 L U L' U' L,0.7333
+12826,Leo Borromeo,2,y U' L' U2 L U2' L' U L,0.6000
+12826,Leo Borromeo,1,U2 r U' R' U R U r',0.5000
+12827,Leo Borromeo,4,R U2' R' L U' L',0.4833
+12827,Leo Borromeo,1,y U2 R U R' y' U R' U' R,1.0333
+12828,Leo Borromeo,2,y U' L' U L U' L' U' L,1.1333
+12828,Leo Borromeo,1,U R U' R' U' R U R',0.4167
+12830,Leo Borromeo,4,U R' U' R U L U' L',0.6000
+12830,Leo Borromeo,3,y' R U' R' U R U' R',0.6000
+12830,Leo Borromeo,2,y R U R' R R2' U' R,0.9000
+12830,Leo Borromeo,1,y' U2 R' U' R,0.4000
+12829,Leo Borromeo,2,U F' U' F U' R U R',0.7833
+12829,Leo Borromeo,1,U2' L' U L y' U R U' R',1.0500
+12831,Leo Borromeo,4,R U2' R' L U2 L',0.5833
+12831,Leo Borromeo,3,U' R U' R' U' R U R',0.5333
+12831,Leo Borromeo,2,D2 y' U2 R U R' U R U' R' D2,0.9000
+12831,Leo Borromeo,1,U2 R U2' R' y' U R D r' U' r D' R2' U' R,1.0667
+12959,Yiheng Wang,3,f R f',0.1500
+12959,Yiheng Wang,2,R U' R' U' R U R',0.5167
+12959,Yiheng Wang,1,y' U2' R' F R F',0.4667
+12960,Yiheng Wang,3,D' U' R U R' D,0.5167
+12961,Yiheng Wang,1,U R U R' F R' F' R,0.4333
+12962,Yiheng Wang,3,L' U' L,0.2167
+12962,Yiheng Wang,2,y L' U L U2' L' U L,0.5667
+12962,Yiheng Wang,1,U2 R U2' R' U' R U R',0.4500
+12963,Yiheng Wang,3,L U' L',0.2500
+12963,Yiheng Wang,2,U L' U' L y' U R' U' R,0.4667
+12974,Yiheng Wang,3,y R R' R U R2' U' R,0.6000
+12975,Yiheng Wang,1,U' L' U L U' L' U L,0.3333
+12976,Yiheng Wang,3,U' D L' U L D' U R' U' R,0.7667
+12976,Yiheng Wang,2,y' D' L' U' L U' D,1.0333
+12976,Yiheng Wang,1,R U' R' U' R U R',0.3333
+12977,Yiheng Wang,2,U2' R U R2' U' R,0.4000
+12977,Yiheng Wang,1,U' R U R' U' R U R',0.3667
+12983,Yiheng Wang,2,U F' L F L',0.3667
+12983,Yiheng Wang,1,y U R U R' U R U' R',0.7667
+13047,Xuanyi Geng,2,L' U L U' L U L',0.5167
+13047,Xuanyi Geng,1,U' F' L F L2' U' L,0.6333
+13048,Xuanyi Geng,2,R U R' U' R U' R' d U R' U' R,1.0667
+13048,Xuanyi Geng,1,L' U L2 l' U l L' U2' l' U l,0.7667
+13049,Xuanyi Geng,1,y' U R U' R' U R U R',0.6333
+13050,Xuanyi Geng,3,U R U' R' U R U' R',0.5167
+13050,Xuanyi Geng,2,L' U2 L,0.2667
+13050,Xuanyi Geng,1,y' U L' U L U' L' U L,0.6500
+13051,Xuanyi Geng,2,U R U' R2' U R,0.7333
+13051,Xuanyi Geng,1,F R U R' U' F' R U2' R2' F R F',0.9000
+13052,Xuanyi Geng,4,U R U' R' U2 R U2' R',0.5333
+13052,Xuanyi Geng,3,y' L U' L',0.3833
+13052,Xuanyi Geng,2,U' L' U L,0.3833
+13052,Xuanyi Geng,1,U F' L' U' L U L' U' L U2 F,0.8500
+13053,Xuanyi Geng,4,U R U' R',0.3500
+13053,Xuanyi Geng,1,F' U' L' U L U' F,0.5167
+13055,Xuanyi Geng,2,U L' U' L U' L' U L,0.4833
+13055,Xuanyi Geng,1,F R U R' U' F' R U' R',0.6167
+13057,Yiheng Wang,2,U' R U R' y' U R' U' R,0.6500
+13057,Yiheng Wang,1,F R' F' R2 U' R' U R' F R F',0.5500
+13058,Yiheng Wang,2,y' U R U2' R2' F R F',0.6667
+13058,Yiheng Wang,1,y U' R U R' y U2' L' U2 L,0.9500
+13059,Yiheng Wang,3,L' U' L,0.1833
+13059,Yiheng Wang,2,U' R U R2' U2' R,0.3667
+13060,Yiheng Wang,1,y' R U' R' U' R U R',1.0000
+13061,Yiheng Wang,2,L' U' L2 U L',0.3167
+13061,Yiheng Wang,1,U L F' L' F U' L' U' L,0.5000
+13062,Yiheng Wang,3,U' D L' U L U D',0.4500
+13063,Yiheng Wang,2,L' U L,0.1667
+13063,Yiheng Wang,1,R U2' R' U F' U' F,0.5833
+13066,Yiheng Wang,3,y' R U' R',0.2667
+13066,Yiheng Wang,2,U L' U L R' U2' R,0.4667
+13066,Yiheng Wang,1,U' F U F' U' L' U L,0.7000
+14061,Xuanyi Geng,3,y R' U' R D' R U2' R' D,1.0000
+14061,Xuanyi Geng,2,U L' U' L U L' U' L,0.6333
+14061,Xuanyi Geng,1,U F' U L' U L U' F,0.6333
+14062,Xuanyi Geng,3,U L' L U L' U L,0.7333
+14062,Xuanyi Geng,2,y' U' R' U R,0.3667
+14062,Xuanyi Geng,1,L F' L' F U' L' U L,0.6667
+14063,Xuanyi Geng,1,U2' L F' L' F U2' L F' L' F,0.6667
+14064,Xuanyi Geng,3,y' U2' L' U2 L U L' U' L,1.0000
+14064,Xuanyi Geng,2,d' U' R' R U R' U2' R U R' U' R,1.0333
+14064,Xuanyi Geng,1,F U R' F R F' U2 F',0.6333
+14065,Xuanyi Geng,3,U R U R',0.2667
+14065,Xuanyi Geng,2,d' R' U' R,0.3667
+14065,Xuanyi Geng,1,r U r' U' R U' R' r U r',0.6667
+14066,Xuanyi Geng,2,L' U L U R' U R L' U2 L U F U' F',1.0000
+14066,Xuanyi Geng,1,R' U R U' R' U2 R U' R' U R,0.7667
+14067,Xuanyi Geng,1,U' U' F U F' L F' L2' U' L U F,1.2667
+14068,Xuanyi Geng,2,R U' R' F U F',0.3667
+14068,Xuanyi Geng,1,R U R' U2' F' L' U2 L U' F,0.7000
+14069,Xuanyi Geng,3,R' U2' R,0.3000
+14069,Xuanyi Geng,2,U' L' U L U L' U' L,0.5000
+14069,Xuanyi Geng,1,y' U2' L' U2 L U' l' U l U l' U' l,1.0000
+14070,Xuanyi Geng,3,R' U' R,0.1667
+14070,Xuanyi Geng,2,U2 R U2' R',0.4333
+14070,Xuanyi Geng,1,U' F U2' R U' R' F',0.4667
+14071,Xuanyi Geng,2,U2' R' U2' R2 U R',0.7333
+14071,Xuanyi Geng,1,y R U R' U R U' R',0.7000
+14072,Xuanyi Geng,1,y' L' U' L U' L F' L' F,0.6333
+14073,Xuanyi Geng,4,U' R' U R,0.4000
+14073,Xuanyi Geng,1,F' U F R U R',0.4333
+14074,Xuanyi Geng,2,R U' R' U' L U L',0.4333
+14074,Xuanyi Geng,1,F' L' U2 L U' F U' R U R',0.7000
+14075,Xuanyi Geng,1,U L' U L U2' L' U2 L2 F' L' F,1.0333
+14076,Xuanyi Geng,3,y' U R U' R' U R' U' R,0.8000
+14076,Xuanyi Geng,2,U2 L' U' L U L' U' L,0.5667
+14076,Xuanyi Geng,1,U' R U' R' U R U' R' U R' F R F',0.7667
+14077,Xuanyi Geng,4,R U' R',0.1667
+14077,Xuanyi Geng,3,U' L' U' L2 U L',0.4000
+14077,Xuanyi Geng,2,R' U' R U R' U2' R,0.5333
+14077,Xuanyi Geng,1,F R U2' R' U F' U L' U' L,0.5667
+14078,Xuanyi Geng,1,y U' R U R2' F R F',0.5000
+14079,Xuanyi Geng,3,L' U L U L' U' L,0.4333
+14079,Xuanyi Geng,2,R' U2' R,0.2333
+14079,Xuanyi Geng,1,U' F' L' U L U' L' U2 L F,0.8667
+14080,Xuanyi Geng,4,y' R' U' R,0.5333
+14080,Xuanyi Geng,3,U R U' R' U L U L',1.0000
+14080,Xuanyi Geng,2,R U' R' U L' U' L,0.4000
+14080,Xuanyi Geng,1,U y' R' U' R U R' U2' R,0.5667
+14081,Xuanyi Geng,2,L U L',0.1667
+14081,Xuanyi Geng,1,y F R' F' R,0.3333
+14082,Xuanyi Geng,1,U2 R U' R' F' L' U2 L F,0.7667
+14083,Xuanyi Geng,3,U L U' L',0.2333
+14083,Xuanyi Geng,2,y R U' R' D D' R' F R F',1.1000
+14083,Xuanyi Geng,1,U2' F U F',0.5667
+14084,Xuanyi Geng,4,L' U' L,0.3667
+14084,Xuanyi Geng,1,y' U2 L F' L' F L' U L,0.7333
+14085,Xuanyi Geng,3,U' R U' R' U2' L' U L,0.5333
+14085,Xuanyi Geng,2,U2 R' U2' R U' R' U R,0.6333
+14085,Xuanyi Geng,1,U' R U' R' F' U2' L' U L F,0.7333
+14086,Xuanyi Geng,4,R U R' U' R U R',0.3667
+14086,Xuanyi Geng,3,U' R' U' R L' U L,0.4333
+14086,Xuanyi Geng,2,y' L U2 L' U' L U L',0.7000
+14086,Xuanyi Geng,1,l U2 L2' U' L U L U2 l',0.9333
+14087,Xuanyi Geng,2,y' U' R U' R2' U R,0.6333
+14087,Xuanyi Geng,1,U' F R U R' U' F' R U' R',1.2667
+14088,Xuanyi Geng,3,L U' L',0.6333
+14088,Xuanyi Geng,2,R' U' R U2 R' U2' R,0.5333
+14088,Xuanyi Geng,1,U F R U R' U' F' R U R',0.6000
+14089,Xuanyi Geng,3,R U2' R' U R' U' R,0.4000
+14089,Xuanyi Geng,2,U' R U' R' U R U R',0.3333
+14089,Xuanyi Geng,1,U L' U L U2' F U R U' R' U' F',1.0000
+14090,Xuanyi Geng,2,y' R U' R' U' L U' L',1.0667
+14090,Xuanyi Geng,1,U2' R' F R F' U' R U' R',0.5000
+14091,Xuanyi Geng,4,L U L',0.3000
+14091,Xuanyi Geng,3,U' F U F',0.2667
+14091,Xuanyi Geng,2,U' R' U' R,0.3000
+14091,Xuanyi Geng,1,F' U' L' U2 L U2' L' U L F,0.5667
+14092,Xuanyi Geng,2,y L' U' L,0.4000
+14092,Xuanyi Geng,1,U2' F R U R' U' F' R U R',0.5667
+14093,Xuanyi Geng,3,U' R' U' R U' R U' R',0.5667
+14093,Xuanyi Geng,2,L F' L' F L' U L,0.3333
+14093,Xuanyi Geng,1,y U' R' F R2 U R' U' F2 U' F,1.2333
+14094,Xuanyi Geng,3,R' U' R,0.2667
+14094,Xuanyi Geng,2,U' R' F R F' U U' L U2 L',0.8333
+14094,Xuanyi Geng,1,U' R U2' R' U r U' r' U' r U r',0.9000
+14095,Xuanyi Geng,4,U' L F' L' F,0.3667
+14095,Xuanyi Geng,3,R U R',0.2000
+14095,Xuanyi Geng,2,U' L U L' U L U' L',0.4333
+14095,Xuanyi Geng,1,y U' R' D' r U r' D R,0.7667
+14096,Xuanyi Geng,2,U2' R U R' U R U' R',0.5667
+14096,Xuanyi Geng,1,D D' U' D U' R U' R' U R U' R2' F R F' D',1.4000
+14097,Xuanyi Geng,1,U2' y y' R U' R2' F R F' R U' R',1.1667
+14098,Yiheng Wang,3,R U' R' L' U L,0.4667
+14098,Yiheng Wang,2,R U2' R' U R U R',0.4000
+14098,Yiheng Wang,1,U' R' U R U R' U R U' R' U R,0.5667
+14099,Yiheng Wang,3,U' L U L',0.1667
+14099,Yiheng Wang,2,U' L' U L R' U R,0.3667
+14099,Yiheng Wang,1,U L' U2 L U L' U' L,0.4667
+14100,Yiheng Wang,3,D' U' R U R' U' D,0.3000
+14101,Yiheng Wang,3,U R U' R2' U' R,0.4333
+14102,Yiheng Wang,3,R U' R',0.3000
+14102,Yiheng Wang,2,L' U L U' L' U L,0.3000
+14102,Yiheng Wang,1,U R' U' R y U' R U R',0.7333
+14103,Yiheng Wang,2,U' L' U2 L2 U L2' U L,0.6333
+14103,Yiheng Wang,1,U y' R' U R U' R' U' R,0.6333
+14104,Yiheng Wang,2,U F' L F L',0.5000
+14104,Yiheng Wang,1,U' R U R',0.2000
+14105,Yiheng Wang,3,R U' R' U2 R' U R,0.3667
+14105,Yiheng Wang,2,U R U' R' U2 U2' R U' R' U2 L' U' L,1.2333
+14105,Yiheng Wang,1,U R' F R F' R U' R',0.3333
+14107,Yiheng Wang,4,U2 F' U' F,0.5333
+14107,Yiheng Wang,3,U R' U2' R U' R' U R,0.5667
+14107,Yiheng Wang,2,U L' U L U L U L',1.0000
+14107,Yiheng Wang,1,y' R U' R' U R U R',0.4000
+14108,Yiheng Wang,2,U2 R' U2' R2 U R',0.4333
+14108,Yiheng Wang,1,y R U R' U R U' R',0.4667
+14110,Yiheng Wang,2,U' L' U2 L U L' U' L,0.5333
+14111,Yiheng Wang,4,U' R' U R,0.1667
+14111,Yiheng Wang,3,y' R' U' R,0.2667
+14111,Yiheng Wang,2,U L' U' L,0.2333
+14111,Yiheng Wang,1,U R U R' U R U' R',0.4333
+14113,Yiheng Wang,3,R' U' R L' U L,0.4333
+14113,Yiheng Wang,2,U2 R' U2' R2 U R',0.5667
+14113,Yiheng Wang,1,y U2 U' R' F R F',0.5667
+14114,Yiheng Wang,4,R U' R',0.1667
+14114,Yiheng Wang,3,L' U' L2 U L',0.3000
+14114,Yiheng Wang,2,U L' U' L R' U' R,0.3333
+14114,Yiheng Wang,1,U U' L' U2 L U' L F' L' F,0.7000
+14115,Yiheng Wang,3,R U R' U' L U L' U' L U' L',0.8000
+14115,Yiheng Wang,2,U R U' R',0.1667
+14115,Yiheng Wang,1,U y' U R U' R2' F R F',0.4333
+14116,Yiheng Wang,2,U' R U' R' U R U R',0.4667
+14116,Yiheng Wang,1,y' U' L F' L' F,0.4333
+14117,Yiheng Wang,3,U' R U' R' U' R U' R2' F R F',0.7333
+14117,Yiheng Wang,2,R' U2' R U R' U2' R,0.4000
+14117,Yiheng Wang,1,y' U R U' R' U R' D' r U r' D R2 U R',0.8667
+14118,Yiheng Wang,4,R U' R2' U' R,0.3667
+14118,Yiheng Wang,3,U' R U R' R R' U R U' R',0.5333
+14118,Yiheng Wang,2,y' L' U' L,0.2667
+14118,Yiheng Wang,1,R U R' U R U R',0.3333
+14119,Yiheng Wang,4,U' R U R',0.1667
+14119,Yiheng Wang,3,L F' L' F,0.2333
+14119,Yiheng Wang,2,y R' U' R,0.4667
+14119,Yiheng Wang,1,U y' U R' U' R U' R' U R,0.5333
+14120,Yiheng Wang,3,L U L2' U' L y D' U' R' U R D,0.9667
+14120,Yiheng Wang,2,U2 R U' R' y D U2 R R' U' R U R' U' D',1.0667
+14120,Yiheng Wang,1,R U' R',0.1667
+14121,Yiheng Wang,3,U L U L' U' L U L',0.4667
+14121,Yiheng Wang,2,U2' R U R2' U2' R,0.4000
+14121,Yiheng Wang,1,U2 R U2' R' U R U' R',0.4333
+14122,Yiheng Wang,3,L U2 L',0.4667
+14122,Yiheng Wang,2,y U' L' U l U' U M' U' R U R',1.1333
+14122,Yiheng Wang,1,L' U' L U2' L' U L,0.4667
+14123,Yiheng Wang,3,L U L' y' U L' U' L,0.5000
+14123,Yiheng Wang,2,R U R' U' R U R',0.3000
+14123,Yiheng Wang,1,U R' U' R U' R' U R,0.3667
+14124,Yiheng Wang,3,L' U L R' U' R U R' U R,0.5667
+14124,Yiheng Wang,2,U' L' U L,0.2000
+14124,Yiheng Wang,1,U R U2' R' U R U' R',0.6000
+14125,Yiheng Wang,4,R' F R F',0.2333
+14125,Yiheng Wang,3,U L U L',0.2333
+14125,Yiheng Wang,2,U' L' U L U' L' U' L,0.3333
+14125,Yiheng Wang,1,y U' R U2' R' U R U' R',0.6000
+14126,Yiheng Wang,2,U' U U' U2 U2' L U2 L' U' L U L',1.5667
+14126,Yiheng Wang,1,U R U' R' y U' L' U L,0.5000
+14127,Yiheng Wang,3,U2' R U R',0.2333
+14127,Yiheng Wang,2,L' U' L R' U R,0.3333
+14127,Yiheng Wang,1,y' U R U' R2' F R F',0.4333
+14128,Yiheng Wang,3,U R U R' y R U' R',0.4667
+14128,Yiheng Wang,2,y' U2' R U R' L' U L,0.6333
+14128,Yiheng Wang,1,U R' F F' F R F' U' R' F R F',1.1667
+14129,Yiheng Wang,3,U L' U L2 U L',0.4333
+14129,Yiheng Wang,2,U' R U' R',0.3333
+14129,Yiheng Wang,1,y' R U' R' U R' F R F',0.4667
+14130,Yiheng Wang,3,R' F R F' R U' R',0.5333
+14130,Yiheng Wang,2,U2' L' U L x' U L' U' r,0.7000
+14130,Yiheng Wang,1,U L' U' L,0.2667
+14132,Yiheng Wang,4,F' L F L',0.5000
+14132,Yiheng Wang,3,R' F R F' U' L U' L',0.9000
+14132,Yiheng Wang,2,U2 R' U2' R U R' U' R,0.4667
+14132,Yiheng Wang,1,U R U2' R' y' U R' U' R,0.8333
+14133,Yiheng Wang,3,y' U' R U R',0.3333
+14133,Yiheng Wang,2,U' D L' U L D' U L' U' U L D L' U' L D',1.2000
+14133,Yiheng Wang,1,U2' L' U L U2' L' U L,0.4667
+14134,Yiheng Wang,3,y' U L' U' L U R U' R',0.4667
+14134,Yiheng Wang,2,U R' U' R U L' U L,0.3667
+14134,Yiheng Wang,1,R' U' R,0.1667

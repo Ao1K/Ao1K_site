@@ -262,6 +262,13 @@ export class F2LScoreIndex {
     return this.estimator.calcScore(moves);
   }
 
+  matchingF2LAlgs({ query, q, isTopLayer, eoValue }: F2LPairQuery): Move3x3[][] {
+    return this.suggester.matchingDocIndices(query)
+      .map(entryIndex => this.entry(entryIndex))
+      .filter(entry => toHashAlgset(entry.step) === 'f2l')
+      .map(entry => reconstructF2LAlg(entry.moves, entry.eoValue, q, isTopLayer, false, eoValue).moves);
+  }
+
   private splitAt(entryIndex: number): SplitAlg {
     return this.splits[entryIndex] ??= splitAlg(this.docs[entryIndex].moves);
   }

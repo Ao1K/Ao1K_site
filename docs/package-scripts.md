@@ -49,6 +49,19 @@ The alg pipeline flows from source data (`utils/raw*data.json`, `utils/ZBLL.xlsx
 ### `fit-ll-speed`
 `scripts/fitLLSpeedModel.ts`. Reads `utils/reconz_data/ll_step_times.csv`, `utils/fingertrickCategorical.csv`, and `utils/fingertrickContacts.json`. Compares `LLEstimator` with `AlgSpeedEstimator` (scaled to seconds) and simpler baselines on held-out steps, then prints errors by solver and label, the weights, the slowest and fastest categories, and the largest errors. **Overwrites `utils/llSpeedWeights.json` and `utils/fingertrickTable.ts`.** Exits 1 without writing if `LLEstimator` doesn't beat `AlgSpeedEstimator`, or if a fingertrick search fails. Takes about 25 s. Run it after editing the fingertrick CSV, contacts, or `penaltyWeights`, then run `compile-algs zbll` to update the stored ZBLL times.
 
+## F2L pair choice
+
+Run these in order. `docs/f2l-pair-choice.md` covers the goal and what has been tried.
+
+### `build-f2l-data`
+`scripts/buildF2LData.ts`. Reads `raw_reconz_data.csv` and `reconz_3x3_filtered.csv` from `utils/reconz_data`, plus `public/recon/compiled-f2l-algs.json`. Replays each solve and records its F2L steps. **Overwrites `utils/reconz_data/f2l_step_times.csv` and `utils/reconz_data/f2l_pair_choices.csv`.** Takes about 30 s. Run it after `compile-algs f2l`, or after changing the position features in `composables/recon/f2lPairChoice.ts`.
+
+### `fit-f2l-speed`
+`scripts/fitF2LSpeedModel.ts`. Reads `f2l_step_times.csv`. Compares `F2LSpeedEstimator` with `AlgSpeedEstimator` and `LLEstimator` on held-out solves, then prints the weights. **Overwrites `utils/f2lSpeedWeights.json`.** Exits 1 without writing if it doesn't beat `AlgSpeedEstimator`. Takes about 20 s. Run it after `fit-ll-speed` changes the fingertrick table, then run `fit-f2l-pair-choice`.
+
+### `fit-f2l-pair-choice`
+`scripts/fitF2LPairChoice.ts`. Reads `f2l_pair_choices.csv`. Prints how often the model agrees with solvers it wasn't trained on, how many misses look like solver mistakes, then each weight with its margin of error. **Overwrites `utils/f2lPairChoiceWeights.json`.** Takes about 40 s.
+
 ## Fingertrick approximator
 
 Both read `utils/fingertrickCategorical.csv`, `utils/fingertrickContacts.json`, and the fixtures in `scripts/fingertrickFixtures.ts`. Neither writes anything. Details are in `docs/fingertrick-category-approximator.md`.

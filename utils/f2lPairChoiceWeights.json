@@ -1,0 +1,23 @@
+{
+  "seconds": -2.796276,
+  "rotations": 0.271032,
+  "isShort": 0.650973,
+  "cornerStickersVisible": 1.014068,
+  "edgeStickersVisible": 0.338541,
+  "cornerAtTopFront": -0.838812,
+  "cornerInOwnSlot": -0.250016,
+  "cornerInOtherSlot": -1.101726,
+  "edgeInOwnSlot": -0.148691,
+  "edgeInOtherSlot": -0.567123,
+  "cornerTouchesEdge": 0.141125,
+  "edgeIsBad": -0.391825,
+  "piecesTakenOut": 0.047552,
+  "piecesPutIn": -0.116945,
+  "badF2LEdgeChange": -0.021586,
+  "endsFrontRight": -0.005823,
+  "endsFrontLeft": -0.036744,
+  "endsBackRight": 0.116727,
+  "frontRightOpenAfter": 0.185445,
+  "frontLeftOpenAfter": 0.160263,
+  "backRightOpenAfter": 0.093398
+}

@@ -16,6 +16,8 @@
 | ZBLS | ZB (the inventer's initials) Last Slot. Solving the final F2L pair while also solving EO, so the solve continues into ZBLL. It is the *last* slot: the other three slots are solved, and EO is solved everywhere except possibly the slot being solved into. |
 | F2L+EO | Not a standard set name. An alg that solves a pair and EO but is not ZBLS because it modifies multiple slots. |
 | Substep order | Any LL substep (EO, CO, EP, CP) can be solved before any other, and a substep can be undone by later moves. Assume nothing about ordering. The most typical solver does OLL then PLL, but CP and/or EP may already be solved beforehand and simply be ignored by the solver, who then solves EO and CO as normal. |
+| Multislotting | Solving multiple F2L pairs in one step. |
+| Free pair | An F2L pair with both pieces in the top layer that can be inserted in 3 moves, or in 4 moves if the first move is a U move. Rotations don't count toward these moves, so y U R U R' is a free pair. |
 | Regrip | Changing where a hand holds the cube without turning a layer. |
 | Soft regrip | A regrip done at the same time as another move. Faster than hard regrip. The regrip is done by the hand that did not do the previous move. |
 | Hard regrip | A regrip that isn't done at the same time as another move. Slower than soft regrip. |
