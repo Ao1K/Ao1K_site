@@ -4,6 +4,8 @@ import type { Amount, Axis } from '../../utils/parser';
 import type { FeedbackCategory } from '../../utils/sharedConstants';
 import type { FeedbackNote } from '../../components/recon/FeedbackNotes';
 
+export const MAX_ORDINARY_REDUNDANT_MOVES = 4;
+
 type RedundancyCategory = 'combine' | 'cancel' | 'exception';
 
 interface AxisMove {
@@ -115,10 +117,15 @@ export function cleanRedundantMoves(lineMoves: readonly Move3x3[]): CleanedLine 
   return { moves, mistakes };
 }
 
+export interface MistakeCount {
+  groups: number;
+  moves: number;
+}
+
 export interface RedundancyReview {
   moves: readonly Move3x3[];
   notes: FeedbackNote[];
-  mistakeCount: number;
+  mistakeCount: MistakeCount;
 }
 
 function summarizeMistakes(mistakes: readonly Mistake[], category: RedundancyCategory) {
@@ -136,6 +143,13 @@ export function reviewRedundantMoves(moves: readonly Move3x3[]): RedundancyRevie
   const combined = summarizeMistakes(mistakes, 'combine');
   const canceled = summarizeMistakes(mistakes, 'cancel');
 
+  const redundantMoveIndexes = [...new Set([...combined.moveIndexes, ...canceled.moveIndexes])];
+  const mistakeCount: MistakeCount = { groups: mistakes.length, moves: redundantMoveIndexes.length };
+  if (mistakeCount.moves > MAX_ORDINARY_REDUNDANT_MOVES) {
+    const excessiveNote: FeedbackNote = { category: 'bad', text: 'What happened?', moveIndexes: redundantMoveIndexes };
+    return { moves, notes: [excessiveNote], mistakeCount };
+  }
+
   const notes: FeedbackNote[] = [];
   if (combined.count > 0) {
     notes.push({
@@ -152,7 +166,7 @@ export function reviewRedundantMoves(moves: readonly Move3x3[]): RedundancyRevie
     });
   }
 
-  return { moves, notes, mistakeCount: mistakes.length };
+  return { moves, notes, mistakeCount };
 }
 
 export const removeRedundantMoves = (moves: readonly Move3x3[]): Move3x3[] =>

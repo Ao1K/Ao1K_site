@@ -11,7 +11,7 @@ import type { F2LScoreIndex } from './f2lPairLookup';
 import { estimateF2LSeconds } from './F2LSpeedEstimator';
 import { splitAuf } from './LLEstimator';
 import { LESSON_URLS } from './lessonLinks';
-import { cleanRedundantMoves, removeRedundantMoves, reviewRedundantMoves, type CleanedMove, type RedundancyReview } from './redundantMoves';
+import { cleanRedundantMoves, removeRedundantMoves, reviewRedundantMoves, MAX_ORDINARY_REDUNDANT_MOVES, type CleanedMove, type MistakeCount, type RedundancyReview } from './redundantMoves';
 
 export interface F2LAttempt {
   startLineIndex: number;
@@ -418,8 +418,9 @@ function reviewSolution(solve: PairSolve): SolutionReview {
   };
 }
 
-function gradeAttempt(solution: SolutionReview, mistakeCount: number, pairChoice: PairChoiceReview | null): FeedbackCategory {
-  const steps = rankOf(solution.category) + mistakeCount + (pairChoice?.category === 'bad' ? 1 : 0);
+function gradeAttempt(solution: SolutionReview, mistakeCount: MistakeCount, pairChoice: PairChoiceReview | null): FeedbackCategory {
+  if (mistakeCount.moves > MAX_ORDINARY_REDUNDANT_MOVES) return 'bad';
+  const steps = rankOf(solution.category) + mistakeCount.groups + (pairChoice?.category === 'bad' ? 1 : 0);
   return FEEDBACK_CATEGORY_ORDER[Math.min(steps, FEEDBACK_CATEGORY_ORDER.length - 1)];
 }
 
@@ -429,7 +430,7 @@ export function reviewF2L(
 ): F2LReview {
   const redundancy = reviewRedundantMoves(moves);
   const withoutComparison = (reason: string | null): F2LReview => ({
-    category: null,
+    category: redundancy.mistakeCount.moves > MAX_ORDINARY_REDUNDANT_MOVES ? 'bad' : null,
     notes: [...(reason ? [{ category: null, text: reason }] : []), ...redundancy.notes],
     startLineIndex,
     earlierMoveCount,
@@ -459,7 +460,7 @@ export function reviewF2L(
   if (userSeconds === null) return { ...withoutComparison(`Can't estimate how fast this solution is`), pairChoice };
 
   const solution = reviewSolution({ cleanedLine, facelets, before, pairKey, user: { moves: userMoves, seconds: userSeconds }, known, index });
-  const isOnlyRedundant = redundancy.mistakeCount > 0 && solution.category === 'great';
+  const isOnlyRedundant = redundancy.mistakeCount.groups > 0 && solution.category === 'great';
   return {
     category: gradeAttempt(solution, redundancy.mistakeCount, pairChoice),
     notes: [...solution.notes, ...redundancy.notes],

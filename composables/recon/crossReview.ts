@@ -5,6 +5,7 @@ import { applyMovesSafely } from './crossAutocomplete';
 import { bestContinuationScore, rateCrossSolutions, Y_ROTATIONS } from './crossContinuations';
 import type { RatedCrossSolution } from './crossContinuations';
 import type { F2LScoreIndex } from './f2lPairLookup';
+import { reviewRedundantMoves, type RedundancyReview } from './redundantMoves';
 import { cube3x3 } from '../../utils/parser/cube3x3';
 import type { Move3x3, Rotation3x3 } from '../../utils/parser/cube3x3';
 import type { FeedbackNote, ReviewFeedback } from '../../components/recon/FeedbackNotes';
@@ -27,6 +28,7 @@ export interface CrossPick {
 }
 
 export interface CrossReview extends ReviewFeedback {
+  redundancy: RedundancyReview;
   picks: CrossPick[];
   others: ReviewedCross[];
 }
@@ -242,6 +244,15 @@ function leadingRotations(moves: readonly Move3x3[]): Rotation3x3[] {
   return rotations;
 }
 
+function reviewCrossRedundancy(userLine: readonly Move3x3[], inspectionRotationCount: number): RedundancyReview {
+  const { notes, mistakeCount } = reviewRedundantMoves(userLine.slice(inspectionRotationCount));
+  const notesForFullLine = notes.map(note => ({
+    ...note,
+    moveIndexes: note.moveIndexes?.map(index => index + inspectionRotationCount),
+  }));
+  return { moves: userLine, notes: notesForFullLine, mistakeCount };
+}
+
 export function reviewCross(crossLine: CrossLine, userLine: readonly Move3x3[], index: F2LScoreIndex): CrossReview | null {
   const userRotations = leadingRotations(userLine);
   const userOrientation = applyMoves(crossLine.faceletsBeforeLine, userRotations);
@@ -281,5 +292,7 @@ export function reviewCross(crossLine: CrossLine, userLine: readonly Move3x3[], 
   const otherCrosses = crosses.filter(cross => !cross.isUserCross);
   const feedback = buildCrossFeedback(userScores, crosses, otherCrosses);
 
-  return { ...feedback, picks, others };
+  const redundancy = reviewCrossRedundancy(userLine, userRotations.length);
+  // redundant moves don't change the grade here, because they already count as moves over optimal.
+  return { ...feedback, notes: [...feedback.notes, ...redundancy.notes], redundancy, picks, others };
 }

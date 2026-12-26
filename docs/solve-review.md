@@ -23,6 +23,11 @@ across lines. Otherwise it belongs on that kind's own type.
 A note's `moveIndexes` count from the start of the reviewed moves. For F2L, those can include moves from
 earlier lines.
 
+## Cross review
+
+Redundant moves already raise the move count, so in the cross they get a note but no separate penalty.
+Rotations at the start of the line are treated as inspection and never count as redundant.
+
 ## F2L review
 
 `f2lReview.ts` reviews an **attempt**: the line that solved the pair, plus any lines right before it
@@ -33,7 +38,8 @@ the same pair. These choices are easy to misread:
   that layer, because the speed estimator had very few of those moves to learn from.
 - **Redundant moves.** The time is estimated after removing them, so the mistake count is the only
   penalty for them. Removal repeats, because removing some moves can put others next to each other:
-  `U L U' U L' U` has three mistakes.
+  `U L U' U L' U` has three mistakes. If more than 4 moves in the attempt are redundant, the grade is
+  always `bad`, even when there's nothing to compare against.
 - **EO feedback comes first.** Not using a good edge is reported before suggesting a new insert or
   pairing, because fixing it changes the whole approach.
 - **Extra rotations** are only mentioned when the edge was good, because a bad edge is a normal reason

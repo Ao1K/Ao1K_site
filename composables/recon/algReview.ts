@@ -3,7 +3,7 @@ import { FEEDBACK_CATEGORY_ORDER, type FeedbackCategory } from '../../utils/shar
 import type { Algset, StepInfo, Suggestion } from './SimpleCubeInterpreter';
 import type { Handedness } from '../useSettings';
 import AlgSpeedEstimator from './AlgSpeedEstimator';
-import { removeRedundantMoves, reviewRedundantMoves, type RedundancyReview } from './redundantMoves';
+import { removeRedundantMoves, reviewRedundantMoves, MAX_ORDINARY_REDUNDANT_MOVES, type MistakeCount, type RedundancyReview } from './redundantMoves';
 import { MAX_SHOWN_SUGGESTIONS } from './suggestionRanking';
 import type { KnownLLAlg } from './LLsuggester';
 import type { CompilableLLStep } from './LLinterpreter';
@@ -154,10 +154,10 @@ function popularityNote({ algset, frequency, topCaseFrequency }: KnownLLAlg): Fe
   return { category: null, text: [prefix, linkedWord, POPULARITY_SUFFIX] };
 }
 
-function gradeAlg(selectionCategory: FeedbackCategory | null, mistakeCount: number, hasPartialCompletion: boolean): FeedbackCategory | null {
-  if (hasPartialCompletion) return 'bad';
+function gradeAlg(selectionCategory: FeedbackCategory | null, mistakeCount: MistakeCount, hasPartialCompletion: boolean): FeedbackCategory | null {
+  if (hasPartialCompletion || mistakeCount.moves > MAX_ORDINARY_REDUNDANT_MOVES) return 'bad';
   if (!selectionCategory) return null;
-  const gradeIndex = Math.min(FEEDBACK_CATEGORY_ORDER.indexOf(selectionCategory) + mistakeCount, FEEDBACK_CATEGORY_ORDER.length - 1);
+  const gradeIndex = Math.min(FEEDBACK_CATEGORY_ORDER.indexOf(selectionCategory) + mistakeCount.groups, FEEDBACK_CATEGORY_ORDER.length - 1);
   return FEEDBACK_CATEGORY_ORDER[gradeIndex];
 }
 
