@@ -1,6 +1,7 @@
 'use client';
 import { useState, useRef, useEffect, lazy, Suspense, useCallback, useMemo, useSyncExternalStore } from 'react';
 import MovesTextEditor from "../../components/recon/MovesTextEditor";
+import type { SuggestionType } from './SuggestionManager';
 import SpeedDropdown from "../../components/recon/SpeedDropdown";
 
 import Toolbar from "../../components/Toolbar";
@@ -39,7 +40,7 @@ import { showToast, dismissToast } from '../../composables/toast';
 import SplitsStack, { SPLITS_WIDTH, splitsToURLParam } from './SplitsStack';
 import ColumnSelector from './ColumnSelector';
 import { useEnabledColumns } from '../../composables/recon/useEnabledColumns';
-import { ICON_SIZE_CONFIG, useCubeColors, useAlgsets, useHandedness, readSettingsFromCookie, type Handedness } from '../../composables/useSettings';
+import { ALGSET_OPTIONS, ICON_SIZE_CONFIG, useCubeColors, useAlgsets, useHandedness, readSettingsFromCookie, type Handedness } from '../../composables/useSettings';
 import { SimpleCube, type CubeState } from '../../composables/recon/SimpleCube';
 import { cube3x3, type Move3x3, type Rotation3x3 } from '../../utils/parser/cube3x3';
 import { SimpleCubeInterpreter } from '../../composables/recon/SimpleCubeInterpreter';
@@ -778,7 +779,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
     return { fullLeft, stepLeft, stepRight, fullRight, playPause }
   };
 
-  const handleEmptyLineSuggestions = (
+  const handleAlgSuggestions = (
     solutionMoves: Move3x3[][],
     trueLineIndex: number,
     enabledAlgsets: Set<string>,
@@ -787,17 +788,9 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
     if (!cubeInterpreter.current) {
       return;
     }
-    const lastMoveIndex = findLastMoveInLine(solutionMoves, trueLineIndex);
-
-    // build moves up to current position
     const scrambleMoves = allMovesRef.current[0].flat();
-    const solutionMovesUpToPoint = solutionMoves.flatMap((line, lineIdx) => {
-      if (lineIdx < trueLineIndex) return line;
-      if (lineIdx === trueLineIndex) return line.slice(0, lastMoveIndex);
-      return [];
-    });
-    const allMoves = [...scrambleMoves, ...solutionMovesUpToPoint];
-    const cubeState = simpleCubeRef.current.getCubeState(allMoves);
+    const solutionMovesBeforeLine = solutionMoves.slice(0, trueLineIndex).flat();
+    const cubeState = simpleCubeRef.current.getCubeState([...scrambleMoves, ...solutionMovesBeforeLine]);
 
     const steps = cubeInterpreter.current.getStepsCompleted(cubeState);
     const savedAlgs = savedAlgKeys(readFavorites());
@@ -831,20 +824,31 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
   const updateLineSuggestions = (
     solutionMoves: Move3x3[][],
     lineIndex: number,
-    enabledAlgsets: Set<string>,
-    handedness: Handedness,
+    { includeStartedLine = false }: { includeStartedLine?: boolean } = {},
   ) => {
+    const { algsets, handedness } = readSettingsFromCookie();
+    const enabledAlgsets = new Set<string>(Object.values(algsets).flat());
+
     if (handleCrossSuggestions(solutionMoves, lineIndex, enabledAlgsets, handedness)) return;
-    if (solutionMoves[lineIndex]?.length === 0) {
-      handleEmptyLineSuggestions(solutionMoves, lineIndex, enabledAlgsets, handedness);
+    if (includeStartedLine || solutionMoves[lineIndex]?.length === 0) {
+      handleAlgSuggestions(solutionMoves, lineIndex, enabledAlgsets, handedness);
     }
   };
 
   const isCaretInSolution = () =>
     solutionMethodsRef.current?.getElement()?.contains(window.getSelection()?.anchorNode ?? null) ?? false;
 
-  const refreshLineSuggestions = (lineIndex: number, enabledAlgsets: Set<string>, handedness: Handedness) => {
-    updateLineSuggestions(allMovesRef.current[1], lineIndex, enabledAlgsets, handedness);
+  const clearDisabledSuggestions = (enabledAlgsets: ReadonlySet<SuggestionType>) => {
+    const disabledTypes = Object.values(ALGSET_OPTIONS).flat().filter(type => !enabledAlgsets.has(type));
+    solutionMethodsRef.current?.clearSuggestions(new Set(disabledTypes));
+  };
+
+  const restoreEnabledSuggestions = () => {
+    const [idIndex, caretLineIndex] = trueCaretRef.current;
+    const lineIndex = idIndex === 1 && isCaretInSolution()
+      ? caretLineIndex
+      : solutionMethodsRef.current?.getSuggestionLineIndex();
+    if (lineIndex != null) updateLineSuggestions(allMovesRef.current[1], lineIndex, { includeStartedLine: true });
   };
 
   const loadEnabledAlgsets = async (enabledAlgsets: Set<string>, forHandedness: Handedness) => {
@@ -871,14 +875,14 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
       interpreter.addOffHandAlgset(name, mod.default.algorithms as CompiledLLAlg[], offHand);
     }));
 
-    const [idIndex, lineIndex] = trueCaretRef.current;
-    if (idIndex === 1 && isCaretInSolution()) refreshLineSuggestions(lineIndex, enabledAlgsets, forHandedness);
+    restoreEnabledSuggestions();
   };
 
   useEffect(() => {
     const handleSettingsChanged = () => {
       const freshSettings = readSettingsFromCookie();
       const freshEnabledAlgsets = new Set(Object.values(freshSettings.algsets).flat());
+      clearDisabledSuggestions(freshEnabledAlgsets);
       void loadEnabledAlgsets(freshEnabledAlgsets, freshSettings.handedness);
     };
     window.addEventListener('ao1kSettingsChanged', handleSettingsChanged);
@@ -909,7 +913,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
 
       trueCaretRef.current = [idIndex, lineIndex];
 
-      if (idIndex === 1 && isCaretInSolution()) updateLineSuggestions(moves, lineIndex, enabledAlgsets, handedness);
+      if (idIndex === 1 && isCaretInSolution()) updateLineSuggestions(moves, lineIndex);
 
       const isLineEmpty = moves[lineIndex]?.length === 0;
       if (isLineEmpty) {
@@ -958,7 +962,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
       allMovesRef.current[idIndex] = [...moves];
       if (idIndex === 0 && !isMovesSame) {
         const suggestionLineIndex = solutionMethodsRef.current?.getSuggestionLineIndex();
-        if (suggestionLineIndex != null) refreshLineSuggestions(suggestionLineIndex, enabledAlgsets, handedness);
+        if (suggestionLineIndex != null) updateLineSuggestions(allMovesRef.current[1], suggestionLineIndex);
       }
 
       const sol = allMovesRef.current[1].flat();
@@ -987,7 +991,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
       setControllerButtonsStatus(controllerButtonsEnabled)
 
   // eslint-disable-next-line react-hooks/exhaustive-deps -- the helper fns below only close over refs/params, not component state; listing them would force a new trackMoves identity every render
-  }, [splits, lineSteps, enabledAlgsets, handedness]);
+  }, [splits, lineSteps]);
 
   const handleSplitsCommit = (newSplits: string[]) => {
     setCommittedSplits(newSplits);

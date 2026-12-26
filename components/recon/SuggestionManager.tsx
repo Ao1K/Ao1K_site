@@ -1,7 +1,7 @@
 import React, { useImperativeHandle, useRef, useState, type Ref } from 'react';
 import { createPortal } from 'react-dom';
 
-import type { Suggestion } from '../../composables/recon/SimpleCubeInterpreter';
+import type { Algset, Suggestion } from '../../composables/recon/SimpleCubeInterpreter';
 import type { CrossSuggestionDetails } from '../../composables/recon/crossAutocomplete';
 import { MAX_SHOWN_SUGGESTIONS } from '../../composables/recon/suggestionRanking';
 import { cube3x3 } from '../../utils/parser/cube3x3';
@@ -16,6 +16,8 @@ export interface SuggestionFilterClasses {
   paren: string;
   rep: string;
 }
+
+export type SuggestionType = Algset | 'cross';
 
 export interface SuggestionManagerHandle {
   // re-show after the user dismissed with Esc (used by Tab)
@@ -32,6 +34,7 @@ export interface SuggestionManagerHandle {
   // so updating it re-renders only the ghost, never the editor's contentEditable.
   updateCaretAnchor: (anchor: CaretAnchor) => void;
   setSuggestions: (suggestions: Suggestion[], lineIndex: number | null) => void;
+  clearSuggestions: (types: ReadonlySet<SuggestionType>) => void;
   getSuggestionLineIndex: () => number | null;
 }
 
@@ -222,6 +225,15 @@ export function SuggestionManager({
           ? prev
           : { suggestions: next, lineIndex: nextLineIndex },
       );
+    },
+    clearSuggestions: (types: ReadonlySet<SuggestionType>) => {
+      setSuggestionState((prev) => {
+        const keptSuggestions = prev.suggestions.filter((suggestion) => {
+          const type = suggestion.cross ? 'cross' : suggestion.algset;
+          return !type || !types.has(type);
+        });
+        return keptSuggestions.length === prev.suggestions.length ? prev : { ...prev, suggestions: keptSuggestions };
+      });
     },
     getSuggestionLineIndex: () => suggestionLineIndex,
   }));

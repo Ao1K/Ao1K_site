@@ -27,6 +27,7 @@ import { editorAliases } from '../../utils/sharedConstants';
 import {
   SuggestionManager,
   type SuggestionManagerHandle,
+  type SuggestionType,
 } from './SuggestionManager';
 import { KEYBOARD_KEEPER_SELECTOR } from './KeyboardKeeper';
 
@@ -102,6 +103,7 @@ export interface ImperativeRef {
   getElement: () => HTMLDivElement | null;
   flushURLUpdate: () => void;
   setSuggestions: (suggestions: Suggestion[], lineIndex: number | null) => void;
+  clearSuggestions: (types: ReadonlySet<SuggestionType>) => void;
   getSuggestionLineIndex: () => number | null;
 }
 
@@ -1014,6 +1016,10 @@ function MovesTextEditor({
 
     setSuggestions: (nextSuggestions: Suggestion[], lineIndex: number | null) => {
       suggestionManagerRef.current?.setSuggestions(nextSuggestions, lineIndex);
+    },
+
+    clearSuggestions: (types: ReadonlySet<SuggestionType>) => {
+      suggestionManagerRef.current?.clearSuggestions(types);
     },
 
     getSuggestionLineIndex: () => suggestionManagerRef.current?.getSuggestionLineIndex() ?? null,
