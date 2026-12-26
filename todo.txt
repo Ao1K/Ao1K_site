@@ -111,17 +111,9 @@ Figure out what we're doing for f2l speed estimation. Can we compile speeds? Do 
 
 Disabling cross autocomplete while entering cross breaks multiple things
 
-http://localhost:3000/recon/?scramble=~S~D20261222R_D-_B2_D-_U2_L2_D_R2_F2_R2_U-_R2_B_L-_F_L2_D_B2_R_D2_F2&solution=x_B-_F_R_D-_L_F%0AU_L-_U_L_R_U_R-%0Ay_U_L-_U2_L2_U_L2_U_L%0Ay_U_L-_U_L_U-_L-_U-_L%0AR_U2_R-_U2_R_U-_R-%0Ar_U_r-_R_U_R-_U-_r_U-_r-%0AR-_U-_R_U_D-_R2_U_R-_U_R_U-_R_U-_R2-_D_U2
-"Corner and edge are next to each other" seems to be listed almost as a good thing. Is it, in the weights?
-
 Can add fingertrick+grip explorer to Algs page.
 
 Feedback is word heavy. Could we use custom icons to tell the story?
-
-http://localhost:3000/recon/?scramble=~S~D20261224F-_R_F_U_L-_F2_L_D2_B-_R-_U2_F2_U2_B2_R2_U-_R2_D_B2_R2_L2&solution=x-_U2_L_B_L_%2F%2F_a_good_cross_is_a_thousand_pictures_of_steve-s_ass%0AU_L_U-_L-_U2_L-_U_L%0AU-_R-_U-_R_y_R-_U-_n_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R_R_R_R-_%2F%2F_paeoiufasdfpo[iax[_caiojsdf[a_soidfja[%0AL_U2_L2_U-_L2_U-_L-%0AR_S-_R-_U-_R_S_R-%0AU-_r_U_R-_U_R_U2-_r-%0AU_R2_U_R-_U_R-_U-_R_U-_R2_U-_D_R-_U_R_D-_U-
-Lots of combined moves should possibly get a special exception. Or at least an easter egg.
-
-Delete Local branch f2l-pair-choice-features after commit
 
 New ZBLL ranking alg doesn't do better than old AlgSpeedEstimator when applied to OLL and PLL data and using frequency data as ground truth. More ZBLL ranking ideas are needed. 
 
