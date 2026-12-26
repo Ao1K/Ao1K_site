@@ -120,7 +120,6 @@ Feedback is word heavy. Could we use custom icons to tell the story?
 
 http://localhost:3000/recon/?scramble=~S~D20261224F-_R_F_U_L-_F2_L_D2_B-_R-_U2_F2_U2_B2_R2_U-_R2_D_B2_R2_L2&solution=x-_U2_L_B_L_%2F%2F_a_good_cross_is_a_thousand_pictures_of_steve-s_ass%0AU_L_U-_L-_U2_L-_U_L%0AU-_R-_U-_R_y_R-_U-_n_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R_R_R_R-_%2F%2F_paeoiufasdfpo[iax[_caiojsdf[a_soidfja[%0AL_U2_L2_U-_L2_U-_L-%0AR_S-_R-_U-_R_S_R-%0AU-_r_U_R-_U_R_U2-_r-%0AU_R2_U_R-_U_R-_U-_R_U-_R2_U-_D_R-_U_R_D-_U-
 Lots of combined moves should possibly get a special exception. Or at least an easter egg.
-"Needs work" on cross is too harsh.
 
 Delete Local branch f2l-pair-choice-features after commit
 

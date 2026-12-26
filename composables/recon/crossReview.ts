@@ -12,7 +12,6 @@ import type { FeedbackCategory } from '../../utils/sharedConstants';
 
 export type CrossPickCategory = 'fewestMoves' | 'fastest' | 'easiestContinuation';
 
-
 type ContinuationFeedbackCategory = Exclude<FeedbackCategory, 'bad'>;
 
 export interface ReviewedCross {
@@ -37,12 +36,6 @@ const DISTURBANCE_WEIGHT = 0.4;
 const D_CENTER_FACELET = 13;
 const ROTATIONS_TO_D: readonly Rotation3x3[][] = [[], ['x'], ["x'"], ['x2'], ['z'], ["z'"]];
 
-const MOVES_PER_CONTINUATION_SECOND = 4;
-const SCORE_CEILINGS: readonly [FeedbackCategory, number][] = [
-  ['great', 1.25],
-  ['good', 2.25],
-  ['okay', 3.25],
-];
 const CONTINUATION_GAP_CEILINGS: readonly [ContinuationFeedbackCategory, number][] = [
   ['great', 0.15],
   ['good', 0.35],
@@ -51,6 +44,14 @@ const CONTINUATION_NOTES: Record<ContinuationFeedbackCategory, string> = {
   great: 'Great continuation compared to alternatives',
   good: 'Average continuation compared to alternatives',
   okay: 'Weaker continuation than alternatives',
+};
+const RATING_MATRIX: Record<FeedbackCategory, Record<ContinuationFeedbackCategory, FeedbackCategory>> = {
+  // format is:
+  // move: continuation
+  great: { great: 'great', good: 'great', okay: 'good' },
+  good:  { great: 'good',  good: 'good',  okay: 'okay' },
+  okay:  { great: 'okay',  good: 'okay',  okay: 'bad' },
+  bad:   { great: 'bad',   good: 'bad',   okay: 'bad' },
 };
 
 const solvedCrossColors = (facelets: Facelets): string[] => {
@@ -119,28 +120,29 @@ function crossPlusOneMoveCount({ cross, solvedPairs, continuation }: RatedCrossS
   return continuation.length > 0 ? cross.length + cube3x3.count(continuation, 'stm') : Infinity;
 }
 
-function buildXCrossMoveFeedback(moveCount: number, alternatives: readonly ReviewedCross[]) {
+function buildXCrossMoveNote(moveCount: number, alternatives: readonly ReviewedCross[]): FeedbackNote {
   const fewestCrossPlusOneMoves = Math.min(...alternatives.map(({ solution }) => crossPlusOneMoveCount(solution)));
   if (fewestCrossPlusOneMoves === Infinity) {
-    return { moveGap: null, note: { category: null, text: "Can't compare xcross move count" } };
+    return { category: null, text: "Can't compare xcross move count" };
   }
   const moveGap = moveCount - fewestCrossPlusOneMoves;
   const text = moveGap === 0
     ? 'Same move count as shortest cross+1'
     : `${pluralMoves(Math.abs(moveGap))} ${moveGap < 0 ? 'fewer than' : 'more than'} shortest cross+1`;
-  const note: FeedbackNote = { category: extraMovesNoteCategory(moveGap), text };
-  return { moveGap, note };
+  return { category: categorizeExtraMoves(moveGap), text };
 }
 
-const extraMovesNoteCategory = (extraMoves: number): FeedbackCategory =>
+const categorizeExtraMoves = (extraMoves: number): FeedbackCategory =>
   extraMoves <= 0 ? 'great' : extraMoves === 1 ? 'good' : extraMoves === 2 ? 'okay' : 'bad';
 
-function categorizeCross(moveGap: number, continuationGap: number | null): FeedbackCategory {
-  const continuationMoveEquivalent = continuationGap !== null && Number.isFinite(continuationGap)
-    ? continuationGap * MOVES_PER_CONTINUATION_SECOND
-    : 0;
-  const score = moveGap + continuationMoveEquivalent;
-  return SCORE_CEILINGS.find(([, ceiling]) => score <= ceiling)?.[0] ?? 'bad';
+function categorizeContinuationGap(gap: number | null): ContinuationFeedbackCategory | null {
+  if (gap === null || !Number.isFinite(gap)) return null;
+  return CONTINUATION_GAP_CEILINGS.find(([, ceiling]) => gap <= ceiling)?.[0] ?? 'okay';
+}
+
+function rateCross(moveCategory: FeedbackCategory | null, continuationCategory: ContinuationFeedbackCategory | null): FeedbackCategory | null {
+  if (!moveCategory || !continuationCategory) return moveCategory;
+  return RATING_MATRIX[moveCategory][continuationCategory];
 }
 
 function buildCrossFeedback(
@@ -153,9 +155,7 @@ function buildCrossFeedback(
     ? lowest(comparable, (a, b) => a.solution.totalScore - b.solution.totalScore)
     : null;
   const continuationGap = fastestComparable && user.continuationScore - fastestComparable.solution.continuationScore;
-  const continuationCategory = continuationGap === null
-    ? null
-    : CONTINUATION_GAP_CEILINGS.find(([, ceiling]) => continuationGap <= ceiling)?.[0] ?? 'okay';
+  const continuationCategory = categorizeContinuationGap(continuationGap);
   const continuationNotes: FeedbackNote[] = continuationCategory
     ? [{ category: continuationCategory, text: CONTINUATION_NOTES[continuationCategory] }]
     : [];
@@ -167,19 +167,18 @@ function buildCrossFeedback(
   }
 
   if (user.solvedPairCount === 1) {
-    const { moveGap, note } = buildXCrossMoveFeedback(user.moveCount, otherCrosses);
-    const category = moveGap === null ? null : categorizeCross(moveGap, continuationGap);
-    return { category, notes: [note, ...continuationNotes] };
+    const moveCountNote = buildXCrossMoveNote(user.moveCount, otherCrosses);
+    return { category: rateCross(moveCountNote.category, continuationCategory), notes: [moveCountNote, ...continuationNotes] };
   }
 
   const optimalLength = Math.min(...alternatives.map(({ solution }) => solution.cross.length));
   const extraMoves = user.moveCount - optimalLength;
   const moveCountNote: FeedbackNote = {
-    category: extraMovesNoteCategory(extraMoves),
+    category: categorizeExtraMoves(extraMoves),
     text: extraMoves <= 0 ? 'Move-optimal' : `${pluralMoves(extraMoves)} over optimal`,
   };
 
-  return { category: categorizeCross(extraMoves, continuationGap), notes: [moveCountNote, ...continuationNotes] };
+  return { category: rateCross(moveCountNote.category, continuationCategory), notes: [moveCountNote, ...continuationNotes] };
 }
 
 function scoreUserCross(
