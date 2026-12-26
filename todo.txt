@@ -10,8 +10,6 @@ OLL/PLL algsets in Algs page. Needs fingertricks to be done well.
 A tab for your recons (click an icon and expand into a whole new page). A profile system. Oofda.
   - Sharing YourAlgsList via url, once profiles working
 
-A completely intuitive f2l guide
-
 Add roux algs
  - Roux icons in YourAlgsList
  - 2nd block LS. Maybe don't try to reuse F2L queries too heavily? Maybe do? Why wouldn't we?
@@ -72,9 +70,6 @@ F2L Feedback:
       and more lefty slots open than righty. Then bad? But you could imagine a situation
    - Should we just try to tune an algorithm based on the available data?
 
-
-Minimize feedback if it's all good? Really you just need to see negative stuff. Kinda.
-
 We can hide review load time if we make some assumptions about the area needed for each line based on the step info already available.
  - Can we re-orient animation midway through? Maybe not. And it'd look pretty bad if we couldn't.
  - We could preload the review when solve is done
@@ -90,45 +85,45 @@ Should be good cross not great:
 v0.10 completed feature list:
 - Cross autocomplete
 - "Time Outdated?" warning when you click to copy or share a solve after editing the solve and not editing the time.
-- Cross, alg, auf... review
+- Cross, f2l, alg, and auf review
 - New lighter-weight 3D cube rendering system
 - FOV and Sticker size settings for cube appearance
 - 50 fps option for cube gif downloads. 25 fps is still the default.
 - Tagging system (+2, DNF, Untimed...)
 - New simplified parsing system used internally for all user input. Will help with adding more puzzle types in the future, but currently 3x3 is still the only supported cube.
 - Transforms (Mirror M, Rotate X, Invert, etc) now operate on selected text instead of selected line. Still defaults to entire text box if there's no selection.
-
-Best f2l:
-1. Take top solves
-2. Assume that their pair choice was optimal. Or manually filter weird solves.
-3. Tune an algorithm's weights so you get the max number of matches between top solves pair choice and the algorithm's pair choice
-  - abandon f2l speed estimation alg and just optimize for this? Can consider just a few factors this way
-  - but still need a speed estimation term in the equation?
-4. ship that
+- Improved F2L, ZBLS(???CONFIRM???) and ZBLL speed estimation
 
 Try using "buttons" styling for each stat in OG preview
 
 Optimizing fingertrick search:
  - Not all overworks are created equal. U U is less bad than U F. Double cost for non-same layer overworks.
 
-The goal: rank f2l pairs, also considering pair choice
-Consider:
- - Speed of pair
- - Pairs solved already
- - etc
- - Compute total cost, return best pair and fastest option for user's pair that they solved
-
-For speed of pair, current plan:
- - Categorize every move of the solve into its most-likely category, like R'01
- - Use simple statistical analysis to calculate the weight of each move
-
 Fix move playback highlighting move+space and not just move.
 
-Pair choice considers:
-- Solution speed
-- Solution generator count (risk)
-- Slots that will be solved at end
-- Ending slot direction
-- How the solution will influence other unsolved slots
-- EO
-- Stickers visible (UFLR faces, use a table of piece locations and stickers visible count)
+http://localhost:3000/recon/?solution=x-_z-_%2F%2F_inspection%0Ay2_D-_L_B2_R2%0AR_U_R2_U-_R%0AD-_L_U_L-_D%0Ay-_U-_R_U-_R2_U-_R%0AU2_r_U-_r-_U2_r_U_r-_U-_R_U_R-%0AU_F_l-_U-_L_U_l_F-_L-%0AR_U-_R-_U-_R_U_R_D_R-_U-_R_D-_R-_U2_R-_U2&scramble=D2_F-_U_R-_U-_F_U2_L2_D-_R2_B-_L2_D2_B2_R_D2_U2_L-_F2_R2_D2_F2
+2nd pair review says "only good solution" and yet also says missed a free pair
+ - Probably should put bullet points in a dropdown, or at least a "show more" dropdown with full weights calculation shown.
+  - Bullets say "faster" and "easier" but don't say compared to what. Could just say "fast" and "easy"
+ - Probably should carve out a 4th pair ZBLS exception so it doesn't get described as slower for no reason.
+
+Figure out what we're doing for f2l speed estimation. Can we compile speeds? Do we need the old estimator?
+
+Disabling cross autocomplete while entering cross breaks multiple things
+
+http://localhost:3000/recon/?scramble=~S~D20261222R_D-_B2_D-_U2_L2_D_R2_F2_R2_U-_R2_B_L-_F_L2_D_B2_R_D2_F2&solution=x_B-_F_R_D-_L_F%0AU_L-_U_L_R_U_R-%0Ay_U_L-_U2_L2_U_L2_U_L%0Ay_U_L-_U_L_U-_L-_U-_L%0AR_U2_R-_U2_R_U-_R-%0Ar_U_r-_R_U_R-_U-_r_U-_r-%0AR-_U-_R_U_D-_R2_U_R-_U_R_U-_R_U-_R2-_D_U2
+"Corner and edge are next to each other" seems to be listed almost as a good thing. Is it, in the weights?
+
+Can add fingertrick+grip explorer to Algs page.
+
+Feedback is word heavy. Could we use custom icons to tell the story?
+
+http://localhost:3000/recon/?scramble=~S~D20261224F-_R_F_U_L-_F2_L_D2_B-_R-_U2_F2_U2_B2_R2_U-_R2_D_B2_R2_L2&solution=x-_U2_L_B_L_%2F%2F_a_good_cross_is_a_thousand_pictures_of_steve-s_ass%0AU_L_U-_L-_U2_L-_U_L%0AU-_R-_U-_R_y_R-_U-_n_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R3_R_R_R_R-_%2F%2F_paeoiufasdfpo[iax[_caiojsdf[a_soidfja[%0AL_U2_L2_U-_L2_U-_L-%0AR_S-_R-_U-_R_S_R-%0AU-_r_U_R-_U_R_U2-_r-%0AU_R2_U_R-_U_R-_U-_R_U-_R2_U-_D_R-_U_R_D-_U-
+Lots of combined moves should possibly get a special exception. Or at least an easter egg.
+"Needs work" on cross is too harsh.
+
+Delete Local branch f2l-pair-choice-features after commit
+
+New ZBLL ranking alg doesn't do better than old AlgSpeedEstimator when applied to OLL and PLL data and using frequency data as ground truth. More ZBLL ranking ideas are needed. 
+
+Tune pair choice feedback based on solve speed, or splits when available.

@@ -54,7 +54,7 @@ The alg pipeline flows from source data (`utils/raw*data.json`, `utils/ZBLL.xlsx
 Run these in order. `docs/f2l-pair-choice.md` covers the goal and what has been tried.
 
 ### `build-f2l-data`
-`scripts/buildF2LData.ts`. Reads `raw_reconz_data.csv` and `reconz_3x3_filtered.csv` from `utils/reconz_data`, plus `public/recon/compiled-f2l-algs.json`. Replays each solve and records its F2L steps. **Overwrites `utils/reconz_data/f2l_step_times.csv` and `utils/reconz_data/f2l_pair_choices.csv`.** Takes about 30 s. Run it after `compile-algs f2l`, or after changing the position features in `composables/recon/f2lPairChoice.ts`.
+`scripts/buildF2LData.ts`. Reads `raw_reconz_data.csv` and `reconz_3x3_filtered.csv` from `utils/reconz_data`, plus `public/recon/compiled-f2l-algs.json`. Replays each solve and records its F2L steps. **Overwrites `utils/reconz_data/f2l_step_times.csv` and `utils/reconz_data/f2l_pair_choices.csv`.** Takes about 30 s. Run it after `compile-algs f2l`, or after changing the position or previous step features in `composables/recon/f2lPairChoice.ts`.
 
 ### `fit-f2l-speed`
 `scripts/fitF2LSpeedModel.ts`. Reads `f2l_step_times.csv`. Compares `F2LSpeedEstimator` with `AlgSpeedEstimator` and `LLEstimator` on held-out solves, then prints the weights. **Overwrites `utils/f2lSpeedWeights.json`.** Exits 1 without writing if it doesn't beat `AlgSpeedEstimator`. Takes about 20 s. Run it after `fit-ll-speed` changes the fingertrick table, then run `fit-f2l-pair-choice`.

@@ -1,42 +1,59 @@
 # The Solve Review System
 
 The solve breakdown grades a reconstruction line by line and summarizes the whole solve in a
-Key Takeaways section. The entry point is `reviewSolve` in `composables/recon/solveReview.ts`. It
-returns a `SolveReview`: a map from line index to `LineReview`, plus one `takeaways` object for
-the whole solve. `startBreakdown` (`breakdownTransition.ts`) attaches each line's review to its
-row and passes `takeaways` through the breakdown session to `SolveBreakdown.tsx`.
+Key Takeaways section. The entry point is `reviewSolve` in `composables/recon/solveReview.ts`, and
+`SolveBreakdown.tsx` displays the result. Each kind of line (cross, F2L, alg, AUF) has its own review
+module in `composables/recon` and its own feedback component, `components/recon/*ReviewFeedback.tsx`.
 
 ## Two passes
 
-The review runs in two passes. The **line pass** visits every line with moves and gives it at
-most one review. `pickLineReview` decides which kind, in this order: AUF (the last layer was
-already done before the line), cross (the line found by `findCrossLine`), F2L (step type `f2l`),
-then alg (step type `last layer`, or a line that finishes a named LL case). Each kind has its own
-module: `aufReview.ts`, `crossReview.ts`, `f2lReview.ts`, `algReview.ts`. `reviewLine` wraps the
-pick with checks that need solve context but still belong to one line. Today that is the Wrong AUF
-check on the final line, which adds a note and grades the line `bad`.
-
-The **solve pass** (`reviewTakeaways`) receives the finished line reviews and produces the
-takeaways. It only reads line reviews and never changes them. Anything shown on a line is decided
-in the line pass; anything about the solve as a whole is decided in the solve pass. Keeping that
-direction one-way means the passes can't depend on each other's ordering.
+The **line pass** gives each line at most one review. The **solve pass** (`reviewTakeaways`) reads the
+finished line reviews to produce the takeaways, and never changes them. Anything shown on a line is
+decided in the line pass, even if it needs context from the rest of the solve. Keeping that direction
+one-way means the passes can't depend on each other's ordering.
 
 ## Shared shape
 
-Every review extends `ReviewFeedback` (`components/recon/FeedbackNotes.tsx`): a `category`
-(`great`, `good`, `okay`, `bad`, or `null` when no grade can be given) and a list of `notes`. Code
-that only needs the grade or the notes, such as the breakdown labels, the Wrong AUF check, and the
-solve pass, works on any review without switching on its kind. Kind-specific data (cross picks,
-alg suggestions) lives on the subtype and is read only by that kind's feedback component.
+Every review extends `ReviewFeedback` (`FeedbackNotes.tsx`), so code that only needs the grade or the
+notes works on any kind of review. A `null` category means no grade can be given.
 
-`ReviewFeedback` also carries optional structured results that the solve pass can aggregate
-without parsing note text. Currently that is `redundancy` (from `reviewRedundantMoves` in
-`redundantMoves.ts`), filled by the alg and AUF reviews. Add a new field there only when the solve
-pass needs to count or filter something across lines.
+Add a structured field to `ReviewFeedback` only when the solve pass needs to count or filter something
+across lines. Otherwise it belongs on that kind's own type.
 
-## Display
+A note's `moveIndexes` count from the start of the reviewed moves. For F2L, those can include moves from
+earlier lines.
 
-`SolveBreakdown.tsx` shows a line's feedback box only when its review has notes, and shows the
-grade label when there are notes or a category. A line with a clean review (for example a correct
-AUF) shows its grade with no box. The feedback component for each kind lives in
-`components/recon/*ReviewFeedback.tsx`.
+## F2L review
+
+`f2lReview.ts` reviews an **attempt**: the line that solved the pair, plus any lines right before it
+that didn't finish a step. The solution is graded by estimated time lost against the known solutions for
+the same pair. These choices are easy to misread:
+
+- **Rare layers.** Known solutions with M, E, S, or B moves are skipped unless the solver used
+  that layer, because the speed estimator had very few of those moves to learn from.
+- **Redundant moves.** The time is estimated after removing them, so the mistake count is the only
+  penalty for them. Removal repeats, because removing some moves can put others next to each other:
+  `U L U' U L' U` has three mistakes.
+- **EO feedback comes first.** Not using a good edge is reported before suggesting a new insert or
+  pairing, because fixing it changes the whole approach.
+- **Extra rotations** are only mentioned when the edge was good, because a bad edge is a normal reason
+  to rotate.
+- **Inserts of `great` solutions.** A better insert is suggested with no minimum time difference. Both
+  versions start the same way, so most of the estimation error cancels out.
+- **Solving EO with the pair** raises the solution grade, since a slower solution may have been chosen
+  for that. Penalties for redundant moves and pair choice apply afterward.
+
+Lines that solve more than one pair are not compared yet.
+
+## Pair choice
+
+`f2lPairChoiceReview.ts` compares the solver's pair with the pairs the model prefers. It only affects the
+line's grade when the choice is graded `bad`. See `f2l-pair-choice.md` for the model.
+
+Simple reasoning groups related model features, and only gives reasons in favor of the pair. Detailed
+reasoning lists each feature's weight times the difference between the two pairs, including reasons
+against it.
+
+## Lesson links
+
+Links in `lessonLinks.ts` follow the `lesson-dev` branch, so some don't work until it is merged.
