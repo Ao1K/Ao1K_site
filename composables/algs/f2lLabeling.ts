@@ -65,6 +65,13 @@ const PLAIN_ROTATION_LABEL = 'Rotate';
 
 export const UNINFORMATIVE_LABELS: ReadonlySet<string> = new Set([EO_ROTATION_LABEL, PLAIN_ROTATION_LABEL]);
 
+const FREE_PAIR_LABEL = 'Free the pair';
+const MAKE_PAIR_LABEL = 'Make pair';
+const SPLIT_PAIR_LABEL = 'Make split pair';
+
+export const INSERT_PAIR_LABEL = 'Insert pair';
+export const PAIRED_LABELS: ReadonlySet<string> = new Set([FREE_PAIR_LABEL, MAKE_PAIR_LABEL, SPLIT_PAIR_LABEL]);
+
 // a rotation is based on EO only when it turns the pair edge from bad into good
 const rotationLabel = (
   before?: Facelets | null,
@@ -435,7 +442,7 @@ const isValidInsert = (moves: Move3x3[]): boolean => {
 function transitionLabel(before: F2lPairInfo, after: F2lPairInfo, moves: Move3x3[]): string | undefined {
   if (allU(moves)) return 'AUF';
   if (after.pairSolved && !before.pairSolved) {
-    return isValidInsert(moves) ? 'Insert pair' : undefined;
+    return isValidInsert(moves) ? INSERT_PAIR_LABEL : undefined;
   }
 
   const freedCorner = before.cornerInBottom && !after.cornerInBottom;
@@ -444,10 +451,10 @@ function transitionLabel(before: F2lPairInfo, after: F2lPairInfo, moves: Move3x3
 
   const wasPaired = before.touching && before.minMoves >= 0 && before.minMoves <= 3;
   const isPaired = after.touching && after.minMoves >= 0 && after.minMoves <= 4;
-  if (isPaired && !wasPaired) return freedBoth ? 'Free the pair' : 'Make pair';
+  if (isPaired && !wasPaired) return freedBoth ? FREE_PAIR_LABEL : MAKE_PAIR_LABEL;
 
   const isSplitPair = !after.touching && after.minMoves >= 0 && after.minMoves <= 4;
-  if (isSplitPair && (before.minMoves < 0 || before.minMoves > 4)) return 'Make split pair';
+  if (isSplitPair && (before.minMoves < 0 || before.minMoves > 4)) return SPLIT_PAIR_LABEL;
 
   if (before.minMoves >= 0 && after.minMoves >= 0 && after.minMoves < before.minMoves) return 'Set up pair';
 

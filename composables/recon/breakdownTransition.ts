@@ -29,10 +29,9 @@ export interface EditorView {
 }
 
 const VIEW_TRANSITION_CLASS = 'bd-flight';
+const HEADING_MORPH_TYPE = 'heading-morph';
 export const FLIGHT_BOX_CLASS = 'bd-flight-box';
 export const PAGE_TRANSITION_NAMES = {
-  player: 'bd-player',
-  heading: 'bd-solution-heading',
   reviewButton: 'bd-review-button',
   reviewLabel: 'bd-review-label',
   stats: 'bd-stats',
@@ -118,6 +117,7 @@ export function startBreakdown(
 
   nameVisibleEditorLines(editorView, lines, true);
   const viewTransition = document.startViewTransition(() => {
+    viewTransition.types?.add(HEADING_MORPH_TYPE);
     nameVisibleEditorLines(editorView, lines, false);
     flushSync(() => commit({ lines, takeaways, viewTransition }));
   });
@@ -130,6 +130,7 @@ export function endBreakdown(lines: BreakdownLine[], getEditorView: () => Editor
   }
 
   const viewTransition = document.startViewTransition(() => {
+    viewTransition.types?.add(HEADING_MORPH_TYPE);
     flushSync(commit);
     const editorView = getEditorView();
     if (editorView) nameVisibleEditorLines(editorView, lines, true);

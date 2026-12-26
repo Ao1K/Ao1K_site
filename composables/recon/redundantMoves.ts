@@ -4,13 +4,7 @@ import type { Amount, Axis } from '../../utils/parser';
 import type { FeedbackCategory } from '../../utils/sharedConstants';
 import type { FeedbackNote } from '../../components/recon/FeedbackNotes';
 
-export type RedundancyCategory = 'none' | 'combine' | 'cancel' | 'exception';
-
-export interface MoveGroup {
-  moves: Move3x3[];
-  category: RedundancyCategory;
-  group: number;
-}
+type RedundancyCategory = 'combine' | 'cancel' | 'exception';
 
 interface AxisMove {
   index: number;
@@ -20,7 +14,7 @@ interface AxisMove {
 }
 
 interface Redundancy {
-  category: Exclude<RedundancyCategory, 'none'>;
+  category: RedundancyCategory;
   layer: Layer3x3;
   totalTurns: number;
   key: string;
@@ -71,80 +65,95 @@ function findRedundancies(moves: readonly Move3x3[]): Map<number, Redundancy> {
   return redundancyByIndex;
 }
 
-export function groupRedundantMoves(moves: readonly Move3x3[]): MoveGroup[] {
-  const redundancyByIndex = findRedundancies(moves);
-  const groupNumbers = new Map<string, number>();
-  const groups: MoveGroup[] = [];
-  let nextGroup = 1;
-
-  moves.forEach((move, index) => {
-    const redundancy = redundancyByIndex.get(index);
-    const last = groups.at(-1);
-    const continuesLast = last && (redundancy
-      ? groupNumbers.get(redundancy.key) === last.group
-      : last.category === 'none');
-    if (continuesLast) {
-      last.moves.push(move);
-      return;
-    }
-
-    if (!redundancy) {
-      groups.push({ moves: [move], category: 'none', group: nextGroup++ });
-      return;
-    }
-    const group = groupNumbers.get(redundancy.key) ?? nextGroup++;
-    groupNumbers.set(redundancy.key, group);
-    groups.push({ moves: [move], category: redundancy.category, group });
-  });
-
-  return groups;
+export interface CleanedMove {
+  move: Move3x3;
+  lineIndexes: readonly number[];
 }
 
-function mergeRedundantMovesOnce(moves: readonly Move3x3[]): Move3x3[] {
-  const redundancyByIndex = findRedundancies(moves);
-  const mergedKeys = new Set<string>();
+interface Mistake {
+  category: RedundancyCategory;
+  lineIndexes: readonly number[];
+}
 
-  return moves.flatMap((move, index) => {
+interface CleanedLine {
+  moves: CleanedMove[];
+  mistakes: Mistake[];
+}
+
+function mergeRedundantMovesOnce(moves: readonly CleanedMove[]): { moves: CleanedMove[]; merged: Mistake[] } {
+  const redundancyByIndex = findRedundancies(moves.map(({ move }) => move));
+  const mergeable = [...redundancyByIndex].filter(([, { category }]) => category !== 'exception');
+  const groups = Map.groupBy(mergeable, ([, { key }]) => key);
+  const merged = [...groups.values()].map(group => ({
+    category: group[0][1].category,
+    lineIndexes: group.flatMap(([index]) => moves[index].lineIndexes),
+  }));
+
+  const mergedKeys = new Set<string>();
+  const remaining = moves.flatMap((cleanedMove, index) => {
     const redundancy = redundancyByIndex.get(index);
-    if (!redundancy || redundancy.category === 'exception') return [move];
-    if (mergedKeys.has(redundancy.key)) return [];
+    if (!redundancy || redundancy.category === 'exception') return [cleanedMove];
+    if (redundancy.category === 'cancel' || mergedKeys.has(redundancy.key)) return [];
     mergedKeys.add(redundancy.key);
     const combinedAmount = (redundancy.totalTurns === 3 ? -1 : redundancy.totalTurns) as Amount;
-    return redundancy.category === 'cancel' ? [] : [cube3x3.make(redundancy.layer, combinedAmount)];
+    const lineIndexes = groups.get(redundancy.key)!.flatMap(([groupIndex]) => moves[groupIndex].lineIndexes);
+    return [{ move: cube3x3.make(redundancy.layer, combinedAmount), lineIndexes }];
   });
+
+  return { moves: remaining, merged };
+}
+
+export function cleanRedundantMoves(lineMoves: readonly Move3x3[]): CleanedLine {
+  const mistakes: Mistake[] = [];
+  let moves: CleanedMove[] = lineMoves.map((move, index) => ({ move, lineIndexes: [index] }));
+  let pass = mergeRedundantMovesOnce(moves);
+  while (pass.merged.length > 0) {
+    mistakes.push(...pass.merged);
+    moves = pass.moves;
+    pass = mergeRedundantMovesOnce(moves);
+  }
+  return { moves, mistakes };
 }
 
 export interface RedundancyReview {
-  moveGroups: MoveGroup[];
+  moves: readonly Move3x3[];
   notes: FeedbackNote[];
   mistakeCount: number;
 }
 
-const countGroups = (moveGroups: readonly MoveGroup[], category: RedundancyCategory) =>
-  new Set(moveGroups.filter(group => group.category === category).map(group => group.group)).size;
+function summarizeMistakes(mistakes: readonly Mistake[], category: RedundancyCategory) {
+  const matches = mistakes.filter(mistake => mistake.category === category);
+  return {
+    count: matches.length,
+    moveIndexes: [...new Set(matches.flatMap(({ lineIndexes }) => lineIndexes))],
+  };
+}
 
-const mistakeNoteCategory = (count: number): FeedbackCategory => count === 1 ? 'okay' : 'bad';
-
-const pluralTimes = (count: number) => count === 1 ? `${count} time` : `${count} times`;
+const mistakeNoteCategory = (count: number): FeedbackCategory => count > 1 ? 'bad' : 'okay';
 
 export function reviewRedundantMoves(moves: readonly Move3x3[]): RedundancyReview {
-  const moveGroups = groupRedundantMoves(moves);
-  const combineCount = countGroups(moveGroups, 'combine');
-  const cancelCount = countGroups(moveGroups, 'cancel');
+  const { mistakes } = cleanRedundantMoves(moves);
+  const combined = summarizeMistakes(mistakes, 'combine');
+  const canceled = summarizeMistakes(mistakes, 'cancel');
 
   const notes: FeedbackNote[] = [];
-  if (combineCount > 0) notes.push({ category: mistakeNoteCategory(combineCount), text: `Moves could have combined ${pluralTimes(combineCount)}` });
-  if (cancelCount > 0) notes.push({ category: mistakeNoteCategory(cancelCount), text: `Moves could have canceled ${pluralTimes(cancelCount)}` });
-
-  return { moveGroups, notes, mistakeCount: combineCount + cancelCount };
-}
-
-export function removeRedundantMoves(moves: readonly Move3x3[]): Move3x3[] {
-  let current = [...moves];
-  let merged = mergeRedundantMovesOnce(current);
-  while (merged.length < current.length) {
-    current = merged;
-    merged = mergeRedundantMovesOnce(current);
+  if (combined.count > 0) {
+    notes.push({
+      category: mistakeNoteCategory(combined.count),
+      text: 'Moves could have been combined',
+      moveIndexes: combined.moveIndexes,
+    });
   }
-  return merged;
+  if (canceled.count > 0) {
+    notes.push({
+      category: mistakeNoteCategory(canceled.count),
+      text: 'Moves could have been canceled',
+      moveIndexes: canceled.moveIndexes,
+    });
+  }
+
+  return { moves, notes, mistakeCount: mistakes.length };
 }
+
+export const removeRedundantMoves = (moves: readonly Move3x3[]): Move3x3[] =>
+  cleanRedundantMoves(moves).moves.map(({ move }) => move);

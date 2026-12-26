@@ -86,6 +86,11 @@ export function FavoriteAlgButton({ moves, algset }: { moves: Move3x3[]; algset?
   const { favorited, animating, toggle, handleAnimationEnd } = useFavoriteToggle(moves, algset);
   const favoriteLabel = favorited ? 'Unfavorite alg' : 'Favorite alg';
 
+  const handleFavorite = (event: React.MouseEvent) => {
+    event.preventDefault();
+    toggle();
+  };
+
   return (
     <button
       type="button"
@@ -93,7 +98,7 @@ export function FavoriteAlgButton({ moves, algset }: { moves: Move3x3[]; algset?
       title={favoriteLabel}
       aria-pressed={favorited}
       className={`${iconButtonClass} ${favorited ? 'text-primary-400' : ''}`}
-      onClick={toggle}
+      onClick={handleFavorite}
     >
       <Parrot filled={favorited} animating={animating} onAnimationEnd={handleAnimationEnd} />
     </button>

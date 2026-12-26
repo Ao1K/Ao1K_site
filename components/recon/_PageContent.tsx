@@ -57,6 +57,7 @@ import { llStepsForAlg } from '../../composables/algs/classifyAlg';
 import { getNewSteps } from '../../composables/recon/getLineStepInfo';
 import { ScreenshotManager, isSolveComplete } from '../../composables/recon/ScreenshotManager';
 import type { CubePlayerImperativeRef } from '../../components/recon/CubePlayer';
+import SolutionReviewHeading from './SolutionReviewHeading';
 import SolveBreakdown, { type BreakdownPlayRequest } from './SolveBreakdown';
 import {
   startBreakdown,
@@ -1437,7 +1438,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
   }
 
   const handleBreakdownPlay = (request: BreakdownPlayRequest) => {
-    const setupMoves = [...allMovesRef.current[0].flat(), ...allMovesRef.current[1].slice(0, request.lineIndex).flat()];
+    const setupMoves = [...allMovesRef.current[0].flat(), ...allMovesRef.current[1].slice(0, request.startLineIndex).flat()];
     setBreakdownPlayRequest(request);
     document.getElementById('player-box')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     cubePlayerRef.current?.playPreview(setupMoves, request.moves, () => setBreakdownPlayRequest({ ...request, isFinished: true }));
@@ -1454,6 +1455,9 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
     setBreakdownPlayRequest(null);
     endBreakdown(breakdownSession.lines, getSolutionEditorView, () => setBreakdownSession(null));
   }
+
+  const canToggleReview = isBreakdownOpen || hasReviewFeedback;
+  const handleToggleReview = isBreakdownOpen ? handleCloseBreakdown : handleOpenBreakdown;
 
   const handleTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const title = e.target.value;
@@ -1549,6 +1553,13 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
       e.preventDefault();
 
       handleClearPage();
+    }
+
+    if (isCtrl && !e.shiftKey && !e.altKey && e.key === 'Enter') {
+
+      e.preventDefault();
+
+      if (!e.repeat && canToggleReview) handleToggleReview();
     }
   };
 
@@ -1940,7 +1951,6 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
       <div
         id="player-box"
         className="px-3 relative flex flex-col mt-5 w-full justify-center items-center"
-        style={{ viewTransitionName: PAGE_TRANSITION_NAMES.player }}
       >
         <div id="cube_model" className="flex h-full aspect-video max-h-96 min-h-50 bg-primary-900 select-none z-20 w-full">
           <Suspense fallback={<div className="flex text-xl w-full h-full justify-center items-center text-primary-100 border border-neutral-600 hover:border-primary-100 rounded-t-sm">Loading cube...</div>}>
@@ -1957,7 +1967,7 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
           </Suspense>
         </div>
       </div>
-      <div id="bottom-box" className={`mx-3 relative flex-col justify-center items-center ${isBreakdownOpen ? 'hidden' : 'flex'}`}>
+      <div id="bottom-box" className={`review-fade mx-3 relative ${isBreakdownOpen ? 'h-0 opacity-0' : ''}`} inert={isBreakdownOpen}>
         <div id="bottom-box-borders" className={`border-x w-full border-neutral-600 h-14 absolute top-0 z-0 pointer-events-none ${isShowingToolbar ? 'block' : 'hidden'}`}></div>
         <div
           id="bottom-bar"
@@ -1976,32 +1986,36 @@ export default function Recon({ dailyScramble = "", infoPanelSlot }: { dailyScra
         <div className="border border-neutral-600 hover:border-primary-100 h-1.75 rounded-b-sm w-full z-0 bg-primary-700" onClick={() => toggleShowBottomBar()}></div>
       </div>
       <div id="datafields" className="w-full items-start transition-width duration-500 ease-linear">
-        <div id="solution-area" className={`relative px-3 mt-2.5 flex flex-col w-full ${isBreakdownOpen ? '' : 'mb-14'}`}>
-          <div
-            className="flex flex-row items-end w-full z-20"
-            style={{ viewTransitionName: PAGE_TRANSITION_NAMES.heading }}
-          >
-            <div className="mb-2 text-xl text-dark_accent leading-none font-medium">{isBreakdownOpen ? 'Review' : 'Solution'}</div>
+        <div id="solution-area" className={`relative px-3 flex flex-col w-full ${isBreakdownOpen ? 'mt-4.25' : 'mt-2.5 mb-14'}`}>
+          <div className="flex flex-row items-end w-full z-20">
+            <div className="mb-2 text-xl text-dark_accent leading-none">
+              <SolutionReviewHeading isReview={isBreakdownOpen} />
+            </div>
             <div
-              className={`flex flex-row items-end ${isBreakdownOpen ? 'ml-auto mb-2' : 'absolute'}`}
+              className={`flex flex-row items-end ${isBreakdownOpen ? 'ml-auto -mt-4' : 'absolute'}`}
               style={isBreakdownOpen ? undefined : {
                 right: 'anchor(--solution-content right)',
                 bottom: 'anchor(--solution-box top)',
               }}
             >
               <div className="flex flex-row items-stretch">
-                <button
-                  type="button"
-                  autoComplete="off"
-                  disabled={!isBreakdownOpen && !hasReviewFeedback}
-                  onClick={isBreakdownOpen ? handleCloseBreakdown : handleOpenBreakdown}
-                  className={`px-2 py-1 text-sm border transition-colors duration-150 disabled:cursor-not-allowed ${isBreakdownOpen ? 'rounded-sm' : 'border-b-0 rounded-tl-sm'} ${reviewButtonClass}`}
-                  style={{ viewTransitionName: PAGE_TRANSITION_NAMES.reviewButton }}
-                >
-                  <span className="inline-block whitespace-nowrap" style={flightStyle(PAGE_TRANSITION_NAMES.reviewLabel)}>
-                    {isBreakdownOpen ? 'Go back to editor' : 'Review'}
-                  </span>
-                </button>
+                <div className="relative flex group">
+                  <button
+                    type="button"
+                    autoComplete="off"
+                    disabled={!canToggleReview}
+                    onClick={handleToggleReview}
+                    className={`px-2 py-1 text-sm border select-none transition-colors duration-150 disabled:cursor-not-allowed ${isBreakdownOpen ? 'rounded-sm' : 'border-b-transparent hover:border-b-transparent rounded-tl-sm'} ${reviewButtonClass}`}
+                    style={{ viewTransitionName: PAGE_TRANSITION_NAMES.reviewButton }}
+                  >
+                    <span className="inline-block whitespace-nowrap" style={flightStyle(PAGE_TRANSITION_NAMES.reviewLabel)}>
+                      {isBreakdownOpen ? 'Go back to editor' : 'Review'}
+                    </span>
+                  </button>
+                  <div className="absolute left-1/2 -translate-x-1/2 top-8 px-2 py-1 text-primary-100 bg-primary-900 rounded-md text-sm opacity-0 group-hover:opacity-100 pointer-events-none select-none whitespace-nowrap z-30">
+                    ({ctrlKey}+Enter)
+                  </div>
+                </div>
                 {!isBreakdownOpen && (
                   <ColumnSelector
                     showIcons={isIconsColumnEnabled}

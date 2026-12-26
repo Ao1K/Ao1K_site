@@ -69,24 +69,22 @@ export default function ScrambleDropdown({ scramble, solution, scrambleOfTheDay,
     onScrambleChange(scrambleOfTheDay);
   };
 
-  if (isLabelOnly) {
-    return <div className="pb-1 text-xl text-dark_accent font-medium select-none">Scramble</div>;
-  }
-
   return (
     <div className="relative w-fit">
       <button
-        className="pb-1 text-xl text-dark_accent hover:text-primary-100 transition-colors underline underline-offset-2 font-medium flex flex-row items-center gap-1 select-none"
+        className={`review-fade pb-1 text-xl text-dark_accent transition-colors underline underline-offset-2 font-medium flex flex-row items-center gap-1 select-none ${isLabelOnly ? 'decoration-transparent' : 'hover:text-primary-100'}`}
+        disabled={isLabelOnly}
+        autoComplete="off"
         onPointerEnter={prefetchRandomScramble}
         onClick={handleToggle}
       >
         Scramble
         <DropdownIcon
-          className="w-4 h-4"
-          style={{ transition: 'transform 300ms ease', transform: isOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}
+          className={`w-4 h-4 ${isLabelOnly ? 'opacity-0' : ''}`}
+          style={{ transition: 'transform 300ms ease, opacity 650ms cubic-bezier(0.2, 0.8, 0.2, 1)', transform: isOpen ? 'rotate(0deg)' : 'rotate(180deg)' }}
         />
       </button>
-      {isOpen ? (
+      {isOpen && !isLabelOnly ? (
         <>
           <div className="fixed inset-0 z-30" onClick={() => setIsOpen(false)} />
           <div className="flex flex-col bg-primary-900 absolute z-40 place-items-start text-dark_accent pb-1 px-1 -ml-1 -mt-1.5 text-sm whitespace-nowrap">

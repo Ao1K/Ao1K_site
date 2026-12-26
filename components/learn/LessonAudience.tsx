@@ -1,14 +1,12 @@
+import { redToGreenColor } from "../../utils/redToGreenColor";
+
 export type Audience = number | "all";
 
 const ALL_AUDIENCE_SECONDS = 60;
 
 function getAudienceColor(seconds: number): string {
   // red (sub-10) → green (sub-60+)
-  const t = Math.max(0, Math.min(1, (seconds - 10) / 50));
-  const r = Math.round(239 + t * (34 - 239));
-  const g = Math.round(68 + t * (197 - 68));
-  const b = Math.round(68 + t * (94 - 68));
-  return `rgb(${r}, ${g}, ${b})`;
+  return redToGreenColor((seconds - 10) / 50);
 }
 
 export default function LessonAudience({ audience }: { audience: Audience }) {

@@ -1,7 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import AlgSpeedEstimator from '../composables/recon/AlgSpeedEstimator';
-import { buildAlgFeatures, choiceProbabilities, PAIR_CHOICE_FEATURES, POSITION_FEATURES, type PairChoiceFeatureValues, type PairChoiceWeights, type PositionFeatureValues } from '../composables/recon/f2lPairChoice';
+import { buildAlgFeatures, choiceProbabilities, PAIR_CHOICE_FEATURES, POSITION_FEATURES, PREVIOUS_STEP_FEATURES, type PairChoiceFeatureValues, type PairChoiceWeights, type PositionFeatureValues, type PreviousStepFeatureValues } from '../composables/recon/f2lPairChoice';
 import { cube3x3 } from '../utils/parser/cube3x3';
 import { choleskySolve } from './choleskySolve';
 import { readCsvRecords } from './csvRecords';
@@ -51,8 +51,9 @@ const rawChoices: Choice[] = [...Map.groupBy(records, record => `${record.solve_
     solveId: pairs[0].solve_id,
     solver: pairs[0].solver,
     options: pairs.map(pair => {
-      const position = Object.fromEntries(POSITION_FEATURES.map(feature => [feature, Number(pair[feature])])) as PositionFeatureValues;
-      const values: PairChoiceFeatureValues = { ...algsOf.get(pair.alg)!.features, ...position };
+      const recordedFeatures = Object.fromEntries([...POSITION_FEATURES, ...PREVIOUS_STEP_FEATURES].map(feature =>
+        [feature, Number(pair[feature])])) as PositionFeatureValues & PreviousStepFeatureValues;
+      const values: PairChoiceFeatureValues = { ...algsOf.get(pair.alg)!.features, ...recordedFeatures };
       return PAIR_CHOICE_FEATURES.map(feature => values[feature]);
     }),
     freePairs,

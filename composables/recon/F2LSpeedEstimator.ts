@@ -34,8 +34,19 @@ export function buildF2LSpeedFeatures(moves: readonly Move3x3[], path: Fingertri
 
 const speedModel: F2LSpeedModel = f2lSpeedWeights;
 let table: FingertrickTable | null = null;
+const secondsByAlg = new Map<string, number | null>();
 
 export function estimateF2LSeconds(moves: readonly Move3x3[]): number | null {
+  const alg = cube3x3.format(moves);
+  const cached = secondsByAlg.get(alg);
+  if (cached !== undefined) return cached;
+
+  const seconds = computeF2LSeconds(moves);
+  secondsByAlg.set(alg, seconds);
+  return seconds;
+}
+
+function computeF2LSeconds(moves: readonly Move3x3[]): number | null {
   table ??= loadFingertrickTable(FINGERTRICK_CATEGORICAL_CSV, FINGERTRICK_CONTACTS_JSON);
   const path = approximateFingertricks(moves, table);
   if ('error' in path) return null;

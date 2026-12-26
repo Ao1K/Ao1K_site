@@ -28,7 +28,7 @@ export default function ReconSkeleton() {
       {/* scramble area */}
       <div className="px-3 mt-3 flex flex-col">
         <div className="text-xl text-dark_accent font-medium">Scramble</div>
-        <div className="lg:max-h-[15.1rem] max-h-40 min-h-[4.7rem] bg-primary-800 mt-1 border border-neutral-600 rounded animate-pulse" />
+        <div className="lg:max-h-[15.1rem] max-h-40 min-h-[4.625rem] bg-primary-800 mt-1 border border-neutral-600 rounded animate-pulse" />
       </div>
 
       {/* player box / cube area */}
@@ -53,7 +53,7 @@ export default function ReconSkeleton() {
       {/* solution area */}
       <div className="px-3 mt-1.25 flex flex-col w-full">
         <div className="text-xl text-dark_accent font-medium">Solution</div>
-        <div className="lg:max-h-80 max-h-40 min-h-[4.7rem] ml-7 mb-5 mt-1 bg-primary-800 border border-neutral-600 rounded animate-pulse" />
+        <div className="lg:max-h-80 max-h-40 min-h-[4.625rem] ml-7 mb-5 mt-1 bg-primary-800 border border-neutral-600 rounded animate-pulse" />
       </div>
 
       {/* time area */}

@@ -9,7 +9,7 @@ export const FACELET_COUNT = 54;
 
 const FACE_COLORS: readonly Color[] = ['W', 'Y', 'G', 'R', 'B', 'O'];
 
-const faceletIndex = (face: number, row: number, col: number) => face * 9 + row * 3 + col;
+export const faceletIndex = (face: number, row: number, col: number) => face * 9 + row * 3 + col;
 
 export const faceOfSticker = (sticker: number) => (sticker / 9) | 0;
 

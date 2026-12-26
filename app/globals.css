@@ -222,6 +222,10 @@ input[type='range']::-moz-range-track {
   letter-spacing: normal;
 }
 
+:root {
+  view-transition-name: none;
+}
+
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -258,6 +262,34 @@ input[type='range']::-moz-range-track {
 ::view-transition-old(bd-review-button),
 ::view-transition-new(bd-review-button) {
   height: 100%;
+}
+
+.heading-strokes {
+  opacity: 0;
+}
+
+.heading-strokes path {
+  transition: 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-property: d, stroke-width;
+}
+
+:root:active-view-transition-type(heading-morph) .heading-outline {
+  opacity: 0;
+}
+
+:root:active-view-transition-type(heading-morph) .heading-strokes {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-strokes path {
+    transition: none;
+  }
+}
+
+:root:active-view-transition-type(heading-morph) :is(.review-fade, #scramble [contenteditable]) {
+  transition: 650ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-property: background-color, border-color, text-decoration-color, opacity;
 }
 
 .bd-flight-box {

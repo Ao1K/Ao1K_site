@@ -1186,12 +1186,12 @@ function MovesTextEditor({
         aria-readonly={isReadOnly}
         ref={contentEditableRef}
         className={`
-          text-[1.125rem] text-left ff-space-adjust wrap-break-word p-2
+          text-[1.125rem] text-left ff-space-adjust wrap-break-word p-2 min-h-[4.625rem]
           rounded-sm ${isTopRightCornerSquare ? 'rounded-tr-none' : ''} whitespace-pre-wrap border
           outline-none resize-none caret-primary-200
           ${isReadOnly
             ? 'border-transparent'
-            : 'min-h-[4.7rem] border-neutral-600 focus:border-primary-100 hover:border-primary-100 bg-primary-800'}`}
+            : 'border-neutral-600 focus:border-primary-100 hover:border-primary-100 bg-primary-800'}`}
         style={{ lineHeight: lineHeight ? `${lineHeight}px` : '1.75rem' }}
         onInput={handleInput}
         onCopy={handleCopy}

@@ -27,6 +27,7 @@ export interface CubePlayerImperativeRef {
 }
 
 const PREVIEW_TEMPO = 1;
+const PREVIEW_DELAY_AFTER_SCROLL_MS = 100;
 const CATCH_UP_MS = 500;
 const STICKER_ELEVATION = 0.503;
 const HINT_RISE_DELAY_MS = 500;
@@ -218,7 +219,25 @@ const Player = React.memo(({
       }
       scene.applyMove([turn], timelineMoveMs(moves[index]) / PREVIEW_TEMPO, () => playFrom(index + 1));
     };
-    playFrom(0);
+
+    let lastPlayerTop: number | null = null;
+    let lastScrolledAt = 0;
+    const playOnceScrollSettles = (now: number) => {
+      const player = divRef.current;
+      if (token !== previewTokenRef.current || !player) return;
+
+      const playerTop = player.getBoundingClientRect().top;
+      if (playerTop !== lastPlayerTop) {
+        lastPlayerTop = playerTop;
+        lastScrolledAt = now;
+      }
+      if (now - lastScrolledAt >= PREVIEW_DELAY_AFTER_SCROLL_MS) {
+        playFrom(0);
+        return;
+      }
+      requestAnimationFrame(playOnceScrollSettles);
+    };
+    requestAnimationFrame(playOnceScrollSettles);
   };
 
   const stopPreview = () => {
@@ -811,7 +830,7 @@ const Player = React.memo(({
           >
             <CameraIcon/>
           </button>
-          {!isControllerHidden && (
+          <div className={`review-fade ${isControllerHidden ? 'opacity-0' : ''}`} inert={isControllerHidden}>
             <PlayerControls
               onFullLeft={handleFullLeft}
               onStepLeft={handleStepLeft}
@@ -824,7 +843,7 @@ const Player = React.memo(({
               flashingButtons={flashingButtons}
               handleFlash={handleFlash}
             />
-          )}
+          </div>
           </>
         )}
       </div>

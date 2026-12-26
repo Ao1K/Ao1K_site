@@ -124,6 +124,9 @@ function SplitsStack({ editableElement, splits, onSplitsChange, onSplitsCommit, 
   };
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
+    const isReviewHotkey = e.key === 'Enter' && (e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey;
+    if (isReviewHotkey) return;
+
     const isDown = e.key === 'ArrowDown' || (e.key === 'Enter' && !e.shiftKey);
     const isUp = e.key === 'ArrowUp' || (e.key === 'Enter' && e.shiftKey);
 

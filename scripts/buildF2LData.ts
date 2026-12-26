@@ -2,7 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { calcCrossColorsSolved, effectiveToActualColor, readHashStateFromFacelets } from '../composables/recon/cubeHashState';
 import type { CompiledDoc } from '../composables/recon/ExactAlgSuggester';
-import { isFreePair, listPairOptions, pairKeyOf, readPairPlacements } from '../composables/recon/f2lPairChoice';
+import { buildPreviousStepFeatures, isFreePair, listPairOptions, pairKeyOf, readPairPlacements } from '../composables/recon/f2lPairChoice';
 import { applyMoves, solvedFacelets, type Facelets } from '../composables/recon/faceletCube';
 import { movesFromText } from '../composables/recon/parseMovesText';
 import { SimpleCubeInterpreter } from '../composables/recon/SimpleCubeInterpreter';
@@ -31,6 +31,7 @@ type PairStep = {
   facelets: Facelets;
   faceletsAfter: Facelets;
   moves: Move3x3[];
+  previousMoves: Move3x3[];
   unsolvedPairs: string[];
   solvedPair: string;
   durationS: number;
@@ -68,6 +69,7 @@ function listPairSteps(solve: CsvRecord): PairStep[] {
   const steps: PairStep[] = [];
   let facelets = applyMoves(solvedFacelets(), [...movesFromText(solve.scramble), ...movesFromText(solve.inspection)]);
   let previousTime = Number(solve.inspection_time);
+  let previousMoves: Move3x3[] = [];
   for (const stage of STAGES) {
     const moves = readStageMoves(solve[`stage${stage}`]);
     if (moves.length === 0) continue;
@@ -80,11 +82,12 @@ function listPairSteps(solve: CsvRecord): PairStep[] {
       const brokePair = unsolvedAfter.some(pair => !unsolvedPairs.includes(pair));
       if (solvedPairs.length === 1 && !brokePair) {
         const durationS = (time - previousTime) / Number(solve.framerate);
-        steps.push({ stage, facelets, faceletsAfter, moves, unsolvedPairs, solvedPair: solvedPairs[0], durationS });
+        steps.push({ stage, facelets, faceletsAfter, moves, previousMoves, unsolvedPairs, solvedPair: solvedPairs[0], durationS });
       }
     }
     facelets = faceletsAfter;
     previousTime = time;
+    previousMoves = moves;
   }
   return steps;
 }
@@ -110,7 +113,7 @@ let choiceCount = 0;
 let noAlgCount = 0;
 const pairChoices = solves.flatMap(solve => listPairSteps(solve)
   .filter(({ unsolvedPairs }) => unsolvedPairs.length > 1)
-  .flatMap(({ stage, facelets, faceletsAfter, unsolvedPairs, solvedPair }) => {
+  .flatMap(({ stage, facelets, faceletsAfter, previousMoves, unsolvedPairs, solvedPair }) => {
     const options = listPairOptions(facelets, index);
     if (!options.some(option => pairKeyOf(option.pairColors) === solvedPair)) {
       noAlgCount++;
@@ -118,8 +121,11 @@ const pairChoices = solves.flatMap(solve => listPairSteps(solve)
     }
     choiceCount++;
     const optionsAfter = listPairOptions(faceletsAfter, index);
+    const placements = readPairPlacements(facelets);
     return options.map(option => {
       const pair = pairKeyOf(option.pairColors);
+      const placement = placements.find(({ pairColors }) => pairKeyOf(pairColors) === pair)!;
+      const previousStepFeatures = buildPreviousStepFeatures(placement, previousMoves);
       const after = optionsAfter.find(optionAfter => pairKeyOf(optionAfter.pairColors) === pair);
       return {
         solve_id: solve.id,
@@ -132,6 +138,8 @@ const pairChoices = solves.flatMap(solve => listPairSteps(solve)
         free_pair_lost: isFreePair(option) && pair !== solvedPair && !(after && isFreePair(after)) ? 1 : 0,
         alg: cube3x3.format(option.moves),
         ...option.position,
+        ...previousStepFeatures,
+        averageVisibleDuringPreviousStep: previousStepFeatures.averageVisibleDuringPreviousStep.toFixed(4),
       };
     });
   }));

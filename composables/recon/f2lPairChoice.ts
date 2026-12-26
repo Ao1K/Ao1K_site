@@ -1,9 +1,9 @@
 import f2lPairChoiceWeights from '../../utils/f2lPairChoiceWeights.json';
 import { cube3x3, type Move3x3, type Rotation3x3 } from '../../utils/parser/cube3x3';
-import { CORNER_PIECE_DIRECTIONS, EDGE_PIECE_DIRECTIONS, effectiveToActualColor, getF2LPairStatus, readHashStateFromFacelets, SOLVED_HASH } from './cubeHashState';
+import { CORNER_PIECE_DIRECTIONS, CORNER_POSITIONS, EDGE_PIECE_DIRECTIONS, EDGE_POSITIONS, effectiveToActualColor, getF2LPairStatus, readHashStateFromFacelets, SOLVED_HASH } from './cubeHashState';
 import { buildF2LPairQueries, type F2LScoreIndex } from './f2lPairLookup';
 import { estimateF2LSeconds } from './F2LSpeedEstimator';
-import { applyMoves, type Facelets } from './faceletCube';
+import { applyMoves, faceletIndex, faceOfSticker, getMoveStickerMap, type Facelets } from './faceletCube';
 
 export const POSITION_FEATURES = [
   'cornerStickersVisible',
@@ -13,7 +13,6 @@ export const POSITION_FEATURES = [
   'cornerInOtherSlot',
   'edgeInOwnSlot',
   'edgeInOtherSlot',
-  'cornerTouchesEdge',
   'edgeIsBad',
   'piecesTakenOut',
   'piecesPutIn',
@@ -24,17 +23,22 @@ export const POSITION_FEATURES = [
   'frontRightOpenAfter',
   'frontLeftOpenAfter',
   'backRightOpenAfter',
+  'leavesDiagonalSlots',
 ] as const;
+
+export const PREVIOUS_STEP_FEATURES = ['averageVisibleDuringPreviousStep', 'inTopLayerBeforePreviousStep'] as const;
 
 export const ALG_FEATURES = ['seconds', 'rotations', 'isShort'] as const;
 
-export const PAIR_CHOICE_FEATURES = [...ALG_FEATURES, ...POSITION_FEATURES] as const;
+export const PAIR_CHOICE_FEATURES = [...ALG_FEATURES, ...POSITION_FEATURES, ...PREVIOUS_STEP_FEATURES] as const;
 
 export type PositionFeatureValues = Record<(typeof POSITION_FEATURES)[number], number>;
 
+export type PreviousStepFeatureValues = Record<(typeof PREVIOUS_STEP_FEATURES)[number], number>;
+
 export type AlgFeatureValues = Record<(typeof ALG_FEATURES)[number], number>;
 
-export type PairChoiceFeatureValues = AlgFeatureValues & PositionFeatureValues;
+export type PairChoiceFeatureValues = AlgFeatureValues & PositionFeatureValues & PreviousStepFeatureValues;
 
 export type PairChoiceWeights = PairChoiceFeatureValues;
 
@@ -46,6 +50,7 @@ export type PairOption = {
 
 export type RankedPair = PairOption & {
   alg: AlgFeatureValues;
+  previousStep: PreviousStepFeatureValues;
   probability: number;
 };
 
@@ -61,14 +66,25 @@ type PairPlacement = {
 };
 
 const EFFECTIVE_DOWN_COLOR = 'yellow';
-const SHORT_ALG_TURNS = 4;
+export const SHORT_ALG_TURNS = 4;
 const FREE_PAIR_TURNS = 3;
 const VISIBLE_FACES = 'UFLR';
+const FACE_NAMES = 'UDFRBL';
 // when solutions score the same, the earliest rotation here wins. y2 is last so that y and y' are preferred.
 const Y_ROTATIONS: readonly (Rotation3x3 | null)[] = [null, 'y', "y'", 'y2'];
 const CORNER_LOCATIONS = Object.keys(CORNER_PIECE_DIRECTIONS);
 const EDGE_LOCATIONS = Object.keys(EDGE_PIECE_DIRECTIONS).slice(0, 12);
 const ORIENTATIONS_PER_CORNER = 3;
+const FACELETS_OF_LOCATION = new Map<string, number[]>([
+  ...CORNER_POSITIONS.map(([face1, row1, col1, name1, face2, row2, col2, name2, face3, row3, col3, name3]): [string, number[]] => [
+    [name1, name2, name3].sort().join(''),
+    [faceletIndex(face1, row1, col1), faceletIndex(face2, row2, col2), faceletIndex(face3, row3, col3)],
+  ]),
+  ...EDGE_POSITIONS.map(([face1, row1, col1, name1, face2, row2, col2, name2]): [string, number[]] => [
+    name1 + name2,
+    [faceletIndex(face1, row1, col1), faceletIndex(face2, row2, col2)],
+  ]),
+]);
 
 const hashCode = (hash: string, index: number) => hash.charCodeAt(index) - 'a'.charCodeAt(0);
 const cornerLocation = (hash: string, index: number) => CORNER_LOCATIONS[Math.floor(hashCode(hash, index) / ORIENTATIONS_PER_CORNER)];
@@ -98,23 +114,24 @@ export function readPairPlacements(facelets: Facelets): PairPlacement[] {
   });
 }
 
-function findFastestAlgs(facelets: Facelets, index: F2LScoreIndex): Map<string, Move3x3[]> {
-  const fastest = new Map<string, { moves: Move3x3[]; score: number }>();
+export function findPairAlgs(facelets: Facelets, index: F2LScoreIndex): Map<string, Move3x3[][]> {
+  const algsByPair = new Map<string, { moves: Move3x3[]; score: number }[]>();
   for (const yRotation of Y_ROTATIONS) {
     const rotation = yRotation ? [yRotation] : [];
     const state = readHashStateFromFacelets(applyMoves(facelets, rotation));
     if (!state) continue;
     for (const query of buildF2LPairQueries(state)) {
       const pairKey = pairKeyOf(query.pairColors);
+      const pairAlgs = algsByPair.get(pairKey) ?? [];
+      algsByPair.set(pairKey, pairAlgs);
       for (const algMoves of index.matchingF2LAlgs(query)) {
         const moves = cube3x3.combine([...rotation, ...algMoves]);
-        const score = index.scoreAlg(moves);
-        const current = fastest.get(pairKey);
-        if (!current || score < current.score) fastest.set(pairKey, { moves, score });
+        pairAlgs.push({ moves, score: index.scoreAlg(moves) });
       }
     }
   }
-  return new Map([...fastest].map(([pairKey, { moves }]) => [pairKey, moves]));
+  return new Map([...algsByPair].map(([pairKey, algs]) =>
+    [pairKey, algs.sort((a, b) => a.score - b.score).map(({ moves }) => moves)]));
 }
 
 function buildPositionFeatures(pair: PairPlacement, placementsBefore: readonly PairPlacement[], placementsAfter: readonly PairPlacement[]): PositionFeatureValues {
@@ -134,6 +151,8 @@ function buildPositionFeatures(pair: PairPlacement, placementsBefore: readonly P
   const countBadEdges = (placements: readonly PairPlacement[]) => placements.filter(placement => placement.isEdgeBad).length;
   const endSlot = findAfter(pair).ownSlot;
   const openSlotsAfter = placementsAfter.filter(after => !after.isSolved).map(after => after.ownSlot);
+  const [firstOpenSlot, secondOpenSlot] = openSlotsAfter;
+  const areOpenSlotsDiagonal = openSlotsAfter.length === 2 && ![...firstOpenSlot].some(face => secondOpenSlot.includes(face));
 
   return {
     cornerStickersVisible: countVisibleStickers(corner),
@@ -143,7 +162,6 @@ function buildPositionFeatures(pair: PairPlacement, placementsBefore: readonly P
     cornerInOtherSlot: cornerSlot && cornerSlot !== ownSlot ? 1 : 0,
     edgeInOwnSlot: edgeSlot === ownSlot ? 1 : 0,
     edgeInOtherSlot: edgeSlot && edgeSlot !== ownSlot ? 1 : 0,
-    cornerTouchesEdge: !edgeSlot && [...edge].every(face => corner.includes(face)) ? 1 : 0,
     edgeIsBad: pair.isEdgeBad ? 1 : 0,
     piecesTakenOut,
     piecesPutIn,
@@ -154,14 +172,34 @@ function buildPositionFeatures(pair: PairPlacement, placementsBefore: readonly P
     frontRightOpenAfter: openSlotsAfter.includes('FR') ? 1 : 0,
     frontLeftOpenAfter: openSlotsAfter.includes('FL') ? 1 : 0,
     backRightOpenAfter: openSlotsAfter.includes('BR') ? 1 : 0,
+    leavesDiagonalSlots: areOpenSlotsDiagonal ? 1 : 0,
+  };
+}
+
+export function buildPreviousStepFeatures({ corner, edge }: PairPlacement, previousMoves: readonly Move3x3[]): PreviousStepFeatureValues {
+  let pieces = [FACELETS_OF_LOCATION.get(corner)!, FACELETS_OF_LOCATION.get(edge)!];
+  const visibleCounts: number[] = [];
+  const readLocations = () => pieces.map(facelets => facelets.map(facelet => FACE_NAMES[faceOfSticker(facelet)]).join(''));
+  const recordVisibleStickers = () => visibleCounts.push(countVisibleStickers(readLocations().join('')));
+
+  for (const move of previousMoves.toReversed()) {
+    if (!cube3x3.isRotation(move)) recordVisibleStickers();
+    const stickerMap = getMoveStickerMap(move);
+    pieces = pieces.map(facelets => facelets.map(facelet => stickerMap[facelet]));
+  }
+  recordVisibleStickers();
+
+  return {
+    averageVisibleDuringPreviousStep: visibleCounts.reduce((sum, count) => sum + count, 0) / visibleCounts.length,
+    inTopLayerBeforePreviousStep: readLocations().filter(location => location.includes('U')).length,
   };
 }
 
 export function listPairOptions(facelets: Facelets, index: F2LScoreIndex): PairOption[] {
-  const fastestAlgs = findFastestAlgs(facelets, index);
+  const pairAlgs = findPairAlgs(facelets, index);
   const placementsBefore = readPairPlacements(facelets);
   return placementsBefore.filter(pair => !pair.isSolved).flatMap(pair => {
-    const moves = fastestAlgs.get(pairKeyOf(pair.pairColors));
+    const moves = pairAlgs.get(pairKeyOf(pair.pairColors))?.[0];
     if (!moves) return [];
     const placementsAfter = readPairPlacements(applyMoves(facelets, moves));
     return [{ pairColors: pair.pairColors, moves, position: buildPositionFeatures(pair, placementsBefore, placementsAfter) }];
@@ -193,15 +231,17 @@ export function choiceProbabilities(preferences: readonly number[]): number[] {
   return odds.map(value => value / total);
 }
 
-const trainedWeights: PairChoiceWeights = f2lPairChoiceWeights;
+export const trainedWeights: PairChoiceWeights = f2lPairChoiceWeights;
 
-export function rankF2LPairs(facelets: Facelets, index: F2LScoreIndex): RankedPair[] {
+export function rankF2LPairs(facelets: Facelets, index: F2LScoreIndex, previousMoves: readonly Move3x3[]): RankedPair[] {
+  const placements = new Map(readPairPlacements(facelets).map(placement => [pairKeyOf(placement.pairColors), placement]));
   const options = listPairOptions(facelets, index).flatMap(option => {
     const alg = buildAlgFeatures(option.moves);
-    return alg ? [{ ...option, alg }] : [];
+    const placement = placements.get(pairKeyOf(option.pairColors))!;
+    return alg ? [{ ...option, alg, previousStep: buildPreviousStepFeatures(placement, previousMoves) }] : [];
   });
-  const probabilities = choiceProbabilities(options.map(({ alg, position }) => {
-    const values: PairChoiceFeatureValues = { ...alg, ...position };
+  const probabilities = choiceProbabilities(options.map(({ alg, position, previousStep }) => {
+    const values: PairChoiceFeatureValues = { ...alg, ...position, ...previousStep };
     return PAIR_CHOICE_FEATURES.reduce((sum, feature) => sum + trainedWeights[feature] * values[feature], 0);
   }));
   return options
