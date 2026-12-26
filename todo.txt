@@ -109,8 +109,6 @@ http://localhost:3000/recon/?solution=x-_z-_%2F%2F_inspection%0Ay2_D-_L_B2_R2%0A
 
 Figure out what we're doing for f2l speed estimation. Can we compile speeds? Do we need the old estimator?
 
-Disabling cross autocomplete while entering cross breaks multiple things
-
 Can add fingertrick+grip explorer to Algs page.
 
 Feedback is word heavy. Could we use custom icons to tell the story?
