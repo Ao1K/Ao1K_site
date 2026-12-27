@@ -51,9 +51,9 @@ const RATING_MATRIX: Record<FeedbackCategory, Record<ContinuationFeedbackCategor
   // format is:
   // move: continuation
   great: { great: 'great', good: 'great', okay: 'good' },
-  good:  { great: 'good',  good: 'good',  okay: 'okay' },
-  okay:  { great: 'okay',  good: 'okay',  okay: 'bad' },
-  bad:   { great: 'bad',   good: 'bad',   okay: 'bad' },
+  good:  { great: 'great',  good: 'good',  okay: 'okay' },
+  okay:  { great: 'good',  good: 'okay',  okay: 'bad' },
+  bad:   { great: 'okay',   good: 'bad',   okay: 'bad' },
 };
 
 const solvedCrossColors = (facelets: Facelets): string[] => {
